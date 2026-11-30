@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menú Administrador</title>
+    <link rel="stylesheet" href="../css/personal.css">
+    <style>
+        .menu-admin-container {
+            max-width: 600px;
+            margin: 40px auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            padding: 20px;
+        }
+        .btn-menu-admin {
+            display: block;
+            width: 100%;
+            padding: 22px;
+            font-size: 1.25rem;
+            font-weight: bold;
+            text-align: center;
+            text-decoration: none;
+            color: #1a1a1a;
+            background-color: #d8e2eb;
+            border: 2px solid #2c3e50;
+            border-radius: 10px;
+            transition: background-color 0.2s ease, transform 0.1s ease;
+        }
+        .btn-menu-admin:hover,
+        .btn-menu-admin:focus {
+            background-color: #b8cce0;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+    <header class="top-bar">
+        <a href="../logout.php" class="btn-icon" aria-label="Cerrar sesión">✕</a>
+        <button class="btn-icon" aria-label="Menú">☰</button>
+    </header>
+
+    <main>
+        <h1 style="text-align: center; margin-top: 20px;">Menú Administrador</h1>
+
+        <nav class="menu-admin-container" aria-label="Opciones de administración">
+            <a href="registro_usuario.php" class="btn-menu-admin">Crear Usuario</a>
+            <a href="registro_grupo.php" class="btn-menu-admin">Crear Grupo</a>
+            <a href="asignar_grupo_admin.php" class="btn-menu-admin">Asignar Usuario A Grupo</a>
+            <a href="asociar_estudiante_responsable.php" class="btn-menu-admin">Asignar Estudiante a Responsable</a>
+        </nav>
+    </main>
+</body>
+</html>

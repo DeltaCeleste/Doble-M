@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Usuario</title>
+    <link rel="stylesheet" href="../css/personal.css">
+    <style>
+        .form-usuario-container {
+            max-width: 780px;
+            margin: 25px auto 50px;
+            padding: 30px;
+            background-color: #e6ecf2;
+            border: 2px solid #2c3e50;
+            border-radius: 12px;
+        }
+        .top-user-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            margin-bottom: 20px;
+        }
+        .user-fields-col {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .field-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-bottom: 16px;
+        }
+        .field-group label {
+            font-weight: bold;
+            font-size: 1.05rem;
+        }
+        .field-group input[type="text"],
+        .field-group input[type="password"],
+        .field-group select {
+            padding: 12px;
+            font-size: 1rem;
+            border: 1px solid #2c3e50;
+            border-radius: 6px;
+            background-color: #ffffff;
+        }
+        .foto-circulo {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            border: 2px solid #2c3e50;
+            background-color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            cursor: pointer;
+            font-size: 0.9rem;
+            text-align: center;
+            padding: 8px;
+        }
+        .foto-circulo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .picto-section {
+            margin-top: 10px;
+        }
+        .picto-slots {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            max-width: 420px;
+            margin: 10px 0 20px;
+        }
+        .picto-slot {
+            height: 75px;
+            background-color: #ffffff;
+            border: 2px dashed #2c3e50;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+        .picto-palette {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 12px 0 20px;
+            padding: 12px;
+            background-color: #f4f7fa;
+            border-radius: 8px;
+            border: 1px solid #b0bec5;
+        }
+        .picto-btn {
+            padding: 10px 14px;
+            font-size: 1.6rem;
+            background-color: #ffffff;
+            border: 1px solid #2c3e50;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        .picto-btn:hover {
+            background-color: #d8e2eb;
+        }
+        .btn-clear-picto {
+            padding: 8px 14px;
+            font-size: 0.9rem;
+            background-color: #f8d7da;
+            border: 1px solid #842029;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-bottom: 15px;
+        }
+        .btn-registrar {
+            display: block;
+            margin: 25px auto 0;
+            padding: 14px 44px;
+            font-size: 1.15rem;
+            font-weight: bold;
+            background-color: #c5d5e4;
+            border: 2px solid #2c3e50;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+        .btn-registrar:hover {
+            background-color: #b0c6db;
+        }
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+    <header class="top-bar">
+        <a href="menu_administrador.php" class="btn-icon" aria-label="Volver al menú">✕</a>
+        <a href="menu_administrador.php" class="btn-icon" aria-label="Menú">☰</a>
+    </header>
+
+    <main>
+        <h1 style="text-align: center; margin-top: 20px;">Registro de Usuario</h1>
+
+        {% if error %}
+            <p role="alert" style="color: #b00020; text-align: center; font-weight: bold;">{{ error }}</p>
+        {% endif %}
+        {% if mensaje %}
+            <p role="status" style="color: #1b5e20; text-align: center; font-weight: bold;">{{ mensaje }}</p>
+        {% endif %}
+
+        <form action="registro_usuario.php" method="POST" enctype="multipart/form-data" class="form-usuario-container">
+            <div class="top-user-row">
+                <div class="user-fields-col">
+                    <div class="field-group" style="margin-bottom: 0;">
+                        <label for="nombre_usuario">Nombre de Usuario:</label>
+                        <input type="text" id="nombre_usuario" name="nombre_usuario" required>
+                    </div>
+
+                    <div class="field-group" style="margin-bottom: 0;">
+                        <label for="categoria">Categoría:</label>
+                        <select id="categoria" name="categoria" required>
+                            <option value="profesor">Profesor</option>
+                            <option value="familiar">Familiar</option>
+                            <option value="estudiante">Estudiante</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="foto_usuario" class="foto-circulo" id="preview_foto">
+                        <span>Subir foto</span>
+                    </label>
+                    <input type="file" id="foto_usuario" name="foto_usuario" accept="image/*" style="display: none;">
+                </div>
+            </div>
+
+            <!-- Selector solo visible cuando Categoría = Estudiante -->
+            <div id="grupo_tipo_contrasena" class="field-group hidden">
+                <label for="tipo_contrasena">Tipo de Contraseña:</label>
+                <select id="tipo_contrasena" name="tipo_contrasena">
+                    <option value="texto">Texto</option>
+                    <option value="pictograma">Pictograma</option>
+                </select>
+            </div>
+
+            <!-- Campos de contraseña de texto (Profesor, Familiar o Estudiante con Texto) -->
+            <div id="bloque_contrasena_texto">
+                <div class="field-group">
+                    <label for="contrasena">Contraseña:</label>
+                    <input type="password" id="contrasena" name="contrasena">
+                </div>
+
+                <div class="field-group">
+                    <label for="repite_contrasena">Repite la contraseña:</label>
+                    <input type="password" id="repite_contrasena" name="repite_contrasena">
+                </div>
+            </div>
+
+            <!-- Campos de contraseña por pictogramas (Estudiante con Pictograma) -->
+            <div id="bloque_contrasena_pictograma" class="picto-section hidden">
+                <p style="font-weight: bold; margin-bottom: 6px;">Selecciona 4 pictogramas para la contraseña:</p>
+                <div class="picto-palette" role="group" aria-label="Pictogramas disponibles">
+                    {% for pic in pictogramas %}
+                        <button type="button" class="picto-btn" data-id="{{ pic.id }}" data-icono="{{ pic.icono }}" title="{{ pic.nombre }}">
+                            {{ pic.icono }}
+                        </button>
+                    {% endfor %}
+                </div>
+
+                <label style="font-weight: bold;">Contraseña:</label>
+                <div class="picto-slots" id="slots_pass1">
+                    <div class="picto-slot"></div>
+                    <div class="picto-slot"></div>
+                    <div class="picto-slot"></div>
+                    <div class="picto-slot"></div>
+                </div>
+                <button type="button" class="btn-clear-picto" onclick="limpiarPictos(1)">Borrar contraseña</button>
+
+                <br>
+                <label style="font-weight: bold;">Repite la contraseña:</label>
+                <div class="picto-slots" id="slots_pass2">
+                    <div class="picto-slot"></div>
+                    <div class="picto-slot"></div>
+                    <div class="picto-slot"></div>
+                    <div class="picto-slot"></div>
+                </div>
+                <button type="button" class="btn-clear-picto" onclick="limpiarPictos(2)">Borrar repetición</button>
+
+                <input type="hidden" id="pass_picto" name="pass_picto">
+                <input type="hidden" id="repite_pass_picto" name="repite_pass_picto">
+            </div>
+
+            <button type="submit" class="btn-registrar">Registrar</button>
+        </form>
+    </main>
+
+    <script>
+        const selectCategoria = document.getElementById('categoria');
+        const grupoTipo = document.getElementById('grupo_tipo_contrasena');
+        const selectTipo = document.getElementById('tipo_contrasena');
+        const bloqueTexto = document.getElementById('bloque_contrasena_texto');
+        const bloquePicto = document.getElementById('bloque_contrasena_pictograma');
+
+        function actualizarCamposContrasena() {
+            const cat = selectCategoria.value;
+            if (cat === 'estudiante') {
+                grupoTipo.classList.remove('hidden');
+                if (selectTipo.value === 'pictograma') {
+                    bloqueTexto.classList.add('hidden');
+                    bloquePicto.classList.remove('hidden');
+                } else {
+                    bloqueTexto.classList.remove('hidden');
+                    bloquePicto.classList.add('hidden');
+                }
+            } else {
+                grupoTipo.classList.add('hidden');
+                bloqueTexto.classList.remove('hidden');
+                bloquePicto.classList.add('hidden');
+            }
+        }
+
+        selectCategoria.addEventListener('change', actualizarCamposContrasena);
+        selectTipo.addEventListener('change', actualizarCamposContrasena);
+
+        // Vista previa foto de usuario
+        document.getElementById('foto_usuario').addEventListener('change', function (e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function (ev) {
+                document.getElementById('preview_foto').innerHTML =
+                    '<img src="' + ev.target.result + '" alt="Foto de perfil">';
+            };
+            reader.readAsDataURL(file);
+        });
+
+        // Lógica de selección de 4 pictogramas
+        let seq1 = [];
+        let seq2 = [];
+
+        function renderSlots() {
+            const slots1 = document.querySelectorAll('#slots_pass1 .picto-slot');
+            const slots2 = document.querySelectorAll('#slots_pass2 .picto-slot');
+            slots1.forEach((slot, i) => slot.textContent = seq1[i] ? seq1[i].icono : '');
+            slots2.forEach((slot, i) => slot.textContent = seq2[i] ? seq2[i].icono : '');
+            document.getElementById('pass_picto').value = seq1.map(p => p.id).join(',');
+            document.getElementById('repite_pass_picto').value = seq2.map(p => p.id).join(',');
+        }
+
+        document.querySelectorAll('.picto-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const item = { id: btn.dataset.id, icono: btn.dataset.icono };
+                if (seq1.length < 4) {
+                    seq1.push(item);
+                } else if (seq2.length < 4) {
+                    seq2.push(item);
+                }
+                renderSlots();
+            });
+        });
+
+        function limpiarPictos(num) {
+            if (num === 1) seq1 = [];
+            if (num === 2) seq2 = [];
+            renderSlots();
+        }
+    </script>
+</body>
+</html>
