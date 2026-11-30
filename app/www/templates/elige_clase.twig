@@ -28,7 +28,7 @@
                                 aria-label="Seleccionar clase {{ grupo.nombre_grupo }}"
                             >
                             {% if grupo.imagen is defined and grupo.imagen %}
-                                <img src="{{ grupo.imagen }}" alt="">
+                                <img src="data:image/jpeg;base64,{{ grupo.imagen }}" alt="">
                             {% else %}
                                 <span class="nombre-clase">
                                     {{ grupo.nombre_grupo }}

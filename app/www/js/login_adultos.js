@@ -54,21 +54,21 @@ document.addEventListener('DOMContentLoaded', () => {
                 || (resultado && (resultado.success === true || resultado.ok === true || resultado.id_usuario));
 
             if (loginOk) {
-                const idUsuario = resultado?.id_usuario || resultado?.user?.id_usuario || '';
-                const rol = (resultado?.categoria_usuario || resultado?.user?.categoria_usuario || '').toLowerCase();
+                const idUsuario = resultado?.usuario?.id_usuario || '';
+                const rol = (resultado?.usuario?.categoria_usuario || '').toLowerCase();
 
                 // Si más adelante quieres mandar a cada rol a su panel distinto, puedes bifurcar aquí:
                 // por ahora todos entran a agenda_diaria.php con su id_usuario
                 let paginaDestino = 'agenda_diaria.php';
                 if (rol === 'administrador' || rol === 'admin') {
-                    paginaDestino = 'agenda_diaria.php';
+                    paginaDestino = 'menu_administrador.php';
                 }
 
                 const destino = new URL(paginaDestino, window.location.href);
                 if (idUsuario) {
                     destino.searchParams.set('id_usuario', idUsuario);
                 }
-
+                
                 window.location.href = destino.href;
             } else {
                 if (mensajeError) {

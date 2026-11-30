@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/../services/sesion_manager.php';
+require_once __DIR__ . '/../utils/functions.php';
 require_once __DIR__ . '/../vendor/autoload.php';
 
 $currentUser = cargarSesion();
@@ -10,7 +11,7 @@ if (!isset($currentUser['rol']) || $currentUser['rol'] !== 'administrador') {
     exit();
 }
 
-$mensaje = null;
+$msg = null;
 $error = null;
 
 // Placeholder para cuando Dani y Minerva conecten la inserción en BD
@@ -19,7 +20,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($nombreGrupo === '') {
         $error = "El nombre del grupo es obligatorio.";
     } else {
-        $mensaje = "Formulario enviado correctamente (pendiente de conexión con BD).";
+        $name = $_POST['nombre_grupo'];
+        $archivo = $_FILES['icono_grupo'];
+
+        $result = false;
+        if(strlen($archivo['tmp_name']) > 0){
+            $img = file_get_contents($archivo['tmp_name']);
+            $result = insertGroup($name, $img);
+        } else $result = insertGroup($name);
+
+        if($result) $msg = "Grupo registrado";
+        else $error = "Problema en la creación del grupo, nombre ya registrado";
     }
 }
 
@@ -28,6 +39,6 @@ $twigEnv = new \Twig\Environment($loader);
 
 echo $twigEnv->render('registro_grupo.twig', [
     'usuario' => $currentUser,
-    'mensaje' => $mensaje,
+    'mensaje' => $msg,
     'error' => $error
 ]);

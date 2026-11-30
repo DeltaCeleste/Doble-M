@@ -395,7 +395,7 @@
     function getAllGroups(){
         $conn = connect();
 
-        $stmt = "SELECT * FROM agenda.grupo ORDER BY nombre_grupo ASC;";
+        $stmt = "SELECT id_grupo, nombre_grupo, TO_BASE64(imagen) AS imagen FROM agenda.grupo ORDER BY nombre_grupo ASC;";
         $result = $conn->query($stmt);
 
         $groups = array();
@@ -1062,15 +1062,18 @@ function getStudentPasswordLength($studentId) {
 
     // Grupo --------------------------------------------------------------------------------------
     // Crea un nuevo grupo con el nombre dado en la base de datos si no existe
-    function insertGroup($name){
+    function insertGroup($name, $img = ''){
         if(groupExists($name)) return false;
 
         $conn = connect();
-        $stmt = $conn->prepare("INSERT INTO agenda.grupo(id_grupo, nombre_grupo) VALUES (?, ?);");
+        if($img == '') $stmt = $conn->prepare("INSERT INTO agenda.grupo(id_grupo, nombre_grupo) VALUES (?, ?);");
+        else $stmt = $conn->prepare("INSERT INTO agenda.grupo(id_grupo, nombre_grupo, imagen) VALUES (?, ?, ?);");
 
         $idgrp = getNextGroupID();
 
-        $stmt->bind_param("is", $idgrp, $name);
+        if($img == '') $stmt->bind_param("is", $idgrp, $name);
+        else $stmt->bind_param("iss", $idgrp, $name, $img);
+
         $stmt->execute();
 
         $stmt->close();
