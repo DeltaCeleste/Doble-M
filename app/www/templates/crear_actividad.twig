@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crear Actividad - Doble Agenda</title>
+    <link rel="stylesheet" href="../css/personal.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <header class="top-bar">
+            <a href="agenda_profesor.php" class="icono-box" aria-label="Volver a la Agenda del Profesor">✕</a>
+            <div class="icono-box" aria-label="Menú principal">☰</div>
+        </header>
+
+        <main class="main-body">
+            <h1 class="titulo-pantalla">Crear Actividad</h1>
+
+            <section class="card-contenedor" aria-labelledby="form-titulo">
+                <h2 id="form-titulo" class="sr-only">
+                    Formulario para crear nueva actividad
+                </h2>
+
+                <div id="contenedor-errores" class="box-errores-cliente" role="alert" aria-live="assertive" tabindex="-1"></div>
+
+                <form id="form-crear-actividad" action="crear_actividad.php" method="POST" novalidate>
+                    <div class="form-campo">
+                        <label for="nombre-actividad">Nombre Actividad: *</label>
+                        <input type="text" id="nombre-actividad" name="activityName" class="form-input" placeholder="Ej: Taller de Lectura">
+                    </div>
+
+                    <div class="form-campo">
+                        <label for="fecha-actividad">Fecha de Realización: *</label>
+                        <input type="date" id="fecha-actividad" name="activityDate" class="form-input">
+                    </div>
+
+                    <div class="fila-horas">
+                        <div class="form-campo">
+                            <label for="hora-inicio">Hora de Inicio:</label>
+                            <input type="time" id="hora-inicio" name="startTime" class="form-input">
+                        </div>
+                        <div class="form-campo">
+                            <label for="hora-fin">Hora de Fin:</label>
+                            <input type="time" id="hora-fin" name="endTime" class="form-input">
+                        </div>
+                    </div>
+
+                    <div class="form-campo">
+                        <label for="descripcion-actividad">Tareas / Descripción:</label>
+                        <textarea id="descripcion-actividad" name="description" class="form-input" rows="3" placeholder="Indique las instrucciones o pasos de la actividad"></textarea>
+                    </div>
+
+                    <div class="contenedor-boton-centro">
+                        <button type="submit" class="btn-primario">Crear</button>
+                    </div>
+                </form>
+            </section>
+        </main>
+
+        <footer class="bottom-bar">
+            <div class="icono-box icono-pie" aria-label="Pie">⌂</div>
+        </footer>
+    </div>
+
+    <script src="../js/validacion_actividad.js"></script>
+</body>
+</html>

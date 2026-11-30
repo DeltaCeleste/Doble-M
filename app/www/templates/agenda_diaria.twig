@@ -13,7 +13,9 @@
             </div>
 
             <div class="datos-cabecera">
-                <h1 id="titulo-agenda-principal" class="titulo-agenda">Agenda</h1>
+                <h1 id="titulo-agenda-principal" class="titulo-agenda">
+                    {% if userRole == 'familia' %}Agenda del Hijo{% else %}Agenda{% endif %}
+                </h1>
                 <p class="texto-fecha">
                     <span class="sr-only">Fecha: {{ fecha_accesible|default('Jueves, 19 de Noviembre') }}</span>
                     <span aria-hidden="true">{{ fecha|default('📅 Jueves, 19 de Noviembre') }}</span>
@@ -25,31 +27,66 @@
                 {% endif %}
             </div>
         </div>
+
+        {# Navegación accesible por días para consultar fechas anteriores, posteriores o elegir fecha (Tarea F5.3) #}
+        <nav class="navegacion-dias" aria-label="Seleccionar día de la agenda" style="display: flex; justify-content: center; align-items: center; gap: 12px; margin: 16px auto; flex-wrap: wrap;">
+            <a href="{{ previousDateUrl }}" class="btn-dia-nav" aria-label="Ver día anterior" style="padding: 10px 16px; border: 2px solid #2C3E50; border-radius: 8px; background: #FFFFFF; color: #1A1A1A; font-weight: bold; text-decoration: none;">
+                ⬅️ Día anterior
+            </a>
+
+            <form action="agenda_diaria.php" method="GET" style="display: flex; align-items: center; gap: 8px; margin: 0;">
+                {% if userRole == 'familia' and studentId > 0 %}
+                    <input type="hidden" name="id_estudiante" value="{{ studentId }}">
+                {% endif %}
+                <label for="selector-fecha-agenda" class="sr-only">Elegir fecha</label>
+                <input type="date" id="selector-fecha-agenda" name="fecha" value="{{ selectedDate }}" style="min-height: 42px; padding: 6px 10px; border: 2px solid #2C3E50; border-radius: 8px; font-size: 1rem;">
+                <button type="submit" style="min-height: 42px; padding: 8px 16px; border: 2px solid #2C3E50; border-radius: 8px; background: #A4BEA7; color: #1A1A1A; font-weight: bold; cursor: pointer;">
+                    Ir
+                </button>
+            </form>
+
+            <a href="{{ nextDateUrl }}" class="btn-dia-nav" aria-label="Ver día siguiente" style="padding: 10px 16px; border: 2px solid #2C3E50; border-radius: 8px; background: #FFFFFF; color: #1A1A1A; font-weight: bold; text-decoration: none;">
+                Día siguiente ➡️
+            </a>
+        </nav>
     </section>
 
     <main id="contenido-principal" class="lista-actividades" tabindex="-1" aria-label="Actividades del día">
-        <ul class="lista-actividades-ul">
-            {% for actividad in actividades %}
-                <li class="item-actividad">
-                    <a href="{{ actividad.url|default('#tarea-' ~ actividad.id) }}"
-                       class="franja-actividad {{ actividad.activa ? 'es-activa' : '' }}"
-                       data-actividad-id="{{ actividad.id }}"
-                       aria-label="Hora {{ actividad.hora }}, actividad {{ actividad.nombre }}{{ actividad.activa ? ', actividad actual' : '' }}">
+        {% if actividades is not empty %}
+            <ul class="lista-actividades-ul">
+                {% for actividad in actividades %}
+                    <li class="item-actividad">
+                        <a href="{{ actividad.url|default('#tarea-' ~ actividad.id) }}"
+                           class="franja-actividad {{ actividad.activa ? 'es-activa' : '' }}"
+                           data-actividad-id="{{ actividad.id }}"
+                           aria-label="Hora {{ actividad.hora }}, actividad {{ actividad.nombre }}{{ actividad.activa ? ', actividad actual' : '' }}">
 
-                        <span class="circulo-hora" aria-hidden="true">
-                            <time datetime="{{ actividad.hora }}">{{ actividad.hora }}</time>
-                        </span>
+                            <span class="circulo-hora" aria-hidden="true">
+                                <time datetime="{{ actividad.hora }}">{{ actividad.hora }}</time>
+                            </span>
 
-                        <span class="caja-nombre-actividad">
-                            {% if actividad.img is defined and actividad.img %}
-                                <img src="data:image/png;base64,{{ actividad.img }}" alt="" aria-hidden="true" class="img-actividad">
-                            {% endif %}
-                            <span class="texto-actividad">{{ actividad.nombre }}</span>
-                        </span>
-                    </a>
-                </li>
-            {% endfor %}
-        </ul>
+                            <span class="caja-nombre-actividad">
+                                {% if actividad.img is defined and actividad.img %}
+                                    <img src="data:image/png;base64,{{ actividad.img }}" alt="" aria-hidden="true" class="img-actividad">
+                                {% endif %}
+                                <span class="texto-actividad">{{ actividad.nombre }}</span>
+                            </span>
+                        </a>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            {# Mensaje claro cuando no existen actividades programadas para el día seleccionado (Tarea F5.4) #}
+            <section class="mensaje-sin-actividades" role="status" aria-live="polite" style="max-width: 680px; margin: 24px auto; padding: 24px; background-color: #D1DBE4; border: 2px solid #2C3E50; border-radius: 12px; text-align: center;">
+                <span style="font-size: 2.2rem;" aria-hidden="true">📅</span>
+                <h2 style="margin: 10px 0 8px 0; font-size: 1.4rem; color: #1A1A1A;">
+                    No hay actividades programadas
+                </h2>
+                <p style="margin: 0; font-size: 1.1rem; color: #2C3E50;">
+                    No existen tareas ni actividades registradas para la fecha seleccionada ({{ fecha_accesible }}).
+                </p>
+            </section>
+        {% endif %}
     </main>
 {% endblock %}
 

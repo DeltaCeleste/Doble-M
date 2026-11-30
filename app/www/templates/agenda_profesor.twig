@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agenda del Profesor - Doble Agenda</title>
+    <link rel="stylesheet" href="../css/personal.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <header class="top-bar">
+            <span class="icono-box" aria-label="Usuario activo">👤</span>
+            <div class="icono-box" aria-label="Menú principal">☰</div>
+        </header>
+
+        <main class="main-body">
+            <div class="header-agenda">
+                <h1 class="titulo-pantalla" style="margin: 0;">Agenda del Profesor</h1>
+                <div class="barra-acciones">
+                    <a href="crear_actividad.php" class="btn-accion-secundaria">➕ Crear Actividad</a>
+                    <a href="asignar.php" class="btn-accion-secundaria">👥 Asignar</a>
+                </div>
+            </div>
+
+            {# Listado simplificado para reducir carga cognitiva #}
+            <section aria-label="Listado de actividades programadas para hoy" style="width: 100%; display: flex; justify-content: center;">
+                {% if todayActivities is not empty %}
+                    <div class="lista-actividades">
+                        {% for activity in todayActivities %}
+                            <article class="tarjeta-actividad">
+                                <div class="info-actividad">
+                                    <h2>{{ activity.titulo }}</h2>
+                                    <p><strong>🕒 Horario:</strong> {{ activity.horario }}</p>
+                                    <p><strong>📍 Ubicación:</strong> {{ activity.aula }}</p>
+                                </div>
+                                <div>
+                                    <a href="detalle_actividad.php?id={{ activity.id|url_encode }}" 
+                                       class="btn-ver-detalle" 
+                                       aria-label="Ver detalles de {{ activity.titulo }}">
+                                        Ver Detalle
+                                    </a>
+                                </div>
+                            </article>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="box-aviso-error" role="status" aria-live="polite">
+                        <span style="font-size: 2rem;" aria-hidden="true">ℹ️</span>
+                        <h2 style="margin: 8px 0;">Sin actividades programadas</h2>
+                        <p>No hay actividades registradas para hoy en este momento.</p>
+                    </div>
+                {% endif %}
+            </section>
+        </main>
+
+        <footer class="bottom-bar">
+            <div class="icono-box icono-pie" aria-label="Pie">⌂</div>
+        </footer>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalle de la Actividad - Doble Agenda</title>
+    <link rel="stylesheet" href="../css/personal.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <header class="top-bar">
+            <a href="agenda_profesor.php" class="icono-box" aria-label="Volver a la Agenda del Profesor">✕</a>
+            <div class="icono-box" aria-label="Menú principal">☰</div>
+        </header>
+
+        <main class="main-body">
+            <h1 class="titulo-pantalla">Detalle de la Actividad</h1>
+
+            {% if activity is not empty %}
+                <article class="card-contenedor" aria-labelledby="titulo-actividad-actual">
+                    <div class="seccion-dato">
+                        <h2 id="titulo-actividad-actual" style="font-size: 1.4rem; color: #2C3E50;">
+                            📌 {{ activity.titulo }}
+                        </h2>
+                        <p><strong>📅 Fecha:</strong> {{ activity.fecha }}</p>
+                        <p><strong>🕒 Horario:</strong> {{ activity.horario }}</p>
+                        <p><strong>📍 Ubicación / Aula:</strong> {{ activity.aula }}</p>
+                    </div>
+
+                    <div class="seccion-dato">
+                        <h2>📝 Descripción general:</h2>
+                        <p>{{ activity.descripcion }}</p>
+                    </div>
+
+                    {% if activity.instrucciones is not empty %}
+                        <div class="seccion-dato">
+                            <h2>📋 Pasos / Instrucciones a seguir:</h2>
+                            <ol class="lista-pasos">
+                                {% for step in activity.instrucciones %}
+                                    <li>{{ step }}</li>
+                                {% endfor %}
+                            </ol>
+                        </div>
+                    {% endif %}
+
+                    {% if activity.alumnos_participantes is not empty %}
+                        <div class="seccion-dato">
+                            <h2>👥 Alumnado participante:</h2>
+                            <table class="tabla-alumnos" aria-label="Lista de participantes">
+                                <thead>
+                                    <tr>
+                                        <th>Estudiante</th>
+                                        <th>Estado de la tarea</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for participant in activity.alumnos_participantes %}
+                                        <tr>
+                                            <td>{{ participant.nombre }}</td>
+                                            <td><strong>{{ participant.estado }}</strong></td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% endif %}
+
+                    <div class="contenedor-boton-centro">
+                        <a href="agenda_profesor.php" class="btn-volver">Volver a la Agenda</a>
+                    </div>
+                </article>
+
+            {% elseif statusParam == 'vacio' %}
+                <section class="box-aviso-error" role="status" aria-live="polite">
+                    <span style="font-size: 2rem;" aria-hidden="true">ℹ️</span>
+                    <h2 style="margin: 8px 0;">Sin actividades programadas</h2>
+                    <p>No existen actividades asignadas para esta franja temporal.</p>
+                    <a href="agenda_profesor.php" class="btn-volver">Volver a la Agenda</a>
+                </section>
+
+            {% else %}
+                <section class="box-aviso-error" role="alert" aria-live="assertive">
+                    <span style="font-size: 2rem;" aria-hidden="true">⚠️</span>
+                    <h2 style="margin: 8px 0;">Actividad no disponible</h2>
+                    <p>La actividad solicitada (ID: {{ requestedId }}) no existe o no se encuentra disponible actualmente.</p>
+                    <a href="agenda_profesor.php" class="btn-volver">Volver al listado</a>
+                </section>
+            {% endif %}
+
+        </main>
+
+        <footer class="bottom-bar">
+            <div class="icono-box icono-pie" aria-label="Pie">⌂</div>
+        </footer>
+    </div>
+
+</body>
+</html>
