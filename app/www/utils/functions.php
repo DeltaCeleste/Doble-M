@@ -1088,10 +1088,14 @@ function getStudentPasswordLength($studentId) {
         $idusr = getUserID($userName);
         $idgrp = getGroupID($groupName);
 
+        return insertUsrBelongsToGrpById($idusr, $idgrp);
+    }
+
+    function insertUsrBelongsToGrpById($idusr, $idgrp){
         if($idusr < 0) return 300;                                                   // Usuario inexistente
         if($idgrp < 0) return 301;                                                   // Grupo inexistente
         if(belongsToExists($idusr, $idgrp)) return 201;                              // Relación existente
-        $userCategory = getUserCategory($userName);
+        $userCategory = getUserCategoryById($idusr);
         if($userCategory != "estudiante" && $userCategory != "profesor") return 400; // Categoría inválida
 
         $conn = connect();

@@ -10,7 +10,7 @@
 
     <div class="app-container">
         <header class="top-bar">
-            <a href="agenda_profesor.php" class="icono-box" aria-label="Volver al panel principal">✕</a>
+            <a href="menu_administrador.php" class="icono-box" aria-label="Volver al panel principal">✕</a>
             <div class="icono-box" aria-label="Menú administrador">☰</div>
         </header>
 
@@ -41,7 +41,7 @@
                             <select id="select-usuario" name="userId" class="form-select" required>
                                 <option value="">-- Seleccione un profesor o estudiante --</option>
                                 {% for activeUser in activeUsers %}
-                                    <option value="{{ activeUser.id }}">{{ activeUser.name }}</option>
+                                    <option value="{{ activeUser.id }}">{{ activeUser.name }} ({{ activeUser.category }})</option>
                                 {% endfor %}
                             </select>
                         </div>
@@ -54,7 +54,7 @@
                             <select id="select-grupo" name="groupId" class="form-select" required>
                                 <option value="">-- Seleccione un grupo --</option>
                                 {% for groupItem in existingGroups %}
-                                    <option value="{{ groupItem.id }}">{{ groupItem.name }}</option>
+                                    <option value="{{ groupItem.id_grupo }}">{{ groupItem.nombre_grupo }}</option>
                                 {% endfor %}
                             </select>
                         </div>
