@@ -3,74 +3,77 @@
 require_once dirname(__DIR__) . '/vendor/autoload.php';
 require_once dirname(__DIR__) . '/services/sesion_manager.php';
 
+// Cargar sesión del usuario actual
 $currentUser = cargarSesion();
 
-if ($currentUser['rol'] == 'administrador') {
-    require_once dirname(__DIR__) . '/utils/functions.php';
+// Verificar que el usuario tenga permisos de administrador
+if (!isset($currentUser['rol']) || $currentUser['rol'] !== 'administrador') {
+    header('Location: ../test.php');
+    exit();
+}
 
-   // Obtener listados de responsables y estudiantes desde el backend (si devuelve -1 o error, usar array vacío)
-    $teachersList  = getTeachers();
-    $relativesList = getRelatives();
-    $studentsList  = getStudents();
+require_once dirname(__DIR__) . '/utils/functions.php';
 
-    if (!is_array($teachersList)) {
-        $teachersList = [];
-    }
-    if (!is_array($relativesList)) {
-        $relativesList = [];
-    }
-    if (!is_array($studentsList)) {
-        $studentsList = [];
-    }
+// Obtener listados de profesores, familiares y estudiantes desde el backend
+$teachersList = getTeachers();
+$relativesList = getRelatives();
+$studentsList = getStudents();
 
-    $supervisors = array_merge($teachersList, $relativesList);
+if (!is_array($teachersList)) {
+    $teachersList = [];
+}
+if (!is_array($relativesList)) {
+    $relativesList = [];
+}
+if (!is_array($studentsList)) {
+    $studentsList = [];
+}
 
-    $feedbackMessage = '';
-    $hasError        = false;
+// Combinar profesores y familiares en la lista unificada de responsables
+$supervisorsList = array_merge($teachersList, $relativesList);
 
-    // Procesar el envío del formulario de asignación
-    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-        $supervisorId = trim($_POST['supervisorId'] ?? '');
-        $studentId    = trim($_POST['studentId'] ?? '');
+$feedbackMessage = '';
+$hasError = false;
 
-        if (empty($supervisorId) || empty($studentId)) {
-            $feedbackMessage = 'Debe seleccionar obligatoriamente un responsable y un estudiante en el formulario.';
-            $hasError        = true;
-        } else {
-            $statusCode = insertUsrAssoc($studentId, $supervisorId);
+// Procesar el envío del formulario de vinculación
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $supervisorId = trim($_POST['supervisorId'] ?? '');
+    $studentId = trim($_POST['studentId'] ?? '');
 
-            switch ($statusCode) {
-                case 0:
-                    $feedbackMessage = 'Asignación realizada correctamente.';
-                    $hasError        = false;
-                    break;
-                case 202:
-                    $feedbackMessage = 'Asignación impedida: El estudiante y el responsable ya estaban asociados.';
-                    $hasError        = true;
-                    break;
-                case 300:
-                    $feedbackMessage = 'Asignación impedida: Alguno de los usuarios no existe.';
-                    $hasError        = true;
-                    break;
-                case 400:
-                    $feedbackMessage = 'Asignación impedida: Alguno de los usuarios no es de la categoría correcta.';
-                    $hasError        = true;
-                    break;
-            }
+    if (empty($supervisorId) || empty($studentId)) {
+        $feedbackMessage = 'Debe seleccionar obligatoriamente un responsable y un estudiante en el formulario.';
+        $hasError = true;
+    } else {
+        $statusCode = insertUsrAssoc($studentId, $supervisorId);
+
+        switch ($statusCode) {
+            case 0:
+                $feedbackMessage = 'Asignación realizada correctamente.';
+                $hasError = false;
+                break;
+            case 202:
+                $feedbackMessage = 'Asignación impedida: El estudiante y el responsable ya estaban asociados.';
+                $hasError = true;
+                break;
+            case 300:
+                $feedbackMessage = 'Asignación impedida: Alguno de los usuarios no existe.';
+                $hasError = true;
+                break;
+            case 400:
+                $feedbackMessage = 'Asignación impedida: Alguno de los usuarios no es de la categoría correcta.';
+                $hasError = true;
+                break;
         }
     }
-
-    // Cargar entorno Twig y renderizar la vista
-    $twigLoader = new \Twig\Loader\FilesystemLoader(dirname(__DIR__) . '/templates');
-    $twigEnv    = new \Twig\Environment($twigLoader);
-
-    echo $twigEnv->render('asociar_estudiante_responsable.twig', [
-        'message'     => $feedbackMessage,
-        'supervisors' => $supervisors,
-        'students'    => $studentsList,
-        'error'       => $hasError
-    ]);
-} else {
-    header("Location: ../test.php");
-    exit;
 }
+
+// Cargar entorno Twig y renderizar la vista
+$twigLoader = new \Twig\Loader\FilesystemLoader(dirname(__DIR__) . '/templates');
+$twigEnvironment = new \Twig\Environment($twigLoader);
+
+echo $twigEnvironment->render('asociar_estudiante_responsable.twig', [
+    'feedbackMessage' => $feedbackMessage,
+    'supervisorsList' => $supervisorsList,
+    'studentsList' => $studentsList,
+    'hasError' => $hasError
+]);

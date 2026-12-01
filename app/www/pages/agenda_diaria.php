@@ -1,90 +1,114 @@
 <?php
-// Gestión de sesión y consulta de agenda diaria (Estudiante y Familia - Tareas F5.1, F5.3, F5.4)
+// Gestión de sesión y consulta de agenda diaria (Estudiante, Familia y Profesor - Tareas F2.1, F2.3, F5.1, F5.3, F5.4)
 require_once dirname(__DIR__) . '/services/sesion_manager.php';
-$usuario = cargarSesion();
 
-if ($usuario['id'] != 0 && ($usuario['rol'] == 'estudiante' || $usuario['rol'] == 'familia')) {
+// Cargar sesión del usuario activo
+$currentUser = cargarSesion();
+
+if ($currentUser['id'] != 0 && ($currentUser['rol'] == 'estudiante' || $currentUser['rol'] == 'familia' || $currentUser['rol'] == 'profesor')) {
     require_once dirname(__DIR__) . '/utils/functions.php';
 
     // Fecha seleccionada para consultar actividades (por defecto hoy)
-    $selectedDate = $_GET['fecha'] ?? date('Y-m-d');
+    $selectedDate = $_GET['date'] ?? ($_GET['fecha'] ?? date('Y-m-d'));
     if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $selectedDate)) {
         $selectedDate = date('Y-m-d');
     }
 
-    // Si es familia, obtener el ID del hijo seleccionado; si es estudiante, su propio ID
-    if ($usuario['rol'] === 'familia') {
-        $studentId = isset($_GET['id_estudiante']) ? (int) $_GET['id_estudiante'] : (int) ($usuario['id_estudiante'] ?? 0);
-    } else {
-        $studentId = (int) $usuario['id'];
+    // Listado de hijos o estudiantes disponibles para el desplegable de Familia/Profesor (Tareas F2.1 y F2.3)
+    $associatedStudents = [];
+    if ($currentUser['rol'] === 'familia' || $currentUser['rol'] === 'profesor') {
+        $allStudents = getStudents();
+        if (is_array($allStudents)) {
+            $associatedStudents = $allStudents;
+        }
     }
 
-    $fotoEstudiante   = '';
-    $nombreEstudiante = '';
-    $formatoVisual    = 'texto';
-    $actividades      = [];
+    // Determinar el ID del estudiante cuya agenda se va a consultar
+    if ($currentUser['rol'] === 'familia' || $currentUser['rol'] === 'profesor') {
+        $requestedStudentId = $_GET['studentId'] ?? ($_GET['id_estudiante'] ?? ($currentUser['id_estudiante'] ?? 0));
+        $studentId = (int) $requestedStudentId;
 
+        // Si no se ha seleccionado ninguno aún y hay estudiantes disponibles, elegir el primero por defecto
+        if ($studentId === 0 && !empty($associatedStudents)) {
+            $studentId = (int) $associatedStudents[0]['id'];
+        }
+    } else {
+        $studentId = (int) $currentUser['id'];
+    }
+
+    $studentPhoto = '';
+    $studentName = '';
+    $visualFormat = 'texto';
+    $activitiesList = [];
+
+    // Obtener perfil y actividades programadas del estudiante seleccionado
     if ($studentId > 0) {
-        $perfil = getStudentProfileById($studentId);
+        $studentProfile = getStudentProfileById($studentId);
 
-        $nombreEstudiante = (string) ($perfil['nombre_usuario'] ?? '');
-        if (!empty($perfil['foto'])) {
-            $fotoEstudiante = $perfil['foto'];
+        $studentName = (string) ($studentProfile['nombre_usuario'] ?? '');
+        if (!empty($studentProfile['foto'])) {
+            $studentPhoto = $studentProfile['foto'];
         }
 
-        if (!empty($perfil['preferencias']['formato_visual'])) {
-            $formatoVisual = (string) $perfil['preferencias']['formato_visual'];
+        if (!empty($studentProfile['preferencias']['formato_visual'])) {
+            $visualFormat = (string) $studentProfile['preferencias']['formato_visual'];
         }
 
         // Consultar actividades programadas para el estudiante en la fecha indicada
-        $filas = getStudentActivitiesDetailsByDate($studentId, $selectedDate);
-        foreach ($filas as $index => $fila) {
-            $actividades[] = [
-                'id'     => (int) $fila['id'],
-                'hora'   => substr((string) $fila['hora_inicio'], 0, 5),
-                'nombre' => (string) $fila['nombre_actividad'],
-                'img'    => $fila['img'],
-                'activa' => ($index === 0),
-                'url'    => 'detalles_tarea.php?id_padre=' . (int) $fila['id'] . '&paso=1&fecha=' . urlencode((string) $fila['fecha']) . ($usuario['rol'] === 'familia' ? '&id_estudiante=' . $studentId : ''),
-            ];
+        $activityRows = getStudentActivitiesDetailsByDate($studentId, $selectedDate);
+        if (is_array($activityRows)) {
+            foreach ($activityRows as $index => $rowItem) {
+                $activitiesList[] = [
+                    'id' => (int) $rowItem['id'],
+                    'time' => substr((string) $rowItem['hora_inicio'], 0, 5),
+                    'name' => (string) $rowItem['nombre_actividad'],
+                    'image' => $rowItem['img'],
+                    'isActive' => ($index === 0),
+                    'url' => 'detalles_tarea.php?id_padre=' . (int) $rowItem['id']
+                        . '&paso=1&fecha=' . urlencode((string) $rowItem['fecha'])
+                        . ($currentUser['rol'] !== 'estudiante' ? '&id_estudiante=' . $studentId : ''),
+                ];
+            }
         }
     }
 
     // Calcular fechas anterior y siguiente para la navegación entre días (Tarea F5.3)
-    $timestamp       = strtotime($selectedDate);
-    $previousDate    = date('Y-m-d', strtotime('-1 day', $timestamp));
-    $nextDate        = date('Y-m-d', strtotime('+1 day', $timestamp));
-    $studentQueryStr = ($usuario['rol'] === 'familia' && $studentId > 0) ? '&id_estudiante=' . $studentId : '';
+    $currentTimestamp = strtotime($selectedDate);
+    $previousDate = date('Y-m-d', strtotime('-1 day', $currentTimestamp));
+    $nextDate = date('Y-m-d', strtotime('+1 day', $currentTimestamp));
+    $studentQueryParam = ($currentUser['rol'] !== 'estudiante' && $studentId > 0) ? '&studentId=' . $studentId : '';
 
-    $dias  = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
-    $meses = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
-    $fechaTextoPlano = $timestamp
-        ? $dias[(int) date('w', $timestamp)] . ', ' . date('j', $timestamp) . ' de ' . $meses[(int) date('n', $timestamp) - 1]
+    $dayNames = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
+    $monthNames = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
+    $formattedDateText = $currentTimestamp
+        ? $dayNames[(int) date('w', $currentTimestamp)] . ', ' . date('j', $currentTimestamp) . ' de ' . $monthNames[(int) date('n', $currentTimestamp) - 1]
         : $selectedDate;
 
-    $datosAgendaDiaria = [
-        'logo_url'           => '',
-        'foto_estudiante'    => $fotoEstudiante,
-        'nombre_estudiante'  => $nombreEstudiante,
-        'fecha'              => '📅 ' . $fechaTextoPlano,
-        'fecha_accesible'    => $fechaTextoPlano,
-        'formato_visual'     => $formatoVisual,
-        'icono_inferior_url' => '',
-        'actividades'        => $actividades,
-        'userRole'           => $usuario['rol'],
-        'selectedDate'       => $selectedDate,
-        'previousDateUrl'    => 'agenda_diaria.php?fecha=' . urlencode($previousDate) . $studentQueryStr,
-        'nextDateUrl'        => 'agenda_diaria.php?fecha=' . urlencode($nextDate) . $studentQueryStr,
-        'studentId'          => $studentId,
+    // Preparar datos para la plantilla Twig
+    $dailyAgendaData = [
+        'logoUrl' => '',
+        'studentPhoto' => $studentPhoto,
+        'studentName' => $studentName,
+        'dateDisplay' => '📅 ' . $formattedDateText,
+        'accessibleDate' => $formattedDateText,
+        'visualFormat' => $visualFormat,
+        'bottomIconUrl' => '',
+        'activitiesList' => $activitiesList,
+        'associatedStudents' => $associatedStudents,
+        'userRole' => $currentUser['rol'],
+        'selectedDate' => $selectedDate,
+        'previousDateUrl' => 'agenda_diaria.php?date=' . urlencode($previousDate) . $studentQueryParam,
+        'nextDateUrl' => 'agenda_diaria.php?date=' . urlencode($nextDate) . $studentQueryParam,
+        'studentId' => $studentId,
     ];
 
     require_once dirname(__DIR__) . '/vendor/autoload.php';
 
-    $loader = new \Twig\Loader\FilesystemLoader(dirname(__DIR__) . '/templates');
-    $twig   = new \Twig\Environment($loader);
+    $twigLoader = new \Twig\Loader\FilesystemLoader(dirname(__DIR__) . '/templates');
+    $twigEnvironment = new \Twig\Environment($twigLoader);
 
-    echo $twig->render('agenda_diaria.twig', $datosAgendaDiaria);
+    echo $twigEnvironment->render('agenda_diaria.twig', $dailyAgendaData);
 } else {
-    header("Location: ../test.php"); // Cambiése por index.php cuando se implemente
-    exit;
+    header('Location: ../test.php');
+    exit();
 }

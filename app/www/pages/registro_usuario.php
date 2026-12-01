@@ -1,63 +1,68 @@
 <?php
+// Carga de dependencias para la gestión de sesión y motor de plantillas Twig
 require_once __DIR__ . '/../services/sesion_manager.php';
 require_once __DIR__ . '/../vendor/autoload.php';
 
+// Obtener los datos de la sesión activa
 $currentUser = cargarSesion();
 
-// Verificamos que el usuario tenga rol de administrador
+// Verificar que el usuario tenga permisos de administrador
 if (!isset($currentUser['rol']) || $currentUser['rol'] !== 'administrador') {
-    header("Location: ../test.php");
+    header('Location: ../test.php');
     exit();
 }
 
-// Listado de pictogramas disponibles para la contraseña visual de estudiantes
-$pictogramas = [
-    ['id' => 'pic1', 'nombre' => 'Sol', 'icono' => '☀️'],
-    ['id' => 'pic2', 'nombre' => 'Luna', 'icono' => '🌙'],
-    ['id' => 'pic3', 'nombre' => 'Estrella', 'icono' => '⭐'],
-    ['id' => 'pic4', 'nombre' => 'Corazón', 'icono' => '❤️'],
-    ['id' => 'pic5', 'nombre' => 'Casa', 'icono' => '🏠'],
-    ['id' => 'pic6', 'nombre' => 'Árbol', 'icono' => '🌳'],
-    ['id' => 'pic7', 'nombre' => 'Perro', 'icono' => '🐶'],
-    ['id' => 'pic8', 'nombre' => 'Gato', 'icono' => '🐱']
+// Catálogo de pictogramas disponibles para la contraseña visual de estudiantes
+$pictogramList = [
+    ['id' => 'pic1', 'name' => 'Sol', 'icon' => '☀️'],
+    ['id' => 'pic2', 'name' => 'Luna', 'icon' => '🌙'],
+    ['id' => 'pic3', 'name' => 'Estrella', 'icon' => '⭐'],
+    ['id' => 'pic4', 'name' => 'Corazón', 'icon' => '❤️'],
+    ['id' => 'pic5', 'name' => 'Casa', 'icon' => '🏠'],
+    ['id' => 'pic6', 'name' => 'Árbol', 'icon' => '🌳'],
+    ['id' => 'pic7', 'name' => 'Perro', 'icon' => '🐶'],
+    ['id' => 'pic8', 'name' => 'Gato', 'icon' => '🐱']
 ];
 
-$mensaje = null;
-$error = null;
+$successMessage = null;
+$errorMessage = null;
 
-// Placeholder para cuando Dani y Minerva conecten la inserción en BD
+// Validar los datos recibidos al enviar el formulario de registro
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $nombre = trim($_POST['nombre_usuario'] ?? '');
-    $categoria = $_POST['categoria'] ?? '';
-    $tipoContrasena = $_POST['tipo_contrasena'] ?? 'texto';
+    $userName = trim($_POST['userName'] ?? '');
+    $userCategory = $_POST['userCategory'] ?? '';
+    $passwordType = $_POST['passwordType'] ?? 'texto';
 
-    if ($nombre === '' || $categoria === '') {
-        $error = "Por favor, rellena el nombre y la categoría.";
-    } elseif ($categoria === 'estudiante' && $tipoContrasena === 'pictograma') {
-        $pass1 = $_POST['pass_picto'] ?? '';
-        $pass2 = $_POST['repite_pass_picto'] ?? '';
-        if ($pass1 === '' || $pass1 !== $pass2) {
-            $error = "Las secuencias de pictogramas no coinciden o están incompletas.";
+    if ($userName === '' || $userCategory === '') {
+        $errorMessage = 'Por favor, rellena el nombre y la categoría.';
+    } elseif ($userCategory === 'estudiante' && $passwordType === 'pictograma') {
+        $pictogramPass = $_POST['pictogramPassword'] ?? '';
+        $pictogramPassRepeat = $_POST['pictogramPasswordRepeat'] ?? '';
+
+        if ($pictogramPass === '' || $pictogramPass !== $pictogramPassRepeat) {
+            $errorMessage = 'Las secuencias de pictogramas no coinciden o están incompletas.';
         } else {
-            $mensaje = "Usuario estudiante (pictograma) listo para guardar en BD.";
+            $successMessage = 'Usuario estudiante (pictograma) listo para guardar en BD.';
         }
     } else {
-        $pass1 = $_POST['contrasena'] ?? '';
-        $pass2 = $_POST['repite_contrasena'] ?? '';
-        if ($pass1 === '' || $pass1 !== $pass2) {
-            $error = "Las contraseñas no coinciden o están vacías.";
+        $textPass = $_POST['textPassword'] ?? '';
+        $textPassRepeat = $_POST['textPasswordRepeat'] ?? '';
+
+        if ($textPass === '' || $textPass !== $textPassRepeat) {
+            $errorMessage = 'Las contraseñas no coinciden o están vacías.';
         } else {
-            $mensaje = "Usuario registrado en el formulario (pendiente de conexión con BD).";
+            $successMessage = 'Usuario registrado en el formulario (pendiente de conexión con BD).';
         }
     }
 }
 
-$loader = new \Twig\Loader\FilesystemLoader(__DIR__ . '/../templates');
-$twigEnv = new \Twig\Environment($loader);
+// Inicializar Twig y renderizar la vista de registro de usuario
+$twigLoader = new \Twig\Loader\FilesystemLoader(__DIR__ . '/../templates');
+$twigEnvironment = new \Twig\Environment($twigLoader);
 
-echo $twigEnv->render('registro_usuario.twig', [
-    'usuario' => $currentUser,
-    'pictogramas' => $pictogramas,
-    'mensaje' => $mensaje,
-    'error' => $error
+echo $twigEnvironment->render('registro_usuario.twig', [
+    'currentUser' => $currentUser,
+    'pictogramList' => $pictogramList,
+    'successMessage' => $successMessage,
+    'errorMessage' => $errorMessage
 ]);

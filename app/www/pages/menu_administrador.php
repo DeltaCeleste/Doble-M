@@ -1,18 +1,22 @@
 <?php
+// Carga de dependencias para la gestión de sesión y motor de plantillas Twig
 require_once __DIR__ . '/../services/sesion_manager.php';
 require_once __DIR__ . '/../vendor/autoload.php';
 
+// Obtener los datos del usuario autenticado actualmente
 $currentUser = cargarSesion();
 
-// Verificamos que el usuario tenga rol de administrador
-if (!isset($currentUser['rol']) || $currentUser['rol'] !== 'administrador') {
-    header("Location: ../test.php");
+// Verificar que el usuario tenga el rol de administrador antes de mostrar la vista
+if (!isset($currentUser['rol']) \vert{}\vert{}$currentUser['rol'] !== 'administrador') {
+    header('Location: ../test.php');
     exit();
 }
 
-$loader = new \Twig\Loader\FilesystemLoader(__DIR__ . '/../templates');
-$twigEnv = new \Twig\Environment($loader);
+// Configurar el cargador y el entorno de Twig
+$twigLoader = new \Twig\Loader\FilesystemLoader(__DIR__ . '/../templates');
+$twigEnvironment = new \Twig\Environment($twigLoader);
 
-echo $twigEnv->render('menu_administrador.twig', [
-    'usuario' => $currentUser
+// Renderizar la plantilla principal del menú de administración
+echo $twigEnvironment->render('menu_administrador.twig', [
+    'currentUser' => $currentUser
 ]);
