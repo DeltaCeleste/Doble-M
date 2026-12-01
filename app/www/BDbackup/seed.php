@@ -102,7 +102,7 @@ try {
     ");
 
     $pdo->exec("
-        INSERT INTO formato_visual (Tipo) VALUES
+        INSERT INTO formato_visual (tipo) VALUES
         ('pictograma'),
         ('texto'),
         ('mixto');
