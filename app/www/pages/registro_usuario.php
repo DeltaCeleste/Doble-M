@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/../services/sesion_manager.php';
+require_once __DIR__ . '/../utils/functions.php';
 require_once __DIR__ . '/../vendor/autoload.php';
 
 $currentUser = cargarSesion();
@@ -41,21 +42,29 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         } else {
             $mensaje = "Usuario estudiante (pictograma) listo para guardar en BD.";
         }
-    } else {
+    } else { // Estudiante con contraseña u otro usuario
         $pass1 = $_POST['contrasena'] ?? '';
         $pass2 = $_POST['repite_contrasena'] ?? '';
         if ($pass1 === '' || $pass1 !== $pass2) {
             $error = "Las contraseñas no coinciden o están vacías.";
         } else {
+
+
             $mensaje = "Usuario registrado en el formulario (pendiente de conexión con BD).";
         }
     }
 }
 
+$categories = array_diff(getAllCategories(), ['administrador']);
+arsort($categories);
+$formats = getAllFormats();
+
 $loader = new \Twig\Loader\FilesystemLoader(__DIR__ . '/../templates');
 $twigEnv = new \Twig\Environment($loader);
 
 echo $twigEnv->render('registro_usuario.twig', [
+    'categories' => $categories,
+    'formats' => $formats,
     'usuario' => $currentUser,
     'pictogramas' => $pictogramas,
     'mensaje' => $mensaje,

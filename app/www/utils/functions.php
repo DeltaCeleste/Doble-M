@@ -588,6 +588,24 @@
         return true;
     }
 
+    // Consulta todas las categorías de la BD
+    function getAllCategories(){
+        $conn = connect();
+
+        $stmt = "SELECT tipo FROM agenda.categoria_usr;";
+        $result = $conn->query($stmt);
+
+        $categories = array();
+        while ($row = $result->fetch_assoc()) {
+            $categories[] = $row["tipo"];
+        }
+        $result->close();
+        
+        disconnect($conn);
+
+        return $categories;
+    }
+
     // Actividades ------------------------------------------------------------------------------------
     // Consulta las actividades programadas entre dos fechas
     function getActivitiesByDateRange($startDate, $endDate) {
@@ -1013,6 +1031,25 @@ function getStudentPasswordLength($studentId) {
         disconnect($conn);
 
         return $preferences;
+    }
+
+    // Formato visual --------------------------------------------------------------------------------------
+    // Obtiene todos los formatos disponibles en la BD
+    function getAllFormats(){
+        $conn = connect();
+
+        $stmt = "SELECT tipo FROM agenda.formato_visual;";
+        $result = $conn->query($stmt);
+
+        $formats = array();
+        while ($row = $result->fetch_assoc()) {
+            $formats[] = $row["tipo"];
+        }
+        $result->close();
+        
+        disconnect($conn);
+
+        return $formats;
     }
 
 

@@ -162,9 +162,9 @@
                     <div class="field-group" style="margin-bottom: 0;">
                         <label for="categoria">Categoría:</label>
                         <select id="categoria" name="categoria" required>
-                            <option value="profesor">Profesor</option>
-                            <option value="familiar">Familiar</option>
-                            <option value="estudiante">Estudiante</option>
+                            {% for c in categories %}
+                                <option value="{{ c }}">{{ c }}</option>
+                            {% endfor %}
                         </select>
                     </div>
                 </div>
@@ -181,8 +181,9 @@
             <div id="grupo_tipo_contrasena" class="field-group hidden">
                 <label for="tipo_contrasena">Tipo de Contraseña:</label>
                 <select id="tipo_contrasena" name="tipo_contrasena">
-                    <option value="texto">Texto</option>
-                    <option value="pictograma">Pictograma</option>
+                    {% for f in formats %}
+                        <option value="{{ f }}">{{ f }}</option>
+                    {% endfor %}
                 </select>
             </div>
 
