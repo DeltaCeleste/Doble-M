@@ -31,15 +31,15 @@
 
         {# Desplegable accesible para seleccionar el hijo o estudiante (Tareas F2.1 y F2.3) #}
         {% if (userRole == 'familia' or userRole == 'profesor') and associatedStudents is not empty %}
-            <form action="agenda_diaria.php" method="GET" aria-label="Seleccionar estudiante" style="max-width: 480px; margin: 14px auto 0; display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap;">
+            <form action="agenda_diaria.php" method="GET" class="student-selector-form" aria-label="Seleccionar estudiante">
                 <input type="hidden" name="date" value="{{ selectedDate }}">
-                <label for="student-selector" style="font-weight: bold; color: #1A1A1A;">
+                <label for="student-selector" class="student-selector-label">
                     {% if userRole == 'familia' %}Seleccionar hijo:{% else %}Seleccionar estudiante:{% endif %}
                 </label>
                 <select id="student-selector"
                         name="studentId"
-                        onchange="this.form.submit()"
-                        style="min-height: 42px; padding: 8px 12px; border: 2px solid #2C3E50; border-radius: 8px; background: #FFFFFF; font-size: 1rem;">
+                        class="student-selector-input"
+                        onchange="this.form.submit()">
                     {% for childItem in associatedStudents %}
                         <option value="{{ childItem.id }}" {% if childItem.id == studentId %}selected{% endif %}>
                             {{ childItem.name }}
@@ -50,23 +50,23 @@
         {% endif %}
 
         {# Navegación accesible por días para consultar fechas anteriores, posteriores o elegir fecha (Tarea F5.3) #}
-        <nav class="navegacion-dias" aria-label="Seleccionar día de la agenda" style="display: flex; justify-content: center; align-items: center; gap: 12px; margin: 16px auto; flex-wrap: wrap;">
-            <a href="{{ previousDateUrl }}" class="btn-dia-nav" aria-label="Ver día anterior" style="padding: 10px 16px; border: 2px solid #2C3E50; border-radius: 8px; background: #FFFFFF; color: #1A1A1A; font-weight: bold; text-decoration: none;">
+        <nav class="navegacion-dias" aria-label="Seleccionar día de la agenda">
+            <a href="{{ previousDateUrl }}" class="btn-dia-nav" aria-label="Ver día anterior">
                 ⬅️ Día anterior
             </a>
 
-            <form action="agenda_diaria.php" method="GET" style="display: flex; align-items: center; gap: 8px; margin: 0;">
+            <form action="agenda_diaria.php" method="GET" class="date-picker-form">
                 {% if userRole != 'estudiante' and studentId > 0 %}
                     <input type="hidden" name="studentId" value="{{ studentId }}">
                 {% endif %}
                 <label for="agenda-date-picker" class="sr-only">Elegir fecha</label>
-                <input type="date" id="agenda-date-picker" name="date" value="{{ selectedDate }}" style="min-height: 42px; padding: 6px 10px; border: 2px solid #2C3E50; border-radius: 8px; font-size: 1rem;">
-                <button type="submit" style="min-height: 42px; padding: 8px 16px; border: 2px solid #2C3E50; border-radius: 8px; background: #A4BEA7; color: #1A1A1A; font-weight: bold; cursor: pointer;">
+                <input type="date" id="agenda-date-picker" name="date" class="agenda-date-input" value="{{ selectedDate }}">
+                <button type="submit" class="agenda-date-submit">
                     Ir
                 </button>
             </form>
 
-            <a href="{{ nextDateUrl }}" class="btn-dia-nav" aria-label="Ver día siguiente" style="padding: 10px 16px; border: 2px solid #2C3E50; border-radius: 8px; background: #FFFFFF; color: #1A1A1A; font-weight: bold; text-decoration: none;">
+            <a href="{{ nextDateUrl }}" class="btn-dia-nav" aria-label="Ver día siguiente">
                 Día siguiente ➡️
             </a>
         </nav>
@@ -99,12 +99,12 @@
             </ul>
         {% else %}
             {# Mensaje claro cuando no existen actividades programadas para el día seleccionado (Tarea F5.4) #}
-            <section class="mensaje-sin-actividades" role="status" aria-live="polite" style="max-width: 680px; margin: 24px auto; padding: 24px; background-color: #D1DBE4; border: 2px solid #2C3E50; border-radius: 12px; text-align: center;">
-                <span style="font-size: 2.2rem;" aria-hidden="true">📅</span>
-                <h2 style="margin: 10px 0 8px 0; font-size: 1.4rem; color: #1A1A1A;">
+            <section class="mensaje-sin-actividades" role="status" aria-live="polite">
+                <span class="empty-agenda-icon" aria-hidden="true">📅</span>
+                <h2 class="empty-agenda-title">
                     No hay actividades programadas
                 </h2>
-                <p style="margin: 0; font-size: 1.1rem; color: #2C3E50;">
+                <p class="empty-agenda-text">
                     No existen tareas ni actividades registradas para la fecha seleccionada ({{ accessibleDate }}).
                 </p>
             </section>

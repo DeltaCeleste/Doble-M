@@ -5,81 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Registro de Grupo</title>
     <link rel="stylesheet" href="../css/personal.css">
-    <style>
-        /* Contenedor principal del formulario de registro de grupo */
-        .admin-form-container {
-            max-width: 700px;
-            margin: 30px auto;
-            padding: 30px;
-            background-color: #e6ecf2;
-            border: 2px solid #2c3e50;
-            border-radius: 12px;
-        }
-        /* Distribución horizontal entre el campo de nombre y el icono circular */
-        .group-form-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 24px;
-            margin-bottom: 30px;
-        }
-        .group-input-group {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-        .group-input-group label {
-            font-weight: bold;
-            font-size: 1.1rem;
-        }
-        .group-input-group input[type="text"] {
-            padding: 12px;
-            font-size: 1rem;
-            border: 1px solid #2c3e50;
-            border-radius: 6px;
-        }
-        .group-photo-box {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 8px;
-        }
-        .photo-circle {
-            width: 110px;
-            height: 110px;
-            border-radius: 50%;
-            border: 2px solid #2c3e50;
-            background-color: #ffffff;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-            cursor: pointer;
-            font-size: 0.9rem;
-            text-align: center;
-            padding: 8px;
-        }
-        .photo-circle img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-        .submit-register-btn {
-            display: block;
-            margin: 0 auto;
-            padding: 14px 40px;
-            font-size: 1.15rem;
-            font-weight: bold;
-            background-color: #c5d5e4;
-            border: 2px solid #2c3e50;
-            border-radius: 10px;
-            cursor: pointer;
-        }
-        .submit-register-btn:hover {
-            background-color: #b0c6db;
-        }
-    </style>
 </head>
 <body>
     {# Barra superior de navegación #}
@@ -89,14 +14,14 @@
     </header>
 
     <main>
-        <h1 style="text-align: center; margin-top: 20px;">Registro de Grupo</h1>
+        <h1 class="text-center-title">Registro de Grupo</h1>
 
         {# Mensajes de error o confirmación #}
         {% if errorMessage %}
-            <p role="alert" style="color: #b00020; text-align: center; font-weight: bold;">{{ errorMessage }}</p>
+            <p role="alert" class="alert-error-text">{{ errorMessage }}</p>
         {% endif %}
         {% if successMessage %}
-            <p role="status" style="color: #1b5e20; text-align: center; font-weight: bold;">{{ successMessage }}</p>
+            <p role="status" class="alert-success-text">{{ successMessage }}</p>
         {% endif %}
 
         <form action="registro_grupo.php" method="POST" enctype="multipart/form-data" class="admin-form-container">
@@ -111,7 +36,7 @@
                     <label for="group-icon-input" class="photo-circle" id="circle-preview-box">
                         <span>Subir icono</span>
                     </label>
-                    <input type="file" id="group-icon-input" name="groupIcon" accept="image/*" style="display: none;">
+                    <input type="file" id="group-icon-input" name="groupIcon" accept="image/*" class="hidden">
                 </div>
             </div>
 

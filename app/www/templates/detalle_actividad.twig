@@ -9,6 +9,7 @@
 <body>
 
     <div class="app-container">
+        {# Barra superior con enlace de retorno a la agenda del profesor #}
         <header class="top-bar">
             <a href="agenda_profesor.php" class="icono-box" aria-label="Volver a la Agenda del Profesor">✕</a>
             <div class="icono-box" aria-label="Menú principal">☰</div>
@@ -17,10 +18,11 @@
         <main class="main-body">
             <h1 class="titulo-pantalla">Detalle de la Actividad</h1>
 
+            {# Mostrar información completa si la actividad solicitada existe #}
             {% if activity is not empty %}
                 <article class="card-contenedor" aria-labelledby="titulo-actividad-actual">
                     <div class="seccion-dato">
-                        <h2 id="titulo-actividad-actual" style="font-size: 1.4rem; color: #2C3E50;">
+                        <h2 id="titulo-actividad-actual" class="current-activity-heading">
                             📌 {{ activity.titulo }}
                         </h2>
                         <p><strong>📅 Fecha:</strong> {{ activity.fecha }}</p>
@@ -33,6 +35,7 @@
                         <p>{{ activity.descripcion }}</p>
                     </div>
 
+                    {# Pasos secuenciales de la actividad si están definidos #}
                     {% if activity.instrucciones is not empty %}
                         <div class="seccion-dato">
                             <h2>📋 Pasos / Instrucciones a seguir:</h2>
@@ -44,6 +47,7 @@
                         </div>
                     {% endif %}
 
+                    {# Tabla con el estado actual de los estudiantes asignados #}
                     {% if activity.alumnos_participantes is not empty %}
                         <div class="seccion-dato">
                             <h2>👥 Alumnado participante:</h2>
@@ -72,17 +76,19 @@
                 </article>
 
             {% elseif statusParam == 'vacio' %}
+                {# Aviso informativo cuando no existen actividades en la franja consultada #}
                 <section class="box-aviso-error" role="status" aria-live="polite">
-                    <span style="font-size: 2rem;" aria-hidden="true">ℹ️</span>
-                    <h2 style="margin: 8px 0;">Sin actividades programadas</h2>
+                    <span class="info-icon-large" aria-hidden="true">ℹ️</span>
+                    <h2 class="info-title-spaced">Sin actividades programadas</h2>
                     <p>No existen actividades asignadas para esta franja temporal.</p>
                     <a href="agenda_profesor.php" class="btn-volver">Volver a la Agenda</a>
                 </section>
 
             {% else %}
+                {# Alerta cuando el identificador de la actividad no existe o no está disponible #}
                 <section class="box-aviso-error" role="alert" aria-live="assertive">
-                    <span style="font-size: 2rem;" aria-hidden="true">⚠️</span>
-                    <h2 style="margin: 8px 0;">Actividad no disponible</h2>
+                    <span class="info-icon-large" aria-hidden="true">⚠️</span>
+                    <h2 class="info-title-spaced">Actividad no disponible</h2>
                     <p>La actividad solicitada (ID: {{ requestedId }}) no existe o no se encuentra disponible actualmente.</p>
                     <a href="agenda_profesor.php" class="btn-volver">Volver al listado</a>
                 </section>
@@ -90,6 +96,7 @@
 
         </main>
 
+        {# Barra inferior de navegación #}
         <footer class="bottom-bar">
             <div class="icono-box icono-pie" aria-label="Pie">⌂</div>
         </footer>

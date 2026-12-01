@@ -18,7 +18,7 @@
         <main class="main-body">
             {# Cabecera con título y botones principales de acción para profesor y familia #}
             <div class="header-agenda">
-                <h1 class="titulo-pantalla" style="margin: 0;">Agenda del Profesor</h1>
+                <h1 class="titulo-pantalla no-margin">Agenda del Profesor</h1>
                 <div class="barra-acciones">
                     <a href="crear_actividad.php" class="btn-accion-secundaria">➕ Crear Actividad</a>
                     <a href="asignar.php" class="btn-accion-secundaria">👥 Asignar</a>
@@ -27,7 +27,7 @@
             </div>
 
             {# Listado simplificado para reducir carga cognitiva #}
-            <section aria-label="Listado de actividades programadas para hoy" style="width: 100%; display: flex; justify-content: center;">
+            <section aria-label="Listado de actividades programadas para hoy" class="full-width-center">
                 {% if todayActivities is not empty %}
                     <div class="lista-actividades">
                         {% for activityItem in todayActivities %}
@@ -50,8 +50,8 @@
                 {% else %}
                     {# Mensaje informativo cuando no existen actividades registradas en el día #}
                     <div class="box-aviso-error" role="status" aria-live="polite">
-                        <span style="font-size: 2rem;" aria-hidden="true">ℹ️</span>
-                        <h2 style="margin: 8px 0;">Sin actividades programadas</h2>
+                        <span class="info-icon-large" aria-hidden="true">ℹ️</span>
+                        <h2 class="info-title-spaced">Sin actividades programadas</h2>
                         <p>No hay actividades registradas para hoy en este momento.</p>
                     </div>
                 {% endif %}

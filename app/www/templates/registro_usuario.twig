@@ -5,139 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Registro de Usuario</title>
     <link rel="stylesheet" href="../css/personal.css">
-    <style>
-        /* Contenedor del formulario adaptado a formato escritorio */
-        .user-form-container {
-            max-width: 780px;
-            margin: 25px auto 50px;
-            padding: 30px;
-            background-color: #e6ecf2;
-            border: 2px solid #2c3e50;
-            border-radius: 12px;
-        }
-        /* Fila superior con campos principales y selector de foto */
-        .top-user-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 24px;
-            margin-bottom: 20px;
-        }
-        .user-fields-col {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-        }
-        .field-group {
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-            margin-bottom: 16px;
-        }
-        .field-group label {
-            font-weight: bold;
-            font-size: 1.05rem;
-        }
-        .field-group input[type="text"],
-        .field-group input[type="password"],
-        .field-group select {
-            padding: 12px;
-            font-size: 1rem;
-            border: 1px solid #2c3e50;
-            border-radius: 6px;
-            background-color: #ffffff;
-        }
-        /* Vista previa circular para la fotografía de perfil */
-        .photo-circle {
-            width: 110px;
-            height: 110px;
-            border-radius: 50%;
-            border: 2px solid #2c3e50;
-            background-color: #ffffff;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-            cursor: pointer;
-            font-size: 0.9rem;
-            text-align: center;
-            padding: 8px;
-        }
-        .photo-circle img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-        /* Estilos de selección de contraseña mediante pictogramas */
-        .pictogram-section {
-            margin-top: 10px;
-        }
-        .pictogram-slots {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 12px;
-            max-width: 420px;
-            margin: 10px 0 20px;
-        }
-        .pictogram-slot {
-            height: 75px;
-            background-color: #ffffff;
-            border: 2px dashed #2c3e50;
-            border-radius: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 2rem;
-        }
-        .pictogram-palette {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin: 12px 0 20px;
-            padding: 12px;
-            background-color: #f4f7fa;
-            border-radius: 8px;
-            border: 1px solid #b0bec5;
-        }
-        .pictogram-btn {
-            padding: 10px 14px;
-            font-size: 1.6rem;
-            background-color: #ffffff;
-            border: 1px solid #2c3e50;
-            border-radius: 8px;
-            cursor: pointer;
-        }
-        .pictogram-btn:hover {
-            background-color: #d8e2eb;
-        }
-        .clear-pictogram-btn {
-            padding: 8px 14px;
-            font-size: 0.9rem;
-            background-color: #f8d7da;
-            border: 1px solid #842029;
-            border-radius: 6px;
-            cursor: pointer;
-            margin-bottom: 15px;
-        }
-        .submit-register-btn {
-            display: block;
-            margin: 25px auto 0;
-            padding: 14px 44px;
-            font-size: 1.15rem;
-            font-weight: bold;
-            background-color: #c5d5e4;
-            border: 2px solid #2c3e50;
-            border-radius: 10px;
-            cursor: pointer;
-        }
-        .submit-register-btn:hover {
-            background-color: #b0c6db;
-        }
-        .hidden {
-            display: none !important;
-        }
-    </style>
 </head>
 <body>
     {# Barra superior de navegación hacia el menú de administrador #}
@@ -147,25 +14,25 @@
     </header>
 
     <main>
-        <h1 style="text-align: center; margin-top: 20px;">Registro de Usuario</h1>
+        <h1 class="text-center-title">Registro de Usuario</h1>
 
         {# Mensajes de error o confirmación tras procesar el formulario #}
         {% if errorMessage %}
-            <p role="alert" style="color: #b00020; text-align: center; font-weight: bold;">{{ errorMessage }}</p>
+            <p role="alert" class="alert-error-text">{{ errorMessage }}</p>
         {% endif %}
         {% if successMessage %}
-            <p role="status" style="color: #1b5e20; text-align: center; font-weight: bold;">{{ successMessage }}</p>
+            <p role="status" class="alert-success-text">{{ successMessage }}</p>
         {% endif %}
 
         <form action="registro_usuario.php" method="POST" enctype="multipart/form-data" class="user-form-container">
             <div class="top-user-row">
                 <div class="user-fields-col">
-                    <div class="field-group" style="margin-bottom: 0;">
+                    <div class="field-group no-margin-bottom">
                         <label for="user-name-input">Nombre de Usuario:</label>
                         <input type="text" id="user-name-input" name="userName" required>
                     </div>
 
-                    <div class="field-group" style="margin-bottom: 0;">
+                    <div class="field-group no-margin-bottom">
                         <label for="user-category-select">Categoría:</label>
                         <select id="user-category-select" name="userCategory" required>
                             {% for c in categories %}
@@ -180,7 +47,7 @@
                     <label for="user-photo-input" class="photo-circle" id="photo-preview-box">
                         <span>Subir foto</span>
                     </label>
-                    <input type="file" id="user-photo-input" name="userPhoto" accept="image/*" style="display: none;">
+                    <input type="file" id="user-photo-input" name="userPhoto" accept="image/*" class="hidden">
                 </div>
             </div>
 
@@ -209,7 +76,7 @@
 
             {# Bloque de contraseña visual mediante secuencia de pictogramas #}
             <div id="pictogram-password-block" class="pictogram-section hidden">
-                <p style="font-weight: bold; margin-bottom: 6px;">Selecciona 4 pictogramas para la contraseña:</p>
+                <p class="pictogram-instruction">Selecciona 4 pictogramas para la contraseña:</p>
                 <div class="pictogram-palette" role="group" aria-label="Pictogramas disponibles">
                     {% for pictogramItem in pictogramList %}
                         <button type="button"
@@ -222,7 +89,7 @@
                     {% endfor %}
                 </div>
 
-                <label style="font-weight: bold;">Contraseña:</label>
+                <label class="bold-label">Contraseña:</label>
                 <div class="pictogram-slots" id="first-password-slots">
                     <div class="pictogram-slot"></div>
                     <div class="pictogram-slot"></div>
@@ -232,7 +99,7 @@
                 <button type="button" class="clear-pictogram-btn" onclick="clearPictogramSequence(1)">Borrar contraseña</button>
 
                 <br>
-                <label style="font-weight: bold;">Repite la contraseña:</label>
+                <label class="bold-label">Repite la contraseña:</label>
                 <div class="pictogram-slots" id="second-password-slots">
                     <div class="pictogram-slot"></div>
                     <div class="pictogram-slot"></div>

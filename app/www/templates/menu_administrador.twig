@@ -5,37 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Menú Administrador</title>
     <link rel="stylesheet" href="../css/personal.css">
-    <style>
-        /* Contenedor principal centrado para las opciones del administrador */
-        .admin-menu-container {
-            max-width: 600px;
-            margin: 40px auto;
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-            padding: 20px;
-        }
-        /* Estilo accesible para los botones principales de navegación */
-        .admin-menu-btn {
-            display: block;
-            width: 100%;
-            padding: 22px;
-            font-size: 1.25rem;
-            font-weight: bold;
-            text-align: center;
-            text-decoration: none;
-            color: #1a1a1a;
-            background-color: #d8e2eb;
-            border: 2px solid #2c3e50;
-            border-radius: 10px;
-            transition: background-color 0.2s ease, transform 0.1s ease;
-        }
-        .admin-menu-btn:hover,
-        .admin-menu-btn:focus {
-            background-color: #b8cce0;
-            transform: translateY(-2px);
-        }
-    </style>
 </head>
 <body>
     {# Barra superior con acciones de cierre de sesión y menú #}
@@ -45,7 +14,7 @@
     </header>
 
     <main>
-        <h1 style="text-align: center; margin-top: 20px;">Menú Administrador</h1>
+        <h1 class="text-center-title">Menú Administrador</h1>
 
         {# Navegación hacia las distintas pantallas de gestión administrativa #}
         <nav class="admin-menu-container" aria-label="Opciones de administración">

@@ -364,3 +364,352 @@ legend.seccion-legend {
     height: 32px;
     font-size: 1rem;
 }
+
+/* ==========================================================================
+   Estilos generales de vistas de Administrador y Agenda Diaria (sin inline)
+   ========================================================================== */
+
+.text-center-title {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.alert-error-text {
+    color: #b00020;
+    text-align: center;
+    font-weight: bold;
+}
+
+.alert-success-text {
+    color: #1b5e20;
+    text-align: center;
+    font-weight: bold;
+}
+
+.no-margin {
+    margin: 0 !important;
+}
+
+.no-margin-bottom {
+    margin-bottom: 0 !important;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Menú Administrador */
+.admin-menu-container {
+    max-width: 600px;
+    margin: 40px auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px;
+}
+
+.admin-menu-btn {
+    display: block;
+    width: 100%;
+    padding: 22px;
+    font-size: 1.25rem;
+    font-weight: bold;
+    text-align: center;
+    text-decoration: none;
+    color: #1a1a1a;
+    background-color: #d8e2eb;
+    border: 2px solid #2c3e50;
+    border-radius: 10px;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.admin-menu-btn:hover,
+.admin-menu-btn:focus {
+    background-color: #b8cce0;
+    transform: translateY(-2px);
+}
+
+/* Formularios de Registro de Usuario y Grupo */
+.user-form-container {
+    max-width: 780px;
+    margin: 25px auto 50px;
+    padding: 30px;
+    background-color: #e6ecf2;
+    border: 2px solid #2c3e50;
+    border-radius: 12px;
+}
+
+.admin-form-container {
+    max-width: 700px;
+    margin: 30px auto;
+    padding: 30px;
+    background-color: #e6ecf2;
+    border: 2px solid #2c3e50;
+    border-radius: 12px;
+}
+
+.top-user-row,
+.group-form-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 20px;
+}
+
+.user-fields-col,
+.group-input-group {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 16px;
+}
+
+.field-group label,
+.group-input-group label,
+.bold-label {
+    font-weight: bold;
+    font-size: 1.05rem;
+}
+
+.field-group input[type="text"],
+.field-group input[type="password"],
+.field-group select,
+.group-input-group input[type="text"] {
+    padding: 12px;
+    font-size: 1rem;
+    border: 1px solid #2c3e50;
+    border-radius: 6px;
+    background-color: #ffffff;
+}
+
+.group-photo-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.photo-circle {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    border: 2px solid #2c3e50;
+    background-color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    cursor: pointer;
+    font-size: 0.9rem;
+    text-align: center;
+    padding: 8px;
+}
+
+.photo-circle img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.pictogram-section {
+    margin-top: 10px;
+}
+
+.pictogram-instruction {
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+.pictogram-slots {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    max-width: 420px;
+    margin: 10px 0 20px;
+}
+
+.pictogram-slot {
+    height: 75px;
+    background-color: #ffffff;
+    border: 2px dashed #2c3e50;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+}
+
+.pictogram-palette {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 12px 0 20px;
+    padding: 12px;
+    background-color: #f4f7fa;
+    border-radius: 8px;
+    border: 1px solid #b0bec5;
+}
+
+.pictogram-btn {
+    padding: 10px 14px;
+    font-size: 1.6rem;
+    background-color: #ffffff;
+    border: 1px solid #2c3e50;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.pictogram-btn:hover {
+    background-color: #d8e2eb;
+}
+
+.clear-pictogram-btn {
+    padding: 8px 14px;
+    font-size: 0.9rem;
+    background-color: #f8d7da;
+    border: 1px solid #842029;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-bottom: 15px;
+}
+
+.submit-register-btn {
+    display: block;
+    margin: 25px auto 0;
+    padding: 14px 44px;
+    font-size: 1.15rem;
+    font-weight: bold;
+    background-color: #c5d5e4;
+    border: 2px solid #2c3e50;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.submit-register-btn:hover {
+    background-color: #b0c6db;
+}
+
+/* Agenda Diaria: selector de estudiante y navegación por días */
+.student-selector-form {
+    max-width: 480px;
+    margin: 14px auto 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.student-selector-label {
+    font-weight: bold;
+    color: #1a1a1a;
+}
+
+.student-selector-input {
+    min-height: 42px;
+    padding: 8px 12px;
+    border: 2px solid #2c3e50;
+    border-radius: 8px;
+    background-color: #ffffff;
+    font-size: 1rem;
+}
+
+.navegacion-dias {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin: 16px auto;
+    flex-wrap: wrap;
+}
+
+.btn-dia-nav {
+    padding: 10px 16px;
+    border: 2px solid #2c3e50;
+    border-radius: 8px;
+    background-color: #ffffff;
+    color: #1a1a1a;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.date-picker-form {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+}
+
+.agenda-date-input {
+    min-height: 42px;
+    padding: 6px 10px;
+    border: 2px solid #2c3e50;
+    border-radius: 8px;
+    font-size: 1rem;
+}
+
+.agenda-date-submit {
+    min-height: 42px;
+    padding: 8px 16px;
+    border: 2px solid #2c3e50;
+    border-radius: 8px;
+    background-color: #a4bea7;
+    color: #1a1a1a;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.mensaje-sin-actividades {
+    max-width: 680px;
+    margin: 24px auto;
+    padding: 24px;
+    background-color: #d1dbe4;
+    border: 2px solid #2c3e50;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.empty-agenda-icon {
+    font-size: 2.2rem;
+}
+
+.empty-agenda-title {
+    margin: 10px 0 8px 0;
+    font-size: 1.4rem;
+    color: #1a1a1a;
+}
+
+.empty-agenda-text {
+    margin: 0;
+    font-size: 1.1rem;
+    color: #2c3e50;
+}
+
+/* Agenda Profesor */
+.full-width-center {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.info-icon-large {
+    font-size: 2rem;
+}
+
+.info-title-spaced {
+    margin: 8px 0;
+}
+
+/* Título de actividad actual en detalle_actividad.twig */
+.current-activity-heading {
+    font-size: 1.4rem;
+    color: #2c3e50;
+}
