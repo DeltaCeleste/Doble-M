@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: database:3306
--- Tiempo de generación: 30-11-2026 a las 16:52:54
+-- Tiempo de generación: 01-12-2026 a las 13:58:29
 -- Versión del servidor: 8.4.13
 -- Versión de PHP: 8.3.36
 
@@ -96,7 +96,8 @@ CREATE TABLE `asociado` (
 
 INSERT INTO `asociado` (`id_estudiante`, `id_responsable`) VALUES
 (1, 2),
-(1, 3);
+(1, 3),
+(5, 3);
 
 -- --------------------------------------------------------
 
@@ -162,14 +163,14 @@ INSERT INTO `crea` (`id_creador`, `id_actividad`) VALUES
 --
 
 CREATE TABLE `formato_visual` (
-  `Tipo` varchar(25) NOT NULL
+  `tipo` varchar(25) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
 -- Volcado de datos para la tabla `formato_visual`
 --
 
-INSERT INTO `formato_visual` (`Tipo`) VALUES
+INSERT INTO `formato_visual` (`tipo`) VALUES
 ('picto'),
 ('texto');
 
@@ -233,7 +234,9 @@ CREATE TABLE `pertenece` (
 INSERT INTO `pertenece` (`id_usuario`, `id_grupo`) VALUES
 (1, 1),
 (2, 1),
-(5, 1);
+(2, 2),
+(5, 1),
+(5, 2);
 
 -- --------------------------------------------------------
 
@@ -363,7 +366,7 @@ ALTER TABLE `crea`
 -- Indices de la tabla `formato_visual`
 --
 ALTER TABLE `formato_visual`
-  ADD PRIMARY KEY (`Tipo`);
+  ADD PRIMARY KEY (`tipo`);
 
 --
 -- Indices de la tabla `grupo`
@@ -480,7 +483,7 @@ ALTER TABLE `pertenece`
 -- Filtros para la tabla `preferencia`
 --
 ALTER TABLE `preferencia`
-  ADD CONSTRAINT `preferencia_ibfk_1` FOREIGN KEY (`formato_visual`) REFERENCES `formato_visual` (`Tipo`) ON DELETE RESTRICT ON UPDATE RESTRICT;
+  ADD CONSTRAINT `preferencia_ibfk_1` FOREIGN KEY (`formato_visual`) REFERENCES `formato_visual` (`tipo`) ON DELETE RESTRICT ON UPDATE RESTRICT;
 
 --
 -- Filtros para la tabla `usuario`
