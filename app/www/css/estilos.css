@@ -1296,3 +1296,60 @@ button:focus-visible,
     outline: 3px solid rgba(37, 99, 235, 0.3);
     outline-offset: 2px;
 }
+
+/* ==========================================================================
+   SELECTOR DE HIJO - FAMILIA (HU-F2)
+   ========================================================================== */
+
+.selector-hijo-familia {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 10px clamp(18px, 3vw, 32px);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.selector-hijo-label {
+    font-family: 'Atkinson Hyperlegible', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--texto-oscuro);
+}
+
+.selector-hijo-opciones {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.boton-selector-hijo {
+    min-height: 44px;
+    min-width: 44px;
+    padding: 8px 18px;
+    font-family: 'Atkinson Hyperlegible', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-decoration: none;
+    color: var(--texto-oscuro);
+    background-color: var(--blanco);
+    border: 2px solid var(--borde-suave);
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+.boton-selector-hijo.hijo-seleccionado {
+    background-color: var(--verde-apagado);
+    border: 3px solid var(--foco-accesible);
+}
+
+.boton-selector-hijo:hover {
+    background-color: var(--verde-apagado);
+}
+
+.boton-selector-hijo:focus-visible {
+    outline: 4px solid var(--foco-accesible);
+    outline-offset: 2px;
+}

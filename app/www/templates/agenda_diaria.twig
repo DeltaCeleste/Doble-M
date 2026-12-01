@@ -1,56 +1,131 @@
+
 {% extends "base.twig" %}
 
 {% block titulo %}Agenda{% endblock %}
 
 {% block contenido %}
-    <section class="cabecera-agenda" aria-labelledby="titulo-agenda-principal">
+
+    {# Selector de hijo para usuarios familia (HU-F2) #}
+    {% if rol is defined and rol == 'familia' and children is defined and children|length > 0 %}
+        <nav class="selector-hijo-familia" aria-label="Seleccionar hijo">
+
+            <label class="selector-hijo-label" for="selector-hijo">
+                Viendo agenda de:
+            </label>
+
+            <select
+                id="selector-hijo"
+                class="boton-selector-hijo"
+                onchange="window.location.href=this.value"
+            >
+                {% for child in children %}
+                    <option
+                        value="agenda_diaria.php?id_hijo={{ child.id }}"
+                        {% if child.id == selectedChildId %}selected{% endif %}
+                    >
+                        {{ child.nombre }}
+                    </option>
+                {% endfor %}
+            </select>
+
+        </nav>
+    {% endif %}
+
+    {# Cabecera con la información del estudiante y la fecha #}
+    <section
+        class="cabecera-agenda"
+        aria-labelledby="titulo-agenda-principal"
+    >
         <div class="tarjeta-cabecera">
+
             <div class="circulo-foto-estudiante">
                 {% if foto_estudiante is defined and foto_estudiante %}
-                    <img src="data:image/jpeg;base64,{{ foto_estudiante }}"
-                         alt="{{ nombre_estudiante ? 'Foto de perfil de ' ~ nombre_estudiante : 'Foto de perfil del estudiante' }}">
+                    <img
+                        src="data:image/jpeg;base64,{{ foto_estudiante }}"
+                        alt="{{ nombre_estudiante ? 'Foto de perfil de ' ~ nombre_estudiante : 'Foto de perfil del estudiante' }}"
+                    >
                 {% endif %}
             </div>
 
             <div class="datos-cabecera">
-                <h1 id="titulo-agenda-principal" class="titulo-agenda">Agenda</h1>
+
+                <h1
+                    id="titulo-agenda-principal"
+                    class="titulo-agenda"
+                >
+                    Agenda
+                </h1>
+
                 <p class="texto-fecha">
-                    <span class="sr-only">Fecha: {{ fecha_accesible|default('Jueves, 19 de Noviembre') }}</span>
-                    <span aria-hidden="true">{{ fecha|default('📅 Jueves, 19 de Noviembre') }}</span>
+                    <span class="sr-only">
+                        Fecha: {{ fecha_accesible|default('Jueves, 19 de Noviembre') }}
+                    </span>
+
+                    <span aria-hidden="true">
+                        {{ fecha|default('📅 Jueves, 19 de Noviembre') }}
+                    </span>
                 </p>
+
                 {% if nombre_estudiante is defined and nombre_estudiante %}
                     <p class="nombre-estudiante">
-                        <span class="sr-only">Estudiante: </span>{{ nombre_estudiante }}
+                        <span class="sr-only">Estudiante: </span>
+                        {{ nombre_estudiante }}
                     </p>
                 {% endif %}
+
             </div>
         </div>
     </section>
 
-    <main id="contenido-principal" class="lista-actividades" tabindex="-1" aria-label="Actividades del día">
+    {# Listado de actividades del día #}
+    <main
+        id="contenido-principal"
+        class="lista-actividades"
+        tabindex="-1"
+        aria-label="Actividades del día"
+    >
         <ul class="lista-actividades-ul">
-            {% for actividad in actividades %}
+
+            {% for activity in actividades %}
                 <li class="item-actividad">
-                    <a href="{{ actividad.url|default('#tarea-' ~ actividad.id) }}"
-                       class="franja-actividad {{ actividad.activa ? 'es-activa' : '' }}"
-                       data-actividad-id="{{ actividad.id }}"
-                       aria-label="Hora {{ actividad.hora }}, actividad {{ actividad.nombre }}{{ actividad.activa ? ', actividad actual' : '' }}">
+
+                    <a
+                        href="{{ activity.url|default('#tarea-' ~ activity.id) }}"
+                        class="franja-actividad {{ activity.activa ? 'es-activa' : '' }}"
+                        data-actividad-id="{{ activity.id }}"
+                        aria-label="Hora {{ activity.hora }}, actividad {{ activity.nombre }}{{ activity.activa ? ', actividad actual' : '' }}"
+                    >
 
                         <span class="circulo-hora" aria-hidden="true">
-                            <time datetime="{{ actividad.hora }}">{{ actividad.hora }}</time>
+                            <time datetime="{{ activity.hora }}">
+                                {{ activity.hora }}
+                            </time>
                         </span>
 
                         <span class="caja-nombre-actividad">
-                            {% if actividad.img is defined and actividad.img %}
-                                <img src="data:image/png;base64,{{ actividad.img }}" alt="" aria-hidden="true" class="img-actividad">
+
+                            {% if activity.img is defined and activity.img %}
+                                <img
+                                    src="data:image/png;base64,{{ activity.img }}"
+                                    alt=""
+                                    aria-hidden="true"
+                                    class="img-actividad"
+                                >
                             {% endif %}
-                            <span class="texto-actividad">{{ actividad.nombre }}</span>
+
+                            <span class="texto-actividad">
+                                {{ activity.nombre }}
+                            </span>
+
                         </span>
                     </a>
+
                 </li>
             {% endfor %}
+
         </ul>
     </main>
+
 {% endblock %}
 
 {% block scripts %}
