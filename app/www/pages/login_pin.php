@@ -24,7 +24,7 @@ echo $twig->render('login_pin.twig', [
     'nombre_estudiante'    => $estudiante['nombre_usuario'],
     'foto_estudiante'      => !empty($estudiante['foto']) ? 'data:image/png;base64,' . $estudiante['foto'] : '',
     'pictogramas_opciones' => $pictogramas,
-    'longitud_contraseña'  => $longitudPass,
+    'longitud_contrasena'  => $longitudPass,
     'secuencia_esperada'   => implode('-', $secuenciaCorrecta),
     'action_url'           => '../api/login_pictograma.php',
     'url_inicio'           => 'elige_clase.php'

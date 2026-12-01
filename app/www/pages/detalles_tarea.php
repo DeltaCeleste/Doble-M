@@ -7,51 +7,58 @@ require_once dirname(__DIR__) . '/vendor/autoload.php';
 use Twig\Environment;
 use Twig\Loader\FilesystemLoader;
 
+// Inicializar motor de plantillas Twig
 $loader = new FilesystemLoader(dirname(__DIR__) . '/templates');
 $twig = new Environment($loader);
 
-$usuario = cargarSesion();
-$idUsuario = (int) ($usuario['id'] ?? 1);
-if ($idUsuario <= 0) $idUsuario = 1;
+// Recuperar sesión activa del estudiante
+$user = cargarSesion();
+$userId = (int) ($user['id'] ?? 1);
+if ($userId <= 0) {
+    $userId = 1;
+}
 
-$idPadre = isset($_GET['id_padre'])
+// Obtener parámetros de navegación (actividad padre, número de paso y fecha)
+$parentActivityId = isset($_GET['id_padre'])
     ? (int) $_GET['id_padre']
     : (isset($_GET['id']) ? (int) $_GET['id'] : 0);
 
-$numPaso = isset($_GET['paso']) ? max(1, (int) $_GET['paso']) : 1;
-$fechaConsulta = (!empty($_GET['fecha']) && preg_match('/^\d{4}-\d{2}-\d{2}$/', $_GET['fecha']))
+$stepNumber = isset($_GET['paso']) ? max(1, (int) $_GET['paso']) : 1;
+$queryDate = (!empty($_GET['fecha']) && preg_match('/^\d{4}-\d{2}-\d{2}$/', $_GET['fecha']))
     ? $_GET['fecha']
-    : '2026-11-18';
+    : date('Y-m-d');
 
-$urlAgenda = 'agenda_diaria.php?fecha=' . urlencode($fechaConsulta);
+$agendaUrl = 'agenda_diaria.php?fecha=' . urlencode($queryDate);
 
-if ($idPadre <= 0) {
-    header('Location: ' . $urlAgenda);
+if ($parentActivityId <= 0) {
+    header('Location: ' . $agendaUrl);
     exit;
 }
 
-// 1. Perfil y actividad padre del día
-$perfil = getStudentProfileById($idUsuario);
-$nombreEstudiante = (string) ($perfil['nombre_usuario'] ?? '');
-$fotoEstudiante = construirDataUriImagen($perfil['foto'] ?? null, 'image/jpeg');
+// 1. Obtener perfil del estudiante y localizar la actividad padre del día
+$profile = getStudentProfileById($userId);
+$studentName = (string) ($profile['nombre_usuario'] ?? '');
+$studentPhoto = construirDataUriImagen($profile['foto'] ?? null, 'image/jpeg');
 
-$actividadesDia = getStudentActivitiesDetailsByDate($idUsuario, $fechaConsulta);
-$actividadPadre = null;
-foreach ($actividadesDia as $act) {
-    $idActFila = isset($act['id_actividad']) ? (int) $act['id_actividad'] : (int) $act['id'];
-    if ($idActFila === $idPadre) {
-        $actividadPadre = $act;
+$dailyActivities = getStudentActivitiesDetailsByDate($userId, $queryDate);
+$parentActivity = null;
+foreach ($dailyActivities as $activityRow) {
+    $rowActivityId = isset($activityRow['id_actividad'])
+        ? (int) $activityRow['id_actividad']
+        : (int) $activityRow['id'];
+    if ($rowActivityId === $parentActivityId) {
+        $parentActivity = $activityRow;
         break;
     }
 }
 
-if (!$actividadPadre) {
-    header('Location: ' . $urlAgenda);
+if (!$parentActivity) {
+    header('Location: ' . $agendaUrl);
     exit;
 }
 
-// 2. Consultar los pasos en paso_actividad + actividad
-$pasos = [];
+// 2. Consultar los pasos secuenciales asociados a la actividad padre
+$steps = [];
 $conn = connect();
 $stmt = $conn->prepare("
     SELECT 
@@ -67,74 +74,77 @@ $stmt = $conn->prepare("
 ");
 
 if ($stmt) {
-    $stmt->bind_param("i", $idPadre);
+    $stmt->bind_param("i", $parentActivityId);
     $stmt->execute();
-    $res = $stmt->get_result();
-    while ($row = $res->fetch_assoc()) {
-        $pasos[] = $row;
+    $result = $stmt->get_result();
+    while ($row = $result->fetch_assoc()) {
+        $steps[] = $row;
     }
     $stmt->close();
 }
+disconnect($conn);
 
-// Si no tiene subpasos en paso_actividad, usa la propia actividad como Tarea 1
-if (empty($pasos)) {
-    $pasos[] = [
+// Si la actividad no tiene subpasos registrados, tratar la propia actividad como Tarea 1
+if (empty($steps)) {
+    $steps[] = [
         'num_paso'         => 1,
-        'id_actividad'     => $idPadre,
-        'nombre_actividad' => $actividadPadre['nombre_actividad'],
-        'descripcion'      => $actividadPadre['descripcion'] ?? '',
-        'img'              => $actividadPadre['img'] ?? null,
+        'id_actividad'     => $parentActivityId,
+        'nombre_actividad' => $parentActivity['nombre_actividad'],
+        'descripcion'      => $parentActivity['descripcion'] ?? '',
+        'img'              => $parentActivity['img'] ?? null,
     ];
 }
 
-$totalPasos = count($pasos);
-if ($numPaso > $totalPasos) {
-    header('Location: ' . $urlAgenda);
+$totalSteps = count($steps);
+if ($stepNumber > $totalSteps) {
+    header('Location: ' . $agendaUrl);
     exit;
 }
 
-$pasoActual = $pasos[$numPaso - 1];
-$haySiguiente = ($numPaso < $totalPasos);
+$currentStep = $steps[$stepNumber - 1];
+$hasNext = ($stepNumber < $totalSteps);
 
-$urlSiguienteTarea = $haySiguiente
-    ? 'detalles_tarea.php?id_padre=' . $idPadre . '&paso=' . ($numPaso + 1) . '&fecha=' . urlencode($fechaConsulta)
-    : $urlAgenda;
+// Calcular URL de navegación hacia el siguiente paso o retorno a la agenda
+$nextTaskUrl = $hasNext
+    ? 'detalles_tarea.php?id_padre=' . $parentActivityId . '&paso=' . ($stepNumber + 1) . '&fecha=' . urlencode($queryDate)
+    : $agendaUrl;
 
-// Si el paso no tiene imagen propia (NULL), hereda la de la actividad padre
-$imgPasoSrc = construirDataUriImagen($pasoActual['img'] ?? null, 'image/png');
-if ($imgPasoSrc === '') {
-    $imgPasoSrc = construirDataUriImagen($actividadPadre['img'] ?? null, 'image/png');
+// Si el paso no tiene imagen propia, heredar la imagen de la actividad padre
+$stepImageSrc = construirDataUriImagen($currentStep['img'] ?? null, 'image/png');
+if ($stepImageSrc === '') {
+    $stepImageSrc = construirDataUriImagen($parentActivity['img'] ?? null, 'image/png');
 }
 
-$pictogramas = [];
-if ($imgPasoSrc !== '') {
-    $pictogramas[] = [
-        'src'   => $imgPasoSrc,
-        'alt'   => 'Pictograma de ' . (string) $pasoActual['nombre_actividad'],
-        'texto' => '',
+$pictograms = [];
+if ($stepImageSrc !== '') {
+    $pictograms[] = [
+        'src'  => $stepImageSrc,
+        'alt'  => 'Pictograma de ' . (string) $currentStep['nombre_actividad'],
+        'text' => '',
     ];
 }
 
-$descripcionTexto = trim((string) $pasoActual['nombre_actividad']);
-if (!empty($pasoActual['descripcion'])) {
-    $descripcionTexto .= ': ' . trim((string) $pasoActual['descripcion']);
+$descriptionText = trim((string) $currentStep['nombre_actividad']);
+if (!empty($currentStep['descripcion'])) {
+    $descriptionText .= ': ' . trim((string) $currentStep['descripcion']);
 }
 
+// Renderizar plantilla Twig con variables normalizadas en inglés (camelCase)
 echo $twig->render('detalles_tarea.twig', [
-    'titulo_superior'         => (string) $actividadPadre['nombre_actividad'],
-    'numero_tarea'            => (int) $pasoActual['num_paso'],
-    'nombre_tarea'            => (string) $pasoActual['nombre_actividad'],
-    'descripcion_tarea'       => $descripcionTexto,
-    'pictogramas_descripcion' => $pictogramas,
-    'img_tarea'               => $imgPasoSrc,
-    'id_paso'                 => $pasoActual['id_actividad'],
-    'id_estudiante'           => $idUsuario,
-    'foto_estudiante'         => $fotoEstudiante,
-    'nombre_estudiante'       => $nombreEstudiante,
-    'hora_tarea'              => $actividadPadre['hora_inicio'],
-    'url_inicio'              => $urlAgenda,
-    'url_siguiente'           => $urlSiguienteTarea,
-    'hay_siguiente'           => $haySiguiente,
-    'url_agenda'              => $urlAgenda,
-    'fecha'                   => $fechaConsulta
+    'topTitle'              => (string) $parentActivity['nombre_actividad'],
+    'taskNumber'            => (int) $currentStep['num_paso'],
+    'taskName'              => (string) $currentStep['nombre_actividad'],
+    'taskDescription'       => $descriptionText,
+    'descriptionPictograms' => $pictograms,
+    'taskImage'             => $stepImageSrc,
+    'stepId'                => $currentStep['id_actividad'],
+    'studentId'             => $userId,
+    'studentPhoto'          => $studentPhoto,
+    'studentName'           => $studentName,
+    'taskTime'              => $parentActivity['hora_inicio'],
+    'homeUrl'               => $agendaUrl,
+    'nextUrl'               => $nextTaskUrl,
+    'hasNext'               => $hasNext,
+    'agendaUrl'             => $agendaUrl,
+    'date'                  => $queryDate
 ]);

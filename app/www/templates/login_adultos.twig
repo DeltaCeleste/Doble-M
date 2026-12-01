@@ -1,14 +1,16 @@
 {% extends "base.twig" %}
 
+{# Configuración de cabecera y navegación #}
 {% block titulo %}Iniciar sesión · Profesorado, familias y administración{% endblock %}
 
 {% block enlace_salto %}#contenido-login-adultos{% endblock %}
 {% block texto_salto %}Saltar al formulario de inicio de sesión{% endblock %}
 
 {% block opciones_menu %}
-    <a href="{{ url_inicio|default('elige_clase.php') }}" class="enlace-menu">Volver a elegir clase</a>
+    <a href="{{ homeUrl|default('elige_clase.php') }}" class="enlace-menu">Volver a elegir clase</a>
 {% endblock %}
 
+{# Formulario principal de acceso para familias, profesorado y administración #}
 {% block contenido %}
     <main id="contenido-login-adultos" class="zona-login-estudiante" tabindex="-1" aria-labelledby="titulo-login-adultos">
         <div class="tarjeta-login">
@@ -22,7 +24,7 @@
             </h1>
 
             <form id="form-login-adultos"
-                  action="{{ action_url|default('../api/login.php') }}"
+                  action="{{ actionUrl|default('../api/login.php') }}"
                   method="POST"
                   class="formulario-login"
                   novalidate>
@@ -31,7 +33,7 @@
                     <label for="input-usuario-adulto" class="etiqueta-login">Usuario:</label>
                     <input type="text"
                            id="input-usuario-adulto"
-                           name="nombre_usuario"
+                           name="username"
                            class="campo-texto-login"
                            autocomplete="username"
                            required
@@ -42,7 +44,7 @@
                     <label for="input-password-adulto" class="etiqueta-login">Contraseña:</label>
                     <input type="password"
                            id="input-password-adulto"
-                           name="contrasena"
+                           name="password"
                            class="campo-texto-login"
                            autocomplete="current-password"
                            required
@@ -61,6 +63,7 @@
     </main>
 {% endblock %}
 
+{# Script de validación y envío del login #}
 {% block scripts %}
     <script src="../js/login_adultos.js" defer></script>
 {% endblock %}

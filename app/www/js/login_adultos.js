@@ -1,43 +1,47 @@
 document.addEventListener('DOMContentLoaded', () => {
     const form = document.getElementById('form-login-adultos');
-    const inputUsuario = document.getElementById('input-usuario-adulto');
-    const inputPassword = document.getElementById('input-password-adulto');
-    const mensajeError = document.getElementById('error-js-login-adultos');
-    const btnEntrar = document.getElementById('btn-entrar-adultos');
+    const usernameInput = document.getElementById('input-usuario-adulto');
+    const passwordInput = document.getElementById('input-password-adulto');
+    const errorMessage = document.getElementById('error-js-login-adultos');
+    const submitButton = document.getElementById('btn-entrar-adultos');
 
-    if (!form || !inputUsuario || !inputPassword) {
+    // Verificar que los elementos obligatorios del formulario existen en el DOM
+    if (!form || !usernameInput || !passwordInput) {
         return;
     }
 
-    form.addEventListener('submit', async (e) => {
-        e.preventDefault();
+    // Gestionar el envío asíncrono del formulario de inicio de sesión para adultos y familias
+    form.addEventListener('submit', async (event) => {
+        event.preventDefault();
 
-        const username = inputUsuario.value.trim();
-        const password = inputPassword.value;
+        const username = usernameInput.value.trim();
+        const password = passwordInput.value;
 
+        // Validar campos obligatorios antes de realizar la petición al servidor
         if (!username || !password) {
-            if (mensajeError) {
-                mensajeError.textContent = 'Escribe tu usuario y tu contraseña.';
+            if (errorMessage) {
+                errorMessage.textContent = 'Escribe tu usuario y tu contraseña.';
             }
             if (!username) {
-                inputUsuario.focus();
+                usernameInput.focus();
             } else {
-                inputPassword.focus();
+                passwordInput.focus();
             }
             return;
         }
 
-        if (mensajeError) {
-            mensajeError.textContent = '';
+        if (errorMessage) {
+            errorMessage.textContent = '';
         }
-        if (btnEntrar) {
-            btnEntrar.disabled = true;
+        if (submitButton) {
+            submitButton.disabled = true;
         }
 
         const endpoint = form.getAttribute('action') || '../api/login.php';
 
         try {
-            const respuesta = await fetch(endpoint, {
+            // Enviar credenciales en formato JSON al endpoint de autenticación
+            const response = await fetch(endpoint, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'
@@ -48,44 +52,49 @@ document.addEventListener('DOMContentLoaded', () => {
                 })
             });
 
-            const resultado = await respuesta.json();
+            const result = await response.json();
 
-            const loginOk = resultado === true
-                || (resultado && (resultado.success === true || resultado.ok === true || resultado.id_usuario));
+            const isLoginValid = result === true
+                || (result && (result.success === true || result.ok === true || result.id_usuario));
 
-            if (loginOk) {
-                const idUsuario = resultado?.usuario?.id_usuario || '';
-                const rol = (resultado?.usuario?.categoria_usuario || '').toLowerCase();
+            if (isLoginValid) {
+                const userId = result?.usuario?.id_usuario || result?.id_usuario || '';
+                const userRole = (result?.usuario?.categoria_usuario || '').toLowerCase();
 
-                // Si más adelante quieres mandar a cada rol a su panel distinto, puedes bifurcar aquí:
-                // por ahora todos entran a agenda_diaria.php con su id_usuario
-                let paginaDestino = 'agenda_diaria.php';
-                if (rol === 'administrador' || rol === 'admin') {
-                    paginaDestino = 'menu_administrador.php';
+                // Redirigir según el perfil del usuario autenticado (familia, profesorado o administración)
+                let targetPage = 'agenda_diaria.php';
+                if (userRole === 'administrador' || userRole === 'admin') {
+                    targetPage = 'menu_administrador.php';
                 }
 
-                const destino = new URL(paginaDestino, window.location.href);
-                if (idUsuario) {
-                    destino.searchParams.set('id_usuario', idUsuario);
+                const targetUrl = new URL(targetPage, window.location.href);
+                if (userId) {
+                    targetUrl.searchParams.set('id_usuario', userId);
                 }
-                
-                window.location.href = destino.href;
-            } else {
-                if (mensajeError) {
-                    mensajeError.textContent = (resultado && resultado.message)
-                        ? resultado.message
-                        : 'Usuario o contraseña incorrectos. Inténtalo de nuevo.';
-                }
-                inputPassword.value = '';
-                inputPassword.focus();
+
+                window.location.href = targetUrl.href;
+                return;
+            }
+
+            // Mostrar mensaje de error y limpiar el campo de contraseña si las credenciales fallan
+            if (errorMessage) {
+                errorMessage.textContent = (result && result.message)
+                    ? result.message
+                    : 'Usuario o contraseña incorrectos. Inténtalo de nuevo.';
+            }
+            passwordInput.value = '';
+            passwordInput.focus();
+
+            if (submitButton) {
+                submitButton.disabled = false;
             }
         } catch (error) {
-            if (mensajeError) {
-                mensajeError.textContent = 'Error de conexión al iniciar sesión. Inténtalo de nuevo.';
+            // Gestionar fallos de red o respuestas no válidas del servidor
+            if (errorMessage) {
+                errorMessage.textContent = 'Error de conexión al iniciar sesión. Inténtalo de nuevo.';
             }
-        } finally {
-            if (btnEntrar) {
-                btnEntrar.disabled = false;
+            if (submitButton) {
+                submitButton.disabled = false;
             }
         }
     });

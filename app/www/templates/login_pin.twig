@@ -68,7 +68,7 @@
                     
                     <div class="contenedor-huecos-picto" data-longitud="{{ longitud_contrasena|default(3) }}"
                         data-esperada="{{ secuencia_esperada|default('') }}">
-                        {% for i in 1..(longitud_contraseña|default(3)) %}
+                        {% for i in 1..(longitud_contrasena|default(3)) %}
                             <button type="button"
                                     class="hueco-picto"
                                     data-posicion="{{ loop.index0 }}"
