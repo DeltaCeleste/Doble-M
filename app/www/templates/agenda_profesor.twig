@@ -9,17 +9,20 @@
 <body>
 
     <div class="app-container">
+        {# Barra superior con icono de perfil activo y menú #}
         <header class="top-bar">
             <span class="icono-box" aria-label="Usuario activo">👤</span>
             <div class="icono-box" aria-label="Menú principal">☰</div>
         </header>
 
         <main class="main-body">
+            {# Cabecera con título y botones principales de acción para profesor y familia #}
             <div class="header-agenda">
                 <h1 class="titulo-pantalla" style="margin: 0;">Agenda del Profesor</h1>
                 <div class="barra-acciones">
                     <a href="crear_actividad.php" class="btn-accion-secundaria">➕ Crear Actividad</a>
                     <a href="asignar.php" class="btn-accion-secundaria">👥 Asignar</a>
+                    <a href="agenda_diaria.php" class="btn-accion-secundaria">📅 Ver Agenda</a>
                 </div>
             </div>
 
@@ -27,17 +30,17 @@
             <section aria-label="Listado de actividades programadas para hoy" style="width: 100%; display: flex; justify-content: center;">
                 {% if todayActivities is not empty %}
                     <div class="lista-actividades">
-                        {% for activity in todayActivities %}
+                        {% for activityItem in todayActivities %}
                             <article class="tarjeta-actividad">
                                 <div class="info-actividad">
-                                    <h2>{{ activity.titulo }}</h2>
-                                    <p><strong>🕒 Horario:</strong> {{ activity.horario }}</p>
-                                    <p><strong>📍 Ubicación:</strong> {{ activity.aula }}</p>
+                                    <h2>{{ activityItem.title }}</h2>
+                                    <p><strong>🕒 Horario:</strong> {{ activityItem.schedule }}</p>
+                                    <p><strong>📍 Ubicación:</strong> {{ activityItem.classroom }}</p>
                                 </div>
                                 <div>
-                                    <a href="detalle_actividad.php?id={{ activity.id|url_encode }}" 
-                                       class="btn-ver-detalle" 
-                                       aria-label="Ver detalles de {{ activity.titulo }}">
+                                    <a href="detalle_actividad.php?id={{ activityItem.id|url_encode }}"
+                                       class="btn-ver-detalle"
+                                       aria-label="Ver detalles de {{ activityItem.title }}">
                                         Ver Detalle
                                     </a>
                                 </div>
@@ -45,6 +48,7 @@
                         {% endfor %}
                     </div>
                 {% else %}
+                    {# Mensaje informativo cuando no existen actividades registradas en el día #}
                     <div class="box-aviso-error" role="status" aria-live="polite">
                         <span style="font-size: 2rem;" aria-hidden="true">ℹ️</span>
                         <h2 style="margin: 8px 0;">Sin actividades programadas</h2>
@@ -54,6 +58,7 @@
             </section>
         </main>
 
+        {# Barra inferior de navegación #}
         <footer class="bottom-bar">
             <div class="icono-box icono-pie" aria-label="Pie">⌂</div>
         </footer>
