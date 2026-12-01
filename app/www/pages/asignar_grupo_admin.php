@@ -9,17 +9,34 @@ $currentUser = cargarSesion();
 
 // Verificar que el usuario tenga rol de administrador
 if (!isset($currentUser['rol']) || $currentUser['rol'] !== 'administrador') {
-    header('Location: ../test.php');
+    header('Location: elige_clase.php');
     exit();
 }
 
-// Obtener listados de profesores, estudiantes y grupos desde el backend
+// Obtener únicamente profesores y estudiantes (excluyendo administradores y familias)
 $teachersList = getTeachers();
 $studentsList = getStudents();
-$activeUsers = array_merge(
-    is_array($teachersList) ? $teachersList : [],
-    is_array($studentsList) ? $studentsList : []
-);
+$activeUsers  = [];
+
+if (is_array($teachersList)) {
+    foreach ($teachersList as $teacherRow) {
+        $activeUsers[] = [
+            'id'       => (int) ($teacherRow['id'] ?? $teacherRow['id_usuario'] ?? 0),
+            'name'     => (string) ($teacherRow['name'] ?? $teacherRow['nombre_usuario'] ?? ''),
+            'category' => 'Profesor',
+        ];
+    }
+}
+
+if (is_array($studentsList)) {
+    foreach ($studentsList as $studentRow) {
+        $activeUsers[] = [
+            'id'       => (int) ($studentRow['id'] ?? $studentRow['id_usuario'] ?? 0),
+            'name'     => (string) ($studentRow['name'] ?? $studentRow['nombre_usuario'] ?? ''),
+            'category' => 'Estudiante',
+        ];
+    }
+}
 
 $existingGroups = getAllGroups();
 if (!is_array($existingGroups)) {
@@ -27,51 +44,51 @@ if (!is_array($existingGroups)) {
 }
 
 $feedbackMessage = '';
-$hasError = false;
+$hasError        = false;
 
 // Procesar el envío del formulario de asignación a grupo
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $userId = trim($_POST['userId'] ?? '');
+    $userId  = trim($_POST['userId'] ?? '');
     $groupId = trim($_POST['groupId'] ?? '');
 
-    if (empty($userId) || empty($groupId)) {
+    if ($userId === '' || $groupId === '') {
         $feedbackMessage = 'Debe seleccionar obligatoriamente un usuario y un grupo en el formulario.';
-        $hasError = true;
+        $hasError        = true;
     } else {
-        $statusCode = insertUsrBelongsToGrpById($userId, $groupId);
+        $statusCode = insertUsrBelongsToGrpById((int) $userId, (int) $groupId);
 
         switch ($statusCode) {
             case 0:
                 $feedbackMessage = 'Asignación realizada correctamente.';
-                $hasError = false;
+                $hasError        = false;
                 break;
             case 201:
                 $feedbackMessage = 'Asignación impedida: El usuario ya pertenecía al grupo.';
-                $hasError = true;
+                $hasError        = true;
                 break;
             case 300:
                 $feedbackMessage = 'Asignación impedida: El usuario no existe.';
-                $hasError = true;
+                $hasError        = true;
                 break;
             case 301:
                 $feedbackMessage = 'Asignación impedida: El grupo no existe.';
-                $hasError = true;
+                $hasError        = true;
                 break;
             case 400:
-                $feedbackMessage = 'Asignación impedida: Alguno de los usuarios no es de la categoría correcta.';
-                $hasError = true;
+                $feedbackMessage = 'Asignación impedida: El usuario no pertenece a una categoría válida (profesor o estudiante).';
+                $hasError        = true;
                 break;
         }
     }
 }
 
 // Inicializar Twig y renderizar la vista
-$twigLoader = new \Twig\Loader\FilesystemLoader(dirname(__DIR__) . '/templates');
+$twigLoader      = new \Twig\Loader\FilesystemLoader(dirname(__DIR__) . '/templates');
 $twigEnvironment = new \Twig\Environment($twigLoader);
 
 echo $twigEnvironment->render('asignar_grupo_admin.twig', [
-    'activeUsers' => $activeUsers,
-    'existingGroups' => $existingGroups,
+    'activeUsers'     => $activeUsers,
+    'existingGroups'  => $existingGroups,
     'feedbackMessage' => $feedbackMessage,
-    'hasError' => $hasError
+    'hasError'        => $hasError,
 ]);

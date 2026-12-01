@@ -140,20 +140,20 @@ try {
 
     $usuarios = [
         // Adultos: contraseña tradicional
-        ['id' => 1, 'nombre' => 'admin_minerva',  'pass' => 'admin123', 'cat' => 'administrador', 'picto' => 'directora'],
-        ['id' => 2, 'nombre' => 'profe_jorge',    'pass' => 'profe123', 'cat' => 'profesor',      'picto' => 'profesor'],
-        ['id' => 3, 'nombre' => 'profe_angela',   'pass' => 'profe123', 'cat' => 'profesor',      'picto' => 'profesora'],
-        ['id' => 4, 'nombre' => 'familia_garcia', 'pass' => 'fam123',   'cat' => 'familia',       'picto' => 'familia'],
+        ['id' => 1, 'nombre' => 'admin_minerva',  'pass' => 'admin123', 'cat' => 'administrador', 'pictograma' => 'directora'],
+        ['id' => 2, 'nombre' => 'profe_jorge',    'pass' => 'profe123', 'cat' => 'profesor',      'pictograma' => 'profesor'],
+        ['id' => 3, 'nombre' => 'profe_angela',   'pass' => 'profe123', 'cat' => 'profesor',      'pictograma' => 'profesora'],
+        ['id' => 4, 'nombre' => 'familia_garcia', 'pass' => 'fam123',   'cat' => 'familia',       'pictograma' => 'familia'],
 
         // Estudiantes: secuencia ordenada de IDs de pictograma_login (ej. 1-2-3-4)
-        ['id' => 5, 'nombre' => 'daniel',         'pass' => '1-2-3-4',  'cat' => 'estudiante',    'picto' => 'niño'],
-        ['id' => 6, 'nombre' => 'kirsten',        'pass' => '2-4-1-3',  'cat' => 'estudiante',    'picto' => 'niña'],
-        ['id' => 7, 'nombre' => 'lucas',          'pass' => '3-1-5-2',  'cat' => 'estudiante',    'picto' => 'alumno'],
-        ['id' => 8, 'nombre' => 'sofia',          'pass' => '4-6-2-1',  'cat' => 'estudiante',    'picto' => 'alumna'],
+        ['id' => 5, 'nombre' => 'daniel',         'pass' => '1-2-3-4',  'cat' => 'estudiante',    'pictograma' => 'niño'],
+        ['id' => 6, 'nombre' => 'kirsten',        'pass' => '2-4-1-3',  'cat' => 'estudiante',    'pictograma' => 'niña'],
+        ['id' => 7, 'nombre' => 'lucas',          'pass' => '3-1-5-2',  'cat' => 'estudiante',    'pictograma' => 'alumno'],
+        ['id' => 8, 'nombre' => 'sofia',          'pass' => '4-6-2-1',  'cat' => 'estudiante',    'pictograma' => 'alumna'],
     ];
 
     foreach ($usuarios as $u) {
-        $fotoBin = obtenerPictogramaArasaac($u['picto'], null);
+        $fotoBin = obtenerPictogramaArasaac($u['pictograma'], null);
         $passFinal = formatearPassword($u['pass'], $usarPasswordHash);
 
         $stmtUsr->bindValue(':id', $u['id'], PDO::PARAM_INT);
@@ -184,11 +184,11 @@ try {
         VALUES (:id, :nombre, :imagen)
     ");
     $grupos = [
-        ['id' => 1, 'nombre' => 'Aula 1 - Primaria Adaptada',       'picto' => 'aula'],
-        ['id' => 2, 'nombre' => 'Aula 2 - Transición Vida Adulta', 'picto' => 'colegio'],
+        ['id' => 1, 'nombre' => 'Aula 1 - Primaria Adaptada',       'pictograma' => 'aula'],
+        ['id' => 2, 'nombre' => 'Aula 2 - Transición Vida Adulta', 'pictograma' => 'colegio'],
     ];
     foreach ($grupos as $g) {
-        $imgGrupoBin = obtenerPictogramaArasaac($g['picto'], null);
+        $imgGrupoBin = obtenerPictogramaArasaac($g['pictograma'], null);
         $stmtGrupo->bindValue(':id', $g['id'], PDO::PARAM_INT);
         $stmtGrupo->bindValue(':nombre', $g['nombre'], PDO::PARAM_STR);
         if ($imgGrupoBin !== null) {
@@ -228,40 +228,40 @@ try {
 
     $actividades = [
         // --- TAREA 1: LLEGADA AL COLEGIO (4 pasos) ---
-        ['id' => 1,  'nombre' => 'Llegar a clase',              'desc' => 'Rutina de entrada por la mañana.',                    'picto' => 'colegio'],
-        ['id' => 2,  'nombre' => 'Quitar el abrigo',            'desc' => 'Quitar la chaqueta o abrigo.',                        'picto' => 'abrigo'],
-        ['id' => 3,  'nombre' => 'Colgar mochila y abrigo',     'desc' => 'Poner todo en mi percha con mi foto.',                'picto' => 'mochila'],
-        ['id' => 4,  'nombre' => 'Sacar la agenda',             'desc' => 'Dejar la agenda encima de mi mesa.',                  'picto' => 'agenda'],
-        ['id' => 5,  'nombre' => 'Sentarse en la asamblea',     'desc' => 'Ir a la alfombra y saludar a los compañeros.',        'picto' => 'asamblea'],
+        ['id' => 1,  'nombre' => 'Llegar a clase',              'desc' => 'Rutina de entrada por la mañana.',                    'pictograma' => 'colegio'],
+        ['id' => 2,  'nombre' => 'Quitar el abrigo',            'desc' => 'Quitar la chaqueta o abrigo.',                        'pictograma' => 'abrigo'],
+        ['id' => 3,  'nombre' => 'Colgar mochila y abrigo',     'desc' => 'Poner todo en mi percha con mi foto.',                'pictograma' => 'mochila'],
+        ['id' => 4,  'nombre' => 'Sacar la agenda',             'desc' => 'Dejar la agenda encima de mi mesa.',                  'pictograma' => 'agenda'],
+        ['id' => 5,  'nombre' => 'Sentarse en la asamblea',     'desc' => 'Ir a la alfombra y saludar a los compañeros.',        'pictograma' => 'asamblea'],
 
         // --- TAREA 2: LAVARSE LAS MANOS ANTES DE COMER (4 pasos) ---
-        ['id' => 6,  'nombre' => 'Lavar las manos',             'desc' => 'Higiene antes del almuerzo o comedor.',               'picto' => 'lavar las manos'],
-        ['id' => 7,  'nombre' => 'Abrir el grifo y mojar',      'desc' => 'Mojar las dos manos con agua.',                       'picto' => 'grifo'],
-        ['id' => 8,  'nombre' => 'Poner jabón y frotar',        'desc' => 'Frotar las palmas y los dedos con jabón.',            'picto' => 'jabón'],
-        ['id' => 9,  'nombre' => 'Aclarar y cerrar el grifo',   'desc' => 'Quitar todo el jabón y cerrar bien el agua.',         'picto' => 'agua'],
-        ['id' => 10, 'nombre' => 'Secar las manos',             'desc' => 'Secar con la toalla o papel y tirarlo a la papelera.','picto' => 'secar las manos'],
+        ['id' => 6,  'nombre' => 'Lavar las manos',             'desc' => 'Higiene antes del almuerzo o comedor.',               'pictograma' => 'lavar las manos'],
+        ['id' => 7,  'nombre' => 'Abrir el grifo y mojar',      'desc' => 'Mojar las dos manos con agua.',                       'pictograma' => 'grifo'],
+        ['id' => 8,  'nombre' => 'Poner jabón y frotar',        'desc' => 'Frotar las palmas y los dedos con jabón.',            'pictograma' => 'jabón'],
+        ['id' => 9,  'nombre' => 'Aclarar y cerrar el grifo',   'desc' => 'Quitar todo el jabón y cerrar bien el agua.',         'pictograma' => 'agua'],
+        ['id' => 10, 'nombre' => 'Secar las manos',             'desc' => 'Secar con la toalla o papel y tirarlo a la papelera.','pictograma' => 'secar las manos'],
 
         // --- TAREA 3: ALMUERZO EN EL AULA (3 pasos) ---
-        ['id' => 11, 'nombre' => 'Tomar el almuerzo',           'desc' => 'Desayuno de media mañana.',                           'picto' => 'almuerzo'],
-        ['id' => 12, 'nombre' => 'Coger mi bolsa de almuerzo',  'desc' => 'Sacar el bocadillo o la fruta de la mochila.',        'picto' => 'bocadillo'],
-        ['id' => 13, 'nombre' => 'Comer sentado en mi sitio',   'desc' => 'Comer despacio sentado en la silla.',                 'picto' => 'comer'],
-        ['id' => 14, 'nombre' => 'Tirar los restos y limpiar',  'desc' => 'Tirar los papeles a la basura y guardar la botella.', 'picto' => 'papelera'],
+        ['id' => 11, 'nombre' => 'Tomar el almuerzo',           'desc' => 'Desayuno de media mañana.',                           'pictograma' => 'almuerzo'],
+        ['id' => 12, 'nombre' => 'Coger mi bolsa de almuerzo',  'desc' => 'Sacar el bocadillo o la fruta de la mochila.',        'pictograma' => 'bocadillo'],
+        ['id' => 13, 'nombre' => 'Comer sentado en mi sitio',   'desc' => 'Comer despacio sentado en la silla.',                 'pictograma' => 'comer'],
+        ['id' => 14, 'nombre' => 'Tirar los restos y limpiar',  'desc' => 'Tirar los papeles a la basura y guardar la botella.', 'pictograma' => 'papelera'],
 
         // --- TAREA 4: TALLER DE TRABAJO EN MESA (3 pasos) ---
-        ['id' => 15, 'nombre' => 'Hacer ficha de trabajo',      'desc' => 'Actividad individual en mesa.',                       'picto' => 'trabajar'],
-        ['id' => 16, 'nombre' => 'Preparar estuche y lápiz',    'desc' => 'Sacar el lápiz y la goma encima de la mesa.',         'picto' => 'estuche'],
-        ['id' => 17, 'nombre' => 'Hacer la ficha con atención', 'desc' => 'Seguir las indicaciones del profesor.',               'picto' => 'escribir'],
-        ['id' => 18, 'nombre' => 'Guardar material en estuche', 'desc' => 'Recoger los lápices cuando termine.',                 'picto' => 'guardar'],
+        ['id' => 15, 'nombre' => 'Hacer ficha de trabajo',      'desc' => 'Actividad individual en mesa.',                       'pictograma' => 'trabajar'],
+        ['id' => 16, 'nombre' => 'Preparar estuche y lápiz',    'desc' => 'Sacar el lápiz y la goma encima de la mesa.',         'pictograma' => 'estuche'],
+        ['id' => 17, 'nombre' => 'Hacer la ficha con atención', 'desc' => 'Seguir las indicaciones del profesor.',               'pictograma' => 'escribir'],
+        ['id' => 18, 'nombre' => 'Guardar material en estuche', 'desc' => 'Recoger los lápices cuando termine.',                 'pictograma' => 'guardar'],
 
         // --- TAREA 5: PREPARAR MOCHILA PARA CASA (3 pasos) ---
-        ['id' => 19, 'nombre' => 'Preparar mochila para casa',  'desc' => 'Rutina de salida del colegio.',                       'picto' => 'mochila'],
-        ['id' => 20, 'nombre' => 'Guardar agenda y estuche',    'desc' => 'Meter la agenda y el estuche dentro de la mochila.',  'picto' => 'guardar'],
-        ['id' => 21, 'nombre' => 'Coger abrigo y botella',      'desc' => 'Comprobar que no queda nada en la percha.',           'picto' => 'chaqueta'],
-        ['id' => 22, 'nombre' => 'Hacer fila en la puerta',     'desc' => 'Esperar en fila tranquilo para salir.',               'picto' => 'fila'],
+        ['id' => 19, 'nombre' => 'Preparar mochila para casa',  'desc' => 'Rutina de salida del colegio.',                       'pictograma' => 'mochila'],
+        ['id' => 20, 'nombre' => 'Guardar agenda y estuche',    'desc' => 'Meter la agenda y el estuche dentro de la mochila.',  'pictograma' => 'guardar'],
+        ['id' => 21, 'nombre' => 'Coger abrigo y botella',      'desc' => 'Comprobar que no queda nada en la percha.',           'pictograma' => 'chaqueta'],
+        ['id' => 22, 'nombre' => 'Hacer fila en la puerta',     'desc' => 'Esperar en fila tranquilo para salir.',               'pictograma' => 'fila'],
     ];
 
     foreach ($actividades as $a) {
-        $imgBin = obtenerPictogramaArasaac($a['picto'], $pictoRespaldo);
+        $imgBin = obtenerPictogramaArasaac($a['pictograma'], $pictoRespaldo);
         $stmtAct->bindValue(':id', $a['id'], PDO::PARAM_INT);
         $stmtAct->bindValue(':nombre', $a['nombre'], PDO::PARAM_STR);
         $stmtAct->bindValue(':desc', $a['desc'], PDO::PARAM_STR);
@@ -271,7 +271,7 @@ try {
             $stmtAct->bindValue(':img', null, PDO::PARAM_NULL);
         }
         $stmtAct->execute();
-        echo "   - [{$a['id']}] {$a['nombre']} -> picto '{$a['picto']}' (" . strlen((string)$imgBin) . " bytes)\n";
+        echo "   - [{$a['id']}] {$a['nombre']} -> pictograma '{$a['pictograma']}' (" . strlen((string)$imgBin) . " bytes)\n";
     }
 
     // Registrar creador de cada actividad

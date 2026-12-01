@@ -1,29 +1,28 @@
 <?php
-
 require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__) . '/services/sesion_manager.php';
 require_once dirname(__DIR__) . '/utils/functions.php';
 
-$idGrupo = isset($_GET['id_grupo']) ? (int) $_GET['id_grupo'] : null;
-$alumnos = ($idGrupo !== null && $idGrupo > 0) ? getStudentsByGroup($idGrupo) : [];
+$currentUser = cargarSesion();
 
-// Añadimos a cada alumno su formato_visual ('texto' o 'picto')
-foreach ($alumnos as &$alumno) {
-    $prefs = getStudentPreferences((int) $alumno['id_usuario']);
-    $alumno['formato_visual'] = $prefs['formato_visual'] ?? 'picto';
+$groupId = isset($_GET['id_grupo']) ? (int) $_GET['id_grupo'] : 0;
+if ($groupId <= 0) {
+    header('Location: elige_clase.php');
+    exit();
 }
-unset($alumno);
 
-$datosEligePerfil = [
-    'logo_url'           => '',
-    'icono_inferior_url' => '',
-    'id_grupo'           => $idGrupo,
-    'alumnos'            => $alumnos,
-];
+$students = getStudentsByGroup($groupId) ?: [];
 
-$loader = new \Twig\Loader\FilesystemLoader(dirname(__DIR__) . '/templates');
+foreach ($students as &$student) {
+    $prefs = getStudentPreferences((int) $student['id_usuario']);
+    $student['formato_visual'] = $prefs['formato_visual'] ?? 'picto';
+}
+unset($student);
 
-$twig = new \Twig\Environment($loader, [
-    'cache' => false,
+$twig = new \Twig\Environment(new \Twig\Loader\FilesystemLoader(dirname(__DIR__) . '/templates'));
+
+echo $twig->render('elige_perfil.twig', [
+    'currentUser' => $currentUser,
+    'groupId'     => $groupId,
+    'students'    => $students,
 ]);
-
-echo $twig->render('elige_perfil.twig', $datosEligePerfil);

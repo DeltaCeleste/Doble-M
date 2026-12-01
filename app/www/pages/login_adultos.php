@@ -1,15 +1,14 @@
 <?php
 require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__) . '/services/sesion_manager.php';
 
-use Twig\Environment;
-use Twig\Loader\FilesystemLoader;
+$currentUser = cargarSesion();
 
-$loader = new FilesystemLoader(dirname(__DIR__) . '/templates');
-$twig = new Environment($loader, [
-    'cache' => false,
-]);
+
+$twig = new \Twig\Environment(new \Twig\Loader\FilesystemLoader(dirname(__DIR__) . '/templates'));
 
 echo $twig->render('login_adultos.twig', [
-    'action_url' => '../api/login.php',
-    'url_inicio' => 'elige_clase.php',
+    'currentUser'     => $currentUser,
+    'actionUrl'       => '../api/login.php',
+    'homeUrl'         => 'elige_clase.php'
 ]);

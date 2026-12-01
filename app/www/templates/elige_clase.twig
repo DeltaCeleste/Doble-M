@@ -1,49 +1,37 @@
 {% extends "base.twig" %}
 
-{% block titulo %}Inicio de Sesión{% endblock %}
+{% block titulo %}Inicio de Sesión - Doble Agenda{% endblock %}
 
 {% block contenido %}
-
-    <main id="contenido-principal" class="pantalla-eleccion-clase">
-
+    <main id="contenido-principal" class="main-body pantalla-eleccion-clase" tabindex="-1">
         <h1 class="titulo-inicio-sesion">Inicio de Sesión</h1>
 
         <section class="panel-eleccion-clase" aria-labelledby="titulo-clases">
+            <h2 id="titulo-clases" class="subtitulo-eleccion-clase">ELIGE TU CLASE</h2>
 
-            <h2 id="titulo-clases">ELIGE TU CLASE</h2>
-
-            {% if grupos is not empty %}
-
-                <div class="contenedor-clases" id="contenedor-clases">
-
-                    {% for grupo in grupos %}
-
+            {% if groups is not empty %}
+                <div class="contenedor-clases" id="contenedor-clases" role="group" aria-label="Clases disponibles">
+                    {% for group in groups %}
                         <div class="tarjeta-clase">
-
                             <button
                                 type="button"
                                 class="opcion-clase"
-                                data-id-grupo="{{ grupo.id_grupo }}"
+                                data-id-grupo="{{ group.id_grupo }}"
                                 aria-pressed="false"
-                                aria-label="Seleccionar clase {{ grupo.nombre_grupo }}"
+                                aria-label="Seleccionar clase {{ group.nombre_grupo }}"
                             >
-                            {% if grupo.imagen is defined and grupo.imagen %}
-                                <img src="data:image/jpeg;base64,{{ grupo.imagen }}" alt="">
-                            {% else %}
-                                <span class="nombre-clase">
-                                    {{ grupo.nombre_grupo }}
-                                </span>
-                            {% endif %}
+                                {% if group.imagen is defined and group.imagen is not empty %}
+                                    <img src="data:image/jpeg;base64,{{ group.imagen }}" alt="">
+                                {% else %}
+                                    <span class="icono-clase-placeholder" aria-hidden="true">🏫</span>
+                                {% endif %}
                             </button>
 
                             <span class="nombre-clase">
-                                {{ grupo.nombre_grupo }}
+                                {{ group.nombre_grupo }}
                             </span>
-
                         </div>
-
                     {% endfor %}
-
                 </div>
 
                 <input type="hidden" id="grupo-seleccionado" name="id_grupo">
@@ -59,26 +47,20 @@
                         <span aria-hidden="true">➡️</span>
                     </button>
                 </div>
-
             {% else %}
-
-                <p>No hay clases disponibles.</p>
-
+                <p class="mensaje-sin-clases">No hay clases disponibles.</p>
             {% endif %}
-
         </section>
 
-        {# Acceso alternativo por texto para lectores (profesores, familias, admin y alumnado lector) #}
         <footer class="acceso-texto-alternativo">
-            <a href="{{ url_login_texto|default('login_adultos.php') }}" class="enlace-login-texto">
+            <a href="{{ textLoginUrl|default('login_adultos.php') }}" class="enlace-login-texto">
                 Inicia sesión por usuario y contraseña
             </a>
         </footer>
-
     </main>
-
 {% endblock %}
 
 {% block scripts %}
+    <script src="../js/agenda_diaria.js" defer></script>
     <script src="../js/elige_clase.js" defer></script>
 {% endblock %}

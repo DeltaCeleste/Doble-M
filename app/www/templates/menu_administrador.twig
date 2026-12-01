@@ -1,28 +1,68 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Menú Administrador</title>
-    <link rel="stylesheet" href="../css/personal.css">
-</head>
-<body>
-    {# Barra superior con acciones de cierre de sesión y menú #}
-    <header class="top-bar">
-        <a href="../logout.php" class="btn-icon" aria-label="Cerrar sesión">✕</a>
-        <button class="btn-icon" aria-label="Menú">☰</button>
-    </header>
+{% extends "base.twig" %}
 
-    <main>
-        <h1 class="text-center-title">Menú Administrador</h1>
+{# Configurar enlaces de la barra superior de base.twig #}
+{% set url_inicio = 'menu_administrador.php' %}
+{% set aria_inicio = 'Ir al menú del administrador' %}
 
-        {# Navegación hacia las distintas pantallas de gestión administrativa #}
-        <nav class="admin-menu-container" aria-label="Opciones de administración">
-            <a href="registro_usuario.php" class="admin-menu-btn">Crear Usuario</a>
-            <a href="registro_grupo.php" class="admin-menu-btn">Crear Grupo</a>
-            <a href="asignar_grupo_admin.php" class="admin-menu-btn">Asignar Usuario A Grupo</a>
-            <a href="asociar_estudiante_responsable.php" class="admin-menu-btn">Asignar Estudiante a Responsable</a>
-        </nav>
+{% block titulo %}Menú Administrador - Doble Agenda{% endblock %}
+
+{% block opciones_menu %}
+    <a href="menu_administrador.php" class="enlace-menu">Inicio</a>
+    <a href="registro_usuario.php" class="enlace-menu">Crear usuario</a>
+    <a href="registro_grupo.php" class="enlace-menu">Crear grupo</a>
+    <a href="asignar_grupo_admin.php" class="enlace-menu">Asignar a grupo</a>
+    <a href="asociar_estudiante_responsable.php" class="enlace-menu">Asociar estudiante</a>
+{% endblock %}
+
+{% block contenido %}
+    <main id="contenido-principal" class="main-body menu-central-contenedor" tabindex="-1">
+        <section class="panel-menu-gestion" aria-labelledby="titulo-menu-admin">
+            <header class="cabecera-menu-gestion">
+                <h1 id="titulo-menu-admin" class="titulo-pregunta-menu">Menú Administrador</h1>
+                <p class="subtitulo-pregunta-menu">Selecciona una opción de gestión del sistema</p>
+            </header>
+
+            <nav class="columna-botones-menu" aria-label="Opciones de administración">
+                <a href="registro_usuario.php" class="btn-menu-principal">
+                    <span class="icono-opcion-menu" aria-hidden="true">👤</span>
+                    <span class="texto-opcion-menu">
+                        <span class="titulo-opcion-menu">Crear Usuario</span>
+                        <span class="desc-opcion-menu">Dar de alta estudiantes, profesores, familias o administradores</span>
+                    </span>
+                    <span class="flecha-opcion-menu" aria-hidden="true">➔</span>
+                </a>
+
+                <a href="registro_grupo.php" class="btn-menu-principal">
+                    <span class="icono-opcion-menu" aria-hidden="true">🏫</span>
+                    <span class="texto-opcion-menu">
+                        <span class="titulo-opcion-menu">Crear Grupo</span>
+                        <span class="desc-opcion-menu">Registrar una nueva clase o aula en el centro</span>
+                    </span>
+                    <span class="flecha-opcion-menu" aria-hidden="true">➔</span>
+                </a>
+
+                <a href="asignar_grupo_admin.php" class="btn-menu-principal">
+                    <span class="icono-opcion-menu" aria-hidden="true">👥</span>
+                    <span class="texto-opcion-menu">
+                        <span class="titulo-opcion-menu">Asignar Usuario a Grupo</span>
+                        <span class="desc-opcion-menu">Vincular profesores y estudiantes activos a un grupo</span>
+                    </span>
+                    <span class="flecha-opcion-menu" aria-hidden="true">➔</span>
+                </a>
+
+                <a href="asociar_estudiante_responsable.php" class="btn-menu-principal">
+                    <span class="icono-opcion-menu" aria-hidden="true">🔗</span>
+                    <span class="texto-opcion-menu">
+                        <span class="titulo-opcion-menu">Asignar Estudiante a Responsable</span>
+                        <span class="desc-opcion-menu">Relacionar cada estudiante con su familia o profesor</span>
+                    </span>
+                    <span class="flecha-opcion-menu" aria-hidden="true">➔</span>
+                </a>
+            </nav>
+        </section>
     </main>
-</body>
-</html>
+{% endblock %}
+
+{% block scripts %}
+    <script src="../js/agenda_diaria.js" defer></script>
+{% endblock %}

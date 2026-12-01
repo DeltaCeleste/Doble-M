@@ -1296,3 +1296,976 @@ button:focus-visible,
     outline: 3px solid rgba(37, 99, 235, 0.3);
     outline-offset: 2px;
 }
+
+
+.cabecera-agenda {
+    padding: clamp(12px, 1.8dvh, 22px) clamp(18px, 4vw, 56px) clamp(6px, 1dvh, 12px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(8px, 1.2dvh, 14px);
+    flex-shrink: 0;
+    min-height: 0;
+}
+/* Selector de hijo o estudiante (Familia / Profesor) */
+.student-selector-form {
+    max-width: 480px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.student-selector-label {
+    font-weight: 700;
+    color: var(--texto-oscuro);
+}
+
+.student-selector-input {
+    min-height: 44px;
+    padding: 8px 12px;
+    border: 2px solid var(--borde-suave);
+    border-radius: 10px;
+    background-color: var(--blanco);
+    color: var(--texto-oscuro);
+    font-family: 'Atkinson Hyperlegible', sans-serif;
+    font-size: 1rem;
+}
+
+/* Navegación accesible por días y selector de fecha */
+.navegacion-dias {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.btn-dia-nav {
+    min-height: 44px;
+    padding: 8px 16px;
+    border: 2px solid var(--borde-suave);
+    border-radius: 10px;
+    background-color: var(--blanco);
+    color: var(--texto-oscuro);
+    font-weight: 700;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+}
+
+.btn-dia-nav:hover {
+    background-color: var(--azul-claro);
+}
+
+.date-picker-form {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+}
+
+.agenda-date-input {
+    min-height: 44px;
+    padding: 6px 10px;
+    border: 2px solid var(--borde-suave);
+    border-radius: 10px;
+    background-color: var(--blanco);
+    color: var(--texto-oscuro);
+    font-family: 'Atkinson Hyperlegible', sans-serif;
+    font-size: 1rem;
+}
+
+.agenda-date-submit {
+    min-height: 44px;
+    padding: 8px 16px;
+    border: 2px solid var(--borde-suave);
+    border-radius: 10px;
+    background-color: var(--verde-apagado);
+    color: var(--texto-oscuro);
+    font-family: 'Atkinson Hyperlegible', sans-serif;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* Mensaje cuando no existen actividades en la fecha seleccionada */
+.mensaje-sin-actividades {
+    max-width: 680px;
+    margin: auto;
+    padding: 24px;
+    background-color: var(--azul-claro);
+    border: 2px solid var(--borde-suave);
+    border-radius: 22px;
+    text-align: center;
+}
+
+.empty-agenda-icon {
+    font-size: 2.2rem;
+}
+
+.empty-agenda-title {
+    margin: 10px 0 8px 0;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--texto-oscuro);
+}
+
+.empty-agenda-text {
+    margin: 0;
+    font-size: 1.1rem;
+    color: var(--borde-suave);
+}
+
+
+/* ==========================================================================
+   MENÚ PRINCIPAL DE GESTIÓN (PROFESOR Y FAMILIA)
+   ========================================================================== */
+
+.menu-central-contenedor {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(14px, 2.5dvh, 28px) clamp(16px, 4vw, 56px);
+}
+
+.panel-menu-gestion {
+    width: 100%;
+    max-width: 720px;
+    background-color: var(--azul-claro);
+    border: 2px solid var(--borde-suave);
+    border-radius: 24px;
+    padding: clamp(20px, 3.5dvh, 36px) clamp(18px, 3.5vw, 40px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(18px, 3dvh, 30px);
+}
+
+.cabecera-menu-gestion {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.titulo-pregunta-menu {
+    font-size: clamp(1.8rem, 4dvh, 2.6rem);
+    font-weight: 700;
+    color: var(--texto-oscuro);
+    line-height: 1.15;
+}
+
+.subtitulo-pregunta-menu {
+    font-size: clamp(1rem, 2.1dvh, 1.25rem);
+    font-weight: 400;
+    color: var(--borde-suave);
+    line-height: 1.3;
+}
+
+.columna-botones-menu {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(14px, 2.4dvh, 22px);
+    width: 100%;
+}
+
+.btn-menu-principal {
+    display: flex;
+    align-items: center;
+    gap: clamp(14px, 2.4vw, 22px);
+    width: 100%;
+    min-height: clamp(72px, 11dvh, 96px);
+    padding: clamp(12px, 1.8dvh, 18px) clamp(16px, 2.5vw, 26px);
+    background-color: var(--blanco);
+    color: var(--texto-oscuro);
+    border: 2px solid var(--borde-suave);
+    border-radius: 20px;
+    text-decoration: none;
+    box-shadow: 0 3px 0 var(--borde-suave);
+    transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.icono-opcion-menu {
+    width: clamp(50px, 7.5dvh, 66px);
+    height: clamp(50px, 7.5dvh, 66px);
+    border-radius: 16px;
+    background-color: var(--azul-claro);
+    border: 2px solid var(--borde-suave);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: clamp(1.45rem, 3dvh, 2rem);
+    flex-shrink: 0;
+}
+
+.texto-opcion-menu {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    text-align: left;
+}
+
+.titulo-opcion-menu {
+    font-size: clamp(1.2rem, 2.6dvh, 1.6rem);
+    font-weight: 700;
+    color: var(--texto-oscuro);
+    line-height: 1.2;
+}
+
+.desc-opcion-menu {
+    font-size: clamp(0.95rem, 1.9dvh, 1.12rem);
+    font-weight: 400;
+    color: var(--borde-suave);
+    line-height: 1.25;
+}
+
+.flecha-opcion-menu {
+    font-size: clamp(1.25rem, 2.5dvh, 1.6rem);
+    font-weight: 700;
+    color: var(--borde-suave);
+    flex-shrink: 0;
+    transition: transform 0.15s ease;
+}
+
+.btn-menu-principal:hover,
+.btn-menu-principal:focus-visible {
+    background-color: var(--verde-apagado);
+    transform: translateY(-2px);
+}
+
+.btn-menu-principal:hover .icono-opcion-menu,
+.btn-menu-principal:focus-visible .icono-opcion-menu {
+    background-color: var(--blanco);
+}
+
+.btn-menu-principal:hover .flecha-opcion-menu,
+.btn-menu-principal:focus-visible .flecha-opcion-menu {
+    transform: translateX(4px);
+}
+
+@media (max-width: 600px) {
+    .panel-menu-gestion {
+        padding: 18px 14px;
+        border-radius: 18px;
+    }
+
+    .desc-opcion-menu {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .btn-menu-principal,
+    .flecha-opcion-menu {
+        transition: none;
+    }
+
+    .btn-menu-principal:hover,
+    .btn-menu-principal:focus-visible,
+    .btn-menu-principal:hover .flecha-opcion-menu,
+    .btn-menu-principal:focus-visible .flecha-opcion-menu {
+        transform: none;
+    }
+}
+
+/* ==========================================================================
+   FORMULARIOS DE GESTIÓN (ADMINISTRADOR, PROFESOR Y FAMILIA)
+   ========================================================================== */
+
+.contenedor-formulario-gestion {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(12px, 2dvh, 24px) clamp(16px, 4vw, 56px);
+    overflow-y: auto;
+}
+
+.panel-formulario-gestion {
+    width: 100%;
+    max-width: 720px;
+    background-color: var(--azul-claro);
+    border: 2px solid var(--borde-suave);
+    border-radius: 24px;
+    padding: clamp(18px, 3dvh, 32px) clamp(18px, 3.5vw, 38px);
+    display: flex;
+    flex-direction: column;
+    gap: clamp(14px, 2.2dvh, 22px);
+}
+
+.cabecera-formulario-gestion {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.titulo-formulario-gestion {
+    font-size: clamp(1.5rem, 3.4dvh, 2.25rem);
+    font-weight: 700;
+    color: var(--texto-oscuro);
+    line-height: 1.15;
+}
+
+.subtitulo-formulario-gestion {
+    font-size: clamp(0.98rem, 2dvh, 1.18rem);
+    color: var(--borde-suave);
+    line-height: 1.3;
+}
+
+/* Mensajes de retroalimentación (éxito / error accesible) */
+.box-feedback {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    border-radius: 14px;
+    border: 2px solid var(--borde-suave);
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+
+.feedback-exito {
+    background-color: var(--verde-apagado);
+    color: var(--texto-oscuro);
+}
+
+.feedback-error {
+    background-color: #FEF3C7;
+    border-color: #B45309;
+    color: #78350F;
+}
+
+.icono-feedback {
+    font-size: 1.35rem;
+    flex-shrink: 0;
+}
+
+/* Bloques de formulario */
+.formulario-gestion {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(14px, 2dvh, 20px);
+    width: 100%;
+}
+
+.seccion-form {
+    background-color: var(--blanco);
+    border: 2px solid var(--borde-suave);
+    border-radius: 18px;
+    padding: clamp(14px, 2.2dvh, 20px) clamp(16px, 2.5vw, 24px);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.seccion-legend {
+    padding: 0 8px;
+    font-size: clamp(1.05rem, 2.1dvh, 1.25rem);
+    font-weight: 700;
+    color: var(--texto-oscuro);
+}
+
+.form-campo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.etiqueta-campo {
+    font-size: clamp(1rem, 2dvh, 1.15rem);
+    font-weight: 700;
+    color: var(--texto-oscuro);
+}
+
+.campo-select {
+    width: 100%;
+    min-height: 52px;
+    padding: 10px 14px;
+    background-color: var(--blanco);
+    color: var(--texto-oscuro);
+    border: 2px solid var(--borde-suave);
+    border-radius: 12px;
+    font-family: 'Atkinson Hyperlegible', sans-serif;
+    font-size: clamp(1.05rem, 2.1dvh, 1.2rem);
+    cursor: pointer;
+}
+
+.campo-select:focus-visible {
+    outline: 4px solid var(--foco-accesible);
+    outline-offset: 2px;
+}
+
+/* Botonera inferior del formulario */
+.acciones-formulario-gestion {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-top: 4px;
+}
+
+.btn-primario-accion,
+.btn-secundario-volver {
+    min-height: 52px;
+    padding: 10px 26px;
+    border: 2px solid var(--texto-oscuro);
+    border-radius: 14px;
+    font-family: 'Atkinson Hyperlegible', sans-serif;
+    font-size: clamp(1.1rem, 2.2dvh, 1.3rem);
+    font-weight: 700;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.btn-primario-accion {
+    background-color: var(--verde-apagado);
+    color: var(--texto-oscuro);
+    box-shadow: 0 3px 0 var(--borde-suave);
+}
+
+.btn-secundario-volver {
+    background-color: var(--blanco);
+    color: var(--texto-oscuro);
+}
+
+.btn-primario-accion:hover,
+.btn-primario-accion:focus-visible {
+    background-color: var(--azul-pastel-apagado);
+    transform: translateY(-2px);
+}
+
+.btn-secundario-volver:hover,
+.btn-secundario-volver:focus-visible {
+    background-color: var(--azul-claro);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .btn-primario-accion,
+    .btn-secundario-volver {
+        transition: none;
+    }
+
+    .btn-primario-accion:hover,
+    .btn-primario-accion:focus-visible {
+        transform: none;
+    }
+}
+
+
+/* ==========================================================================
+   CREAR ACTIVIDAD Y AÑADIR TAREAS (BOCETO PROFESOR / FAMILIA)
+   ========================================================================== */
+
+.campo-input,
+.campo-textarea,
+.campo-archivo {
+    width: 100%;
+    min-height: 52px;
+    padding: 10px 14px;
+    background-color: var(--blanco);
+    color: var(--texto-oscuro);
+    border: 2px solid var(--borde-suave);
+    border-radius: 12px;
+    font-family: 'Atkinson Hyperlegible', sans-serif;
+    font-size: clamp(1.05rem, 2.1dvh, 1.2rem);
+}
+
+.campo-textarea {
+    min-height: 92px;
+    resize: vertical;
+    line-height: 1.4;
+}
+
+.campo-input:focus-visible,
+.campo-textarea:focus-visible {
+    outline: 4px solid var(--foco-accesible);
+    outline-offset: 2px;
+}
+
+.titulo-pantalla-actividad {
+    font-size: clamp(1.6rem, 3.6dvh, 2.4rem);
+    font-weight: 700;
+    color: var(--texto-oscuro);
+    text-align: center;
+}
+
+.form-actividad-completo {
+    width: 100%;
+    max-width: 760px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(12px, 2dvh, 20px);
+}
+
+.panel-crear-actividad {
+    width: 100%;
+    background-color: var(--azul-claro);
+    border: 2px solid var(--borde-suave);
+    border-radius: 22px;
+    padding: clamp(16px, 2.6dvh, 28px) clamp(18px, 3vw, 34px);
+    display: flex;
+    flex-direction: column;
+    gap: clamp(12px, 2dvh, 18px);
+}
+
+.fila-superior-actividad {
+    display: flex;
+    align-items: center;
+    gap: clamp(10px, 2vw, 18px);
+    flex-wrap: wrap;
+}
+
+.etiqueta-inline-actividad {
+    font-size: clamp(1.1rem, 2.3dvh, 1.35rem);
+    font-weight: 700;
+    color: var(--texto-oscuro);
+}
+
+.campo-nombre-actividad {
+    flex: 1;
+    min-width: 180px;
+}
+
+.circulo-subir-imagen {
+    width: clamp(64px, 9.5dvh, 84px);
+    height: clamp(64px, 9.5dvh, 84px);
+    border-radius: 50%;
+    background-color: var(--blanco);
+    border: 3px solid var(--texto-oscuro);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color 0.15s ease;
+}
+
+.circulo-subir-imagen:hover,
+.circulo-subir-imagen:focus-within {
+    background-color: var(--verde-apagado);
+}
+
+.bloque-descripcion-crear {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.franja-horas-actividad {
+    background-color: var(--azul-pastel-apagado);
+    border: 2px solid var(--borde-suave);
+    border-radius: 14px;
+    padding: clamp(10px, 1.6dvh, 16px) clamp(14px, 2.2vw, 24px);
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.grupo-hora-inline {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.etiqueta-hora {
+    font-size: clamp(1.05rem, 2.1dvh, 1.25rem);
+    font-weight: 700;
+    color: var(--texto-oscuro);
+}
+
+.campo-hora {
+    width: auto;
+    min-width: 130px;
+}
+
+.contenedor-btn-anadir-tareas {
+    display: flex;
+    justify-content: center;
+    margin-top: 4px;
+}
+
+.btn-anadir-tareas {
+    width: 100%;
+    max-width: 380px;
+    min-height: 56px;
+    background-color: var(--azul-pastel-apagado);
+    color: var(--texto-oscuro);
+    border: 3px solid var(--texto-oscuro);
+    border-radius: 16px;
+    font-family: 'Atkinson Hyperlegible', sans-serif;
+    font-size: clamp(1.2rem, 2.5dvh, 1.45rem);
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 3px 0 var(--borde-suave);
+}
+
+.btn-anadir-tareas:hover,
+.btn-anadir-tareas:focus-visible {
+    background-color: var(--verde-apagado);
+}
+
+.contenedor-btn-crear-inferior {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+.btn-crear-centrado {
+    min-width: 210px;
+    background-color: var(--azul-pastel-apagado);
+}
+
+/* Pantalla 2: Añadir Tareas a una Actividad */
+.pantalla-anadir-tareas {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.cabecera-actividad-padre {
+    padding: clamp(14px, 2.4dvh, 26px) clamp(18px, 4vw, 56px);
+    background-color: var(--blanco);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(18px, 3.5vw, 36px);
+    flex-shrink: 0;
+}
+
+.cuadro-img-actividad-padre {
+    width: clamp(84px, 14dvh, 130px);
+    height: clamp(72px, 12dvh, 110px);
+    background-color: var(--azul-claro);
+    border: 2px solid var(--borde-suave);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.cuadro-img-actividad-padre img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.icono-placeholder-padre {
+    font-size: 2.4rem;
+}
+
+.titulo-actividad-padre {
+    font-size: clamp(1.6rem, 3.6dvh, 2.4rem);
+    font-weight: 700;
+    color: var(--texto-oscuro);
+}
+
+.panel-tareas-actividad {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    background-color: var(--azul-claro);
+    border-top: 2px solid var(--borde-suave);
+    padding: clamp(16px, 2.8dvh, 30px) clamp(18px, 4vw, 56px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(14px, 2.4dvh, 22px);
+    overflow-y: auto;
+}
+
+.cabecera-seccion-tareas {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.titulo-seccion-tareas {
+    font-size: clamp(1.5rem, 3.2dvh, 2.1rem);
+    font-weight: 700;
+    color: var(--texto-oscuro);
+}
+
+.btn-circulo-mas {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background-color: var(--blanco);
+    color: var(--texto-oscuro);
+    border: 3px solid var(--texto-oscuro);
+    font-size: 1.5rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.btn-circulo-mas:hover,
+.btn-circulo-mas:focus-visible {
+    background-color: var(--verde-apagado);
+}
+
+.form-lista-tareas {
+    width: 100%;
+    max-width: 620px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.lista-filas-tareas {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+
+.campo-nombre-tarea {
+    flex: 1;
+}
+
+.fila-tarea-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    background-color: var(--blanco);
+    border: 2px solid var(--borde-suave);
+    border-radius: 16px;
+    padding: 12px 14px;
+}
+
+.campos-tarea-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.campo-descripcion-tarea {
+    min-height: 64px;
+}
+
+/* ==========================================================================
+   REGISTRO DE USUARIO (ADMIN)
+   ========================================================================== */
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.pantalla-registro-usuario {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    padding: clamp(12px, 2.2dvh, 24px) clamp(16px, 4vw, 48px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    overflow-y: auto;
+}
+
+.titulo-pantalla-registro {
+    font-size: clamp(1.6rem, 3.5dvh, 2.3rem);
+    font-weight: 700;
+    color: var(--texto-oscuro);
+    text-align: center;
+}
+
+.panel-registro-usuario {
+    width: 100%;
+    max-width: 680px;
+    background-color: var(--azul-claro);
+    border: 2px solid var(--borde-suave);
+    border-radius: 22px;
+    padding: clamp(18px, 3dvh, 30px) clamp(20px, 4vw, 40px);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.cabecera-datos-usuario {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.cabecera-datos-usuario .campo-grupo {
+    flex: 1;
+}
+
+.circulo-subida-foto {
+    width: 92px;
+    height: 92px;
+    border-radius: 50%;
+    background-color: var(--blanco);
+    border: 3px solid var(--texto-oscuro);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    overflow: hidden;
+    flex-shrink: 0;
+    font-size: 2rem;
+}
+
+.circulo-subida-foto img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.campo-grupo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.campo-inline {
+    flex-direction: row;
+    align-items: center;
+    gap: 14px;
+}
+
+.etiqueta-campo {
+    font-size: clamp(1.05rem, 2.2dvh, 1.25rem);
+    font-weight: 700;
+    color: var(--texto-oscuro);
+}
+
+.input-formulario,
+.select-formulario {
+    min-height: 48px;
+    padding: 8px 14px;
+    background-color: var(--blanco);
+    border: 2px solid var(--texto-oscuro);
+    border-radius: 10px;
+    font-size: 1.1rem;
+    font-family: inherit;
+    color: var(--texto-oscuro);
+}
+
+.input-formulario:focus-visible,
+.select-formulario:focus-visible,
+.btn-picto-clave:focus-visible,
+.btn-registrar-usuario:focus-visible,
+.circulo-subida-foto:focus-within {
+    outline: 4px solid var(--foco-accesible);
+    outline-offset: 2px;
+}
+
+.bloque-credenciales {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.bloque-credenciales[hidden],
+#bloque-tipo-contrasena[hidden] {
+    display: none;
+}
+
+.rejilla-pictogramas-login {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(84px, 1fr));
+    gap: 12px;
+}
+
+.btn-picto-clave {
+    aspect-ratio: 1 / 1;
+    background-color: var(--blanco);
+    border: 2px solid var(--texto-oscuro);
+    border-radius: 14px;
+    padding: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.15s ease, transform 0.12s ease;
+}
+
+.btn-picto-clave img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.btn-picto-clave[aria-pressed="true"] {
+    background-color: var(--verde-apagado);
+    border: 4px solid var(--texto-oscuro);
+    transform: translateY(-2px);
+}
+
+.acciones-registro {
+    display: flex;
+    justify-content: center;
+    padding-top: 6px;
+}
+
+.btn-registrar-usuario {
+    min-width: 180px;
+    min-height: 52px;
+    padding: 10px 28px;
+    background-color: var(--azul-pastel-apagado);
+    border: 3px solid var(--texto-oscuro);
+    border-radius: 14px;
+    font-size: 1.25rem;
+    font-weight: 700;
+    font-family: inherit;
+    color: var(--texto-oscuro);
+    cursor: pointer;
+    box-shadow: 0 3px 0 var(--borde-suave);
+}
+
+.alerta-registro {
+    width: 100%;
+    max-width: 680px;
+    padding: 12px 18px;
+    border-radius: 12px;
+    font-weight: 700;
+    text-align: center;
+    border: 2px solid var(--texto-oscuro);
+}
+
+.alerta-exito {
+    background-color: var(--verde-apagado);
+}
+
+.alerta-error {
+    background-color: #f8d7da;
+}

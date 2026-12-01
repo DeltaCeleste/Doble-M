@@ -694,6 +694,17 @@
 
         return $activity;
     }
+    function getActivityById($activityId) {
+    $conn = connect();
+    $prepare = $conn->prepare("SELECT id_actividad, nombre_actividad, descripcion, img FROM agenda.actividad WHERE id_actividad = ?;");
+    $prepare->bind_param("i", $activityId);
+    $prepare->execute();
+    $row = $prepare->get_result()->fetch_assoc();
+    $prepare->close();
+    disconnect($conn);
+        return $row ?: null;
+    }
+    
    // Consulta los pasos (subactividades) de una actividad ordenados secuencialmente a falta de arreglar la relacion en la bd
     function getActivitySteps($activityId) {
         $conn = connect();
@@ -1237,6 +1248,25 @@ function getStudentPasswordLength($studentId) {
         }
 
         return $result;
+    }
+    function insertActivityCreator($creatorId, $activityId) {
+    $conn = connect();
+    $prepare = $conn->prepare("INSERT INTO agenda.crea (id_creador, id_actividad) VALUES (?, ?);");
+    $prepare->bind_param("ii", $creatorId, $activityId);
+    $ok = $prepare->execute();
+    $prepare->close();
+    disconnect($conn);
+    return $ok;
+}
+
+    function insertActivityStep($parentId, $stepNum, $stepActivityId) {
+        $conn = connect();
+        $prepare = $conn->prepare("INSERT INTO agenda.paso_actividad (id_padre, num_paso, id_paso) VALUES (?, ?, ?);");
+        $prepare->bind_param("iii", $parentId, $stepNum, $stepActivityId);
+        $ok = $prepare->execute();
+        $prepare->close();
+        disconnect($conn);
+        return $ok;
     }
 
     // Marcar actividad identificada por un id, como completada para un estudiante, con una fecha y hora de inicio dadas

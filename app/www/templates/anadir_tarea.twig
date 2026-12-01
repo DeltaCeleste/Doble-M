@@ -1,0 +1,104 @@
+{% extends "base.twig" %}
+
+{% set url_inicio = parentMenuUrl %}
+{% set aria_inicio = 'Volver al menú principal' %}
+
+{% block titulo %}Añadir Tarea a una Actividad - Doble Agenda{% endblock %}
+
+{% block opciones_menu %}
+    <a href="{{ parentMenuUrl }}" class="enlace-menu">Inicio</a>
+    <a href="crear_actividad.php" class="enlace-menu">Crear actividad</a>
+    <a href="agenda_diaria.php" class="enlace-menu">Consultar actividad</a>
+    <a href="asignar.php" class="enlace-menu">Asignar actividad</a>
+{% endblock %}
+
+{% block contenido %}
+    <main id="contenido-principal" class="main-body pantalla-anadir-tareas" tabindex="-1">
+        {# Cabecera superior con imagen y nombre de la actividad padre #}
+        <header class="cabecera-actividad-padre">
+            <div class="cuadro-img-actividad-padre">
+                {% if actividadPadre.img_base64 is not empty %}
+                    <img src="data:image/png;base64,{{ actividadPadre.img_base64 }}"
+                         alt="Imagen de {{ actividadPadre.nombre_actividad }}">
+                {% else %}
+                    <span class="icono-placeholder-padre" aria-hidden="true">📋</span>
+                {% endif %}
+            </div>
+            <h1 class="titulo-actividad-padre">{{ actividadPadre.nombre_actividad }}</h1>
+        </header>
+
+        {# Panel azul inferior con lista ordenada de pasos (paso_actividad) #}
+        <section class="panel-tareas-actividad" aria-labelledby="titulo-seccion-tareas">
+            {% if feedbackMessage is not empty %}
+                <div class="box-feedback {% if hasError|default(false) %}feedback-error{% else %}feedback-exito{% endif %}"
+                     role="{% if hasError|default(false) %}alert{% else %}status{% endif %}"
+                     aria-live="assertive">
+                    <span class="icono-feedback" aria-hidden="true">
+                        {% if hasError|default(false) %}⚠️{% else %}✅{% endif %}
+                    </span>
+                    <div class="texto-feedback">{{ feedbackMessage }}</div>
+                </div>
+            {% endif %}
+
+            <form id="form-anadir-tareas"
+                  class="form-lista-tareas"
+                  action="anadir_tarea.php?id_padre={{ actividadPadre.id_actividad }}"
+                  method="POST"
+                  enctype="multipart/form-data">
+                <input type="hidden" name="id_padre" value="{{ actividadPadre.id_actividad }}">
+
+                <div class="cabecera-seccion-tareas">
+                    <h2 id="titulo-seccion-tareas" class="titulo-seccion-tareas">Tareas</h2>
+                    <button type="submit"
+                            name="accion"
+                            value="mas_filas"
+                            class="btn-circulo-mas"
+                            aria-label="Añadir otra fila de tarea"
+                            formnovalidate>
+                        +
+                    </button>
+                </div>
+
+                <div class="lista-filas-tareas">
+                    {% for tarea in filasTareas %}
+                        <div class="fila-tarea-item">
+                            <label class="btn-circulo-mas btn-picto-tarea" title="Añadir imagen a la tarea {{ loop.index }}">
+                                <span aria-hidden="true">+</span>
+                                <span class="sr-only">Imagen para tarea {{ loop.index }}</span>
+                                <input type="file" name="tareas_img[]" class="sr-only" accept="image/*">
+                            </label>
+
+                            <div class="campos-tarea-item">
+                                <input type="text"
+                                       name="tareas_nombre[]"
+                                       class="campo-input campo-nombre-tarea"
+                                       value="{{ tarea.nombre }}"
+                                       placeholder="Paso {{ loop.index }}: Nombre de la tarea"
+                                       aria-label="Nombre de la tarea {{ loop.index }}">
+
+                                <textarea name="tareas_descripcion[]"
+                                          class="campo-textarea campo-descripcion-tarea"
+                                          rows="2"
+                                          placeholder="Descripción o instrucciones del paso {{ loop.index }} (opcional)"
+                                          aria-label="Descripción de la tarea {{ loop.index }}">{{ tarea.descripcion }}</textarea>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+
+                <div class="contenedor-btn-crear-inferior">
+                    <button type="submit"
+                            name="accion"
+                            value="crear"
+                            class="btn-primario-accion btn-crear-centrado">
+                        Crear
+                    </button>
+                </div>
+            </form>
+        </section>
+    </main>
+{% endblock %}
+
+{% block scripts %}
+    <script src="../js/agenda_diaria.js" defer></script>
+{% endblock %}

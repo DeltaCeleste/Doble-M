@@ -1,68 +1,116 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Crear Actividad - Doble Agenda</title>
-    <link rel="stylesheet" href="../css/personal.css">
-</head>
-<body>
+{% extends "base.twig" %}
 
-    <div class="app-container">
-        <header class="top-bar">
-            <a href="agenda_profesor.php" class="icono-box" aria-label="Volver a la Agenda del Profesor">✕</a>
-            <div class="icono-box" aria-label="Menú principal">☰</div>
-        </header>
+{% set url_inicio = parentMenuUrl %}
+{% set aria_inicio = 'Volver al menú principal' %}
 
-        <main class="main-body">
-            <h1 class="titulo-pantalla">Crear Actividad</h1>
+{% block titulo %}Crear Actividad - Doble Agenda{% endblock %}
 
-            <section class="card-contenedor" aria-labelledby="form-titulo">
-                <h2 id="form-titulo" class="sr-only">
-                    Formulario para crear nueva actividad
-                </h2>
+{% block opciones_menu %}
+    <a href="{{ parentMenuUrl }}" class="enlace-menu">Inicio</a>
+    <a href="crear_actividad.php" class="enlace-menu">Crear actividad</a>
+    <a href="agenda_diaria.php" class="enlace-menu">Consultar actividad</a>
+    <a href="asignar.php" class="enlace-menu">Asignar actividad</a>
+{% endblock %}
 
-                <div id="contenedor-errores" class="box-errores-cliente" role="alert" aria-live="assertive" tabindex="-1"></div>
+{% block contenido %}
+    <main id="contenido-principal" class="main-body contenedor-formulario-gestion" tabindex="-1">
+        <h1 class="titulo-pantalla-actividad">Crear Actividad</h1>
 
-                <form id="form-crear-actividad" action="crear_actividad.php" method="POST" novalidate>
-                    <div class="form-campo">
-                        <label for="nombre-actividad">Nombre Actividad: *</label>
-                        <input type="text" id="nombre-actividad" name="activityName" class="form-input" placeholder="Ej: Taller de Lectura">
+        {% if feedbackMessage is not empty %}
+            <div class="box-feedback {% if hasError|default(false) %}feedback-error{% else %}feedback-exito{% endif %}"
+                 role="{% if hasError|default(false) %}alert{% else %}status{% endif %}"
+                 aria-live="assertive">
+                <span class="icono-feedback" aria-hidden="true">
+                    {% if hasError|default(false) %}⚠️{% else %}✅{% endif %}
+                </span>
+                <div class="texto-feedback">{{ feedbackMessage }}</div>
+            </div>
+        {% endif %}
+
+        <form id="form-crear-actividad"
+              class="form-actividad-completo"
+              action="crear_actividad.php"
+              method="POST"
+              enctype="multipart/form-data"
+              novalidate>
+
+            <section class="panel-crear-actividad" aria-label="Datos de la actividad">
+                <div class="fila-superior-actividad">
+                    <label for="nombre-actividad" class="etiqueta-inline-actividad">
+                        Nombre Actividad: <span aria-hidden="true">*</span>
+                    </label>
+                    <input type="text"
+                           id="nombre-actividad"
+                           name="nombre_actividad"
+                           class="campo-input campo-nombre-actividad"
+                           value="{{ activityName }}"
+                           required>
+
+                    <label for="imagen-actividad"
+                           class="circulo-subir-imagen"
+                           title="Añadir pictograma o imagen de la actividad">
+                        <span aria-hidden="true">🖼️</span>
+                        <span class="sr-only">Seleccionar imagen de la actividad</span>
+                        <input type="file"
+                               id="imagen-actividad"
+                               name="img"
+                               class="sr-only"
+                               accept="image/*">
+                    </label>
+                </div>
+
+                <div class="bloque-descripcion-crear">
+                    <label for="descripcion-actividad" class="etiqueta-campo">
+                        Descripción:
+                    </label>
+                    <textarea id="descripcion-actividad"
+                              name="descripcion"
+                              class="campo-textarea"
+                              rows="3"
+                              placeholder="La descripción de la actividad podrá verse con pictogramas o audio según las necesidades del alumno.">{{ description }}</textarea>
+                </div>
+
+                <div class="franja-horas-actividad">
+                    <div class="grupo-hora-inline">
+                        <label for="hora-inicio" class="etiqueta-hora">Hora de Inicio:</label>
+                        <input type="time"
+                               id="hora-inicio"
+                               name="hora_inicio"
+                               class="campo-input campo-hora"
+                               value="{{ startTime }}">
                     </div>
-
-                    <div class="form-campo">
-                        <label for="fecha-actividad">Fecha de Realización: *</label>
-                        <input type="date" id="fecha-actividad" name="activityDate" class="form-input">
+                    <div class="grupo-hora-inline">
+                        <label for="hora-fin" class="etiqueta-hora">Hora de Fin:</label>
+                        <input type="time"
+                               id="hora-fin"
+                               name="hora_fin"
+                               class="campo-input campo-hora"
+                               value="{{ endTime }}">
                     </div>
+                </div>
 
-                    <div class="fila-horas">
-                        <div class="form-campo">
-                            <label for="hora-inicio">Hora de Inicio:</label>
-                            <input type="time" id="hora-inicio" name="startTime" class="form-input">
-                        </div>
-                        <div class="form-campo">
-                            <label for="hora-fin">Hora de Fin:</label>
-                            <input type="time" id="hora-fin" name="endTime" class="form-input">
-                        </div>
-                    </div>
-
-                    <div class="form-campo">
-                        <label for="descripcion-actividad">Tareas / Descripción:</label>
-                        <textarea id="descripcion-actividad" name="description" class="form-input" rows="3" placeholder="Indique las instrucciones o pasos de la actividad"></textarea>
-                    </div>
-
-                    <div class="contenedor-boton-centro">
-                        <button type="submit" class="btn-primario">Crear</button>
-                    </div>
-                </form>
+                <div class="contenedor-btn-anadir-tareas">
+                    <button type="submit"
+                            name="accion"
+                            value="anadir_tareas"
+                            class="btn-anadir-tareas">
+                        Añadir Tareas
+                    </button>
+                </div>
             </section>
-        </main>
 
-        <footer class="bottom-bar">
-            <div class="icono-box icono-pie" aria-label="Pie">⌂</div>
-        </footer>
-    </div>
+            <div class="contenedor-btn-crear-inferior">
+                <button type="submit"
+                        name="accion"
+                        value="crear"
+                        class="btn-primario-accion btn-crear-centrado">
+                    Crear
+                </button>
+            </div>
+        </form>
+    </main>
+{% endblock %}
 
-    <script src="../js/validacion_actividad.js"></script>
-</body>
-</html>
+{% block scripts %}
+    <script src="../js/agenda_diaria.js" defer></script>
+{% endblock %}

@@ -1,217 +1,155 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Registro de Usuario</title>
-    <link rel="stylesheet" href="../css/personal.css">
-</head>
-<body>
-    {# Barra superior de navegación hacia el menú de administrador #}
-    <header class="top-bar">
-        <a href="menu_administrador.php" class="btn-icon" aria-label="Volver al menú">✕</a>
-        <a href="menu_administrador.php" class="btn-icon" aria-label="Menú">☰</a>
-    </header>
+{% extends "base.twig" %}
 
-    <main>
-        <h1 class="text-center-title">Registro de Usuario</h1>
+{% block titulo %}Registro de Usuario - Doble Agenda{% endblock %}
 
-        {# Mensajes de error o confirmación tras procesar el formulario #}
-        {% if errorMessage %}
-            <p role="alert" class="alert-error-text">{{ errorMessage }}</p>
-        {% endif %}
+{% block contenido %}
+    <main id="contenido-principal" class="main-body pantalla-registro-usuario" tabindex="-1">
+        <h1 class="titulo-pantalla-registro">Registro de Usuario</h1>
+
         {% if successMessage %}
-            <p role="status" class="alert-success-text">{{ successMessage }}</p>
+            <div class="alerta-registro alerta-exito" role="status" aria-live="polite">
+                {{ successMessage }}
+            </div>
         {% endif %}
 
-        <form action="registro_usuario.php" method="POST" enctype="multipart/form-data" class="user-form-container">
-            <div class="top-user-row">
-                <div class="user-fields-col">
-                    <div class="field-group no-margin-bottom">
-                        <label for="user-name-input">Nombre de Usuario:</label>
-                        <input type="text" id="user-name-input" name="userName" required>
-                    </div>
+        {% if errorMessage %}
+            <div class="alerta-registro alerta-error" role="alert">
+                {{ errorMessage }}
+            </div>
+        {% endif %}
 
-                    <div class="field-group no-margin-bottom">
-                        <label for="user-category-select">Categoría:</label>
-                        <select id="user-category-select" name="userCategory" required>
-                            {% for c in categories %}
-                                <option value="{{ c }}">{{ c }}</option>
-                            {% endfor %}
-                        </select>
-                    </div>
+        <form id="form-registro-usuario"
+              class="panel-registro-usuario"
+              method="POST"
+              enctype="multipart/form-data"
+              novalidate>
+
+            {# Cabecera del formulario: Nombre + Círculo para foto de perfil #}
+            <div class="cabecera-datos-usuario">
+                <div class="campo-grupo">
+                    <label for="input-user-name" class="etiqueta-campo">Nombre de Usuario:</label>
+                    <input type="text"
+                           id="input-user-name"
+                           name="userName"
+                           class="input-formulario"
+                           required
+                           aria-required="true">
                 </div>
 
-                {# Selector circular de fotografía de perfil #}
-                <div>
-                    <label for="user-photo-input" class="photo-circle" id="photo-preview-box">
-                        <span>Subir foto</span>
+                <div class="selector-foto-usuario">
+                    <label for="input-user-photo" class="circulo-subida-foto" aria-label="Seleccionar foto de perfil">
+                        <img id="preview-user-photo" src="" alt="" hidden>
+                        <span id="placeholder-user-photo" aria-hidden="true">📷</span>
                     </label>
-                    <input type="file" id="user-photo-input" name="userPhoto" accept="image/*" class="hidden">
+                    <input type="file"
+                           id="input-user-photo"
+                           name="userPhoto"
+                           accept="image/*"
+                           class="sr-only">
                 </div>
             </div>
 
-            <!-- Selector solo visible cuando Categoría = Estudiante -->
-            <div id="password-type-group" class="field-group hidden">
-                <label for="password-type-select">Tipo de Contraseña:</label>
-                <select id="password-type-select" name="passwordType">
-                    {% for f in formats %}
-                        <option value="{{ f }}">{{ f }}</option>
+            {# Selector de Categoría #}
+            <div class="campo-grupo campo-inline">
+                <label for="select-user-category" class="etiqueta-campo">Categoría:</label>
+                <select id="select-user-category"
+                        name="userCategory"
+                        class="select-formulario"
+                        required
+                        aria-required="true">
+                    <option value="">Selecciona...</option>
+                    {% for category in categories %}
+                        <option value="{{ category }}">{{ category|capitalize }}</option>
                     {% endfor %}
                 </select>
             </div>
 
-            {# Bloque de contraseña tradicional en formato texto #}
-            <div id="text-password-block">
-                <div class="field-group">
-                    <label for="text-password-input">Contraseña:</label>
-                    <input type="password" id="text-password-input" name="textPassword">
+            {# Selector Tipo de Contraseña (solo visible si categoría == estudiante) #}
+            <div id="bloque-tipo-contrasena" class="campo-grupo" hidden>
+                <label for="select-password-type" class="etiqueta-campo">Tipo de Contraseña:</label>
+                <select id="select-password-type" name="passwordType" class="select-formulario">
+                    <option value="texto">Texto</option>
+                    <option value="pictograma">Pictograma</option>
+                </select>
+            </div>
+
+            {# Bloque 1: Contraseña de texto #}
+            <div id="bloque-password-texto" class="bloque-credenciales">
+                <div class="campo-grupo">
+                    <label for="input-text-password" class="etiqueta-campo">Contraseña:</label>
+                    <input type="password"
+                           id="input-text-password"
+                           name="textPassword"
+                           class="input-formulario"
+                           autocomplete="new-password">
                 </div>
 
-                <div class="field-group">
-                    <label for="text-password-repeat-input">Repite la contraseña:</label>
-                    <input type="password" id="text-password-repeat-input" name="textPasswordRepeat">
+                <div class="campo-grupo">
+                    <label for="input-text-password-repeat" class="etiqueta-campo">Repite la contraseña:</label>
+                    <input type="password"
+                           id="input-text-password-repeat"
+                           name="textPasswordRepeat"
+                           class="input-formulario"
+                           autocomplete="new-password">
                 </div>
             </div>
 
-            {# Bloque de contraseña visual mediante secuencia de pictogramas #}
-            <div id="pictogram-password-block" class="pictogram-section hidden">
-                <p class="pictogram-instruction">Selecciona 4 pictogramas para la contraseña:</p>
-                <div class="pictogram-palette" role="group" aria-label="Pictogramas disponibles">
-                    {% for pictogramItem in pictogramList %}
-                        <button type="button"
-                                class="pictogram-btn"
-                                data-id="{{ pictogramItem.id }}"
-                                data-icon="{{ pictogramItem.icon }}"
-                                title="{{ pictogramItem.name }}">
-                            {{ pictogramItem.icon }}
-                        </button>
-                    {% endfor %}
+            {# Bloque 2: Contraseña por pictogramas de BD (solo estudiante + pictograma) #}
+            <div id="bloque-password-pictograma" class="bloque-credenciales" hidden>
+                <div class="campo-grupo">
+                    <span id="label-picto-pass" class="etiqueta-campo">Contraseña:</span>
+                    <div class="rejilla-pictogramas-login"
+                         role="group"
+                         aria-labelledby="label-picto-pass"
+                         data-target="pictogramPassword">
+                        {% for picto in pictogramList %}
+                            <button type="button"
+                                    class="btn-picto-clave"
+                                    data-picto-id="{{ picto.id_pictograma }}"
+                                    aria-pressed="false"
+                                    aria-label="{{ picto.nombre }}">
+                                {% if picto.imagen %}
+                                    <img src="{{ picto.imagen }}" alt="">
+                                {% else %}
+                                    <span>{{ picto.nombre }}</span>
+                                {% endif %}
+                            </button>
+                        {% endfor %}
+                    </div>
+                    <input type="hidden" id="input-pictogram-password" name="pictogramPassword">
                 </div>
 
-                <label class="bold-label">Contraseña:</label>
-                <div class="pictogram-slots" id="first-password-slots">
-                    <div class="pictogram-slot"></div>
-                    <div class="pictogram-slot"></div>
-                    <div class="pictogram-slot"></div>
-                    <div class="pictogram-slot"></div>
+                <div class="campo-grupo">
+                    <span id="label-picto-pass-repeat" class="etiqueta-campo">Repite la contraseña:</span>
+                    <div class="rejilla-pictogramas-login"
+                         role="group"
+                         aria-labelledby="label-picto-pass-repeat"
+                         data-target="pictogramPasswordRepeat">
+                        {% for picto in pictogramList %}
+                            <button type="button"
+                                    class="btn-picto-clave"
+                                    data-picto-id="{{ picto.id_pictograma }}"
+                                    aria-pressed="false"
+                                    aria-label="{{ picto.nombre }}">
+                                {% if picto.imagen %}
+                                    <img src="{{ picto.imagen }}" alt="">
+                                {% else %}
+                                    <span>{{ picto.nombre }}</span>
+                                {% endif %}
+                            </button>
+                        {% endfor %}
+                    </div>
+                    <input type="hidden" id="input-pictogram-password-repeat" name="pictogramPasswordRepeat">
                 </div>
-                <button type="button" class="clear-pictogram-btn" onclick="clearPictogramSequence(1)">Borrar contraseña</button>
-
-                <br>
-                <label class="bold-label">Repite la contraseña:</label>
-                <div class="pictogram-slots" id="second-password-slots">
-                    <div class="pictogram-slot"></div>
-                    <div class="pictogram-slot"></div>
-                    <div class="pictogram-slot"></div>
-                    <div class="pictogram-slot"></div>
-                </div>
-                <button type="button" class="clear-pictogram-btn" onclick="clearPictogramSequence(2)">Borrar repetición</button>
-
-                <input type="hidden" id="pictogram-password-hidden" name="pictogramPassword">
-                <input type="hidden" id="pictogram-password-repeat-hidden" name="pictogramPasswordRepeat">
             </div>
 
-            <button type="submit" class="submit-register-btn">Registrar</button>
+            <div class="acciones-registro">
+                <button type="submit" class="btn-registrar-usuario">Registrar</button>
+            </div>
         </form>
     </main>
+{% endblock %}
 
-    <script>
-        // Constante con la longitud máxima permitida en la secuencia de pictogramas
-        const MAX_PICTOGRAM_LENGTH = 4;
-
-        // Referencias a los elementos del formulario dinámico
-        const categorySelect = document.getElementById('user-category-select');
-        const passwordTypeGroup = document.getElementById('password-type-group');
-        const passwordTypeSelect = document.getElementById('password-type-select');
-        const textPasswordBlock = document.getElementById('text-password-block');
-        const pictogramPasswordBlock = document.getElementById('pictogram-password-block');
-
-        // Actualizar la visibilidad de los campos de contraseña según categoría y tipo
-        function updatePasswordFields() {
-            const selectedCategory = categorySelect.value;
-            if (selectedCategory === 'estudiante') {
-                passwordTypeGroup.classList.remove('hidden');
-                if (passwordTypeSelect.value === 'pictograma') {
-                    textPasswordBlock.classList.add('hidden');
-                    pictogramPasswordBlock.classList.remove('hidden');
-                } else {
-                    textPasswordBlock.classList.remove('hidden');
-                    pictogramPasswordBlock.classList.add('hidden');
-                }
-            } else {
-                passwordTypeGroup.classList.add('hidden');
-                textPasswordBlock.classList.remove('hidden');
-                pictogramPasswordBlock.classList.add('hidden');
-            }
-        }
-
-        categorySelect.addEventListener('change', updatePasswordFields);
-        passwordTypeSelect.addEventListener('change', updatePasswordFields);
-
-        // Mostrar vista previa de la fotografía seleccionada por el administrador
-        document.getElementById('user-photo-input').addEventListener('change', function (event) {
-            const selectedFile = event.target.files[0];
-            if (!selectedFile) {
-                return;
-            }
-            const fileReader = new FileReader();
-            fileReader.onload = function (loadEvent) {
-                document.getElementById('photo-preview-box').innerHTML =
-                    '<img src="' + loadEvent.target.result + '" alt="Foto de perfil">';
-            };
-            fileReader.readAsDataURL(selectedFile);
-        });
-
-        // Secuencias de pictogramas seleccionadas para contraseña y confirmación
-        let firstSequence = [];
-        let secondSequence = [];
-
-        // Renderizar los iconos seleccionados en las casillas visuales
-        function renderPictogramSlots() {
-            const firstSlots = document.querySelectorAll('#first-password-slots .pictogram-slot');
-            const secondSlots = document.querySelectorAll('#second-password-slots .pictogram-slot');
-
-            firstSlots.forEach((slotElement, index) => {
-                slotElement.textContent = firstSequence[index] ? firstSequence[index].icon : '';
-            });
-            secondSlots.forEach((slotElement, index) => {
-                slotElement.textContent = secondSequence[index] ? secondSequence[index].icon : '';
-            });
-
-            document.getElementById('pictogram-password-hidden').value =
-                firstSequence.map(item => item.id).join(',');
-            document.getElementById('pictogram-password-repeat-hidden').value =
-                secondSequence.map(item => item.id).join(',');
-        }
-
-        // Asignar evento de selección a cada botón de la paleta de pictogramas
-        document.querySelectorAll('.pictogram-btn').forEach(buttonElement => {
-            buttonElement.addEventListener('click', () => {
-                const selectedItem = {
-                    id: buttonElement.dataset.id,
-                    icon: buttonElement.dataset.icon
-                };
-
-                if (firstSequence.length < MAX_PICTOGRAM_LENGTH) {
-                    firstSequence.push(selectedItem);
-                } else if (secondSequence.length < MAX_PICTOGRAM_LENGTH) {
-                    secondSequence.push(selectedItem);
-                }
-                renderPictogramSlots();
-            });
-        });
-
-        // Limpiar la secuencia de pictogramas indicada (1 = contraseña, 2 = repetición)
-        function clearPictogramSequence(sequenceNumber) {
-            if (sequenceNumber === 1) {
-                firstSequence = [];
-            }
-            if (sequenceNumber === 2) {
-                secondSequence = [];
-            }
-            renderPictogramSlots();
-        }
-    </script>
-</body>
-</html>
+{% block scripts %}
+    <script src="../js/registro_usuario.js" defer></script>
+{% endblock %}

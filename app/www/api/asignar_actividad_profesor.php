@@ -1,16 +1,18 @@
-<?php // Minerva
+<?php
+// Configuración de cabecera para respuesta en formato JSON
 header("Content-Type: application/json; charset=UTF-8");
 
 require_once __DIR__ . "/../utils/functions.php";
 
-// Leemos los parámetros obligatorios
-$userId     = $_REQUEST['id_usuario'] ?? null;
-$activityId = $_REQUEST['id_actividad'] ?? null;
-$date       = $_REQUEST['fecha'] ?? null;
-$startTime  = $_REQUEST['hora_inicio'] ?? null;
-$endTime    = $_REQUEST['hora_fin'] ?? null;
+// Leer datos tanto desde parámetros tradicionales ($_REQUEST) como desde cuerpo JSON
+$jsonInput  = json_decode(file_get_contents("php://input"), true) ?? [];
+$userId     = $_REQUEST['id_usuario']   ?? $jsonInput['id_usuario']   ?? null;
+$activityId = $_REQUEST['id_actividad'] ?? $jsonInput['id_actividad'] ?? null;
+$date       = $_REQUEST['fecha']        ?? $jsonInput['fecha']        ?? null;
+$startTime  = $_REQUEST['hora_inicio']  ?? $jsonInput['hora_inicio']  ?? null;
+$endTime    = $_REQUEST['hora_fin']     ?? $jsonInput['hora_fin']     ?? null;
 
-// vacios? 100
+// Validar que no falten parámetros obligatorios (código 100)
 if (empty($userId) || empty($activityId) || empty($date) || empty($startTime) || empty($endTime)) {
     echo json_encode([
         "success" => false,
@@ -20,7 +22,7 @@ if (empty($userId) || empty($activityId) || empty($date) || empty($startTime) ||
     exit;
 }
 
-// existe? 300
+// Verificar que tanto el estudiante como la actividad existan en la base de datos (código 300)
 if (!studentExistsById($userId) || !activityExistsById($activityId)) {
     echo json_encode([
         "success" => false,
@@ -30,7 +32,7 @@ if (!studentExistsById($userId) || !activityExistsById($activityId)) {
     exit;
 }
 
-// duplicado? 200
+// Comprobar que no exista ya una asignación en la misma fecha y hora de inicio (código 200)
 if (assignmentExists($userId, $activityId, $date, $startTime)) {
     echo json_encode([
         "success" => false,
@@ -40,7 +42,7 @@ if (assignmentExists($userId, $activityId, $date, $startTime)) {
     exit;
 }
 
-// si va 0
+// Insertar la nueva asignación en la base de datos (código 0 si tiene éxito)
 $assigned = insertActivityAssignment($userId, $activityId, $date, $startTime, $endTime);
 
 if ($assigned) {
@@ -56,4 +58,3 @@ if ($assigned) {
         "message" => "Error al guardar la asignación en la base de datos."
     ]);
 }
-?>

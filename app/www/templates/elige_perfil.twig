@@ -1,56 +1,54 @@
-
 {% extends "base.twig" %}
 
-{% block titulo %}Inicio de Sesión{% endblock %}
+{% set url_inicio = 'elige_clase.php' %}
+{% set aria_inicio = 'Volver a elegir clase' %}
+
+{% block titulo %}Inicio de Sesión - Doble Agenda{% endblock %}
 
 {% block contenido %}
-
-    <main id="contenido-principal" class="pantalla-eleccion-perfil">
-
+    <main id="contenido-principal" class="main-body pantalla-eleccion-perfil" tabindex="-1">
         <h1 class="titulo-inicio-sesion">Inicio de Sesión</h1>
 
         <section class="panel-eleccion-perfil" aria-labelledby="titulo-perfiles">
-
             <h2 id="titulo-perfiles">¿QUIÉN ERES?</h2>
 
-            <div class="contenedor-perfiles">
-                {% for alumno in alumnos %}
-                    <div class="tarjeta-perfil">
-                        <button type="button"
-                                class="opcion-perfil"
-                                data-id-usuario="{{ alumno.id_usuario }}"
-                                data-formato-visual="{{ alumno.formato_visual|default('picto') }}"
-                                aria-pressed="false">
-                            {% if alumno.foto_uri %}
-                                <img src="{{ alumno.foto_uri }}" alt="{{ alumno.nombre_usuario }}" class="imagen-perfil">
-                            {% else %}
-                                <span class="imagen-pendiente">{{ alumno.nombre_usuario }}</span>
-                            {% endif %}
-                        </button>
-                        <span class="nombre-perfil">{{ alumno.nombre_usuario }}</span>
-                    </div>
-                {% else %}
-                    <p>No hay alumnos registrados en esta clase.</p>
-                {% endfor %}
-            </div>
-            
+            {% if students is not empty %}
+                <div class="contenedor-perfiles" role="group" aria-label="Perfiles del alumnado">
+                    {% for student in students %}
+                        <div class="tarjeta-perfil">
+                            <button type="button"
+                                    class="opcion-perfil"
+                                    data-id-usuario="{{ student.id_usuario }}"
+                                    data-formato-visual="{{ student.formato_visual|default('picto') }}"
+                                    aria-pressed="false"
+                                    aria-label="Seleccionar perfil de {{ student.nombre_usuario }}">
+                                {% if student.foto_uri is defined and student.foto_uri %}
+                                    <img src="{{ student.foto_uri }}" alt="" class="imagen-perfil">
+                                {% else %}
+                                    <span class="imagen-pendiente" aria-hidden="true">{{ student.nombre_usuario }}</span>
+                                {% endif %}
+                            </button>
+                            <span class="nombre-perfil">{{ student.nombre_usuario }}</span>
+                        </div>
+                    {% endfor %}
+                </div>
 
-            <input type="hidden" id="perfil-seleccionado" name="perfil">
+                <input type="hidden" id="perfil-seleccionado" name="perfil">
 
-            <div class="acciones-eleccion-perfil">
-                <button type="button"
-                        id="btn-siguiente-perfil"
-                        class="boton-siguiente-perfil"
-                        disabled
-                        aria-label="Continuar a la siguiente pantalla">
-                    <span aria-hidden="true">➡️</span>
-                </button>
-            </div>
-
+                <div class="acciones-eleccion-perfil">
+                    <button type="button"
+                            id="btn-siguiente-perfil"
+                            class="boton-siguiente-perfil"
+                            disabled
+                            aria-label="Continuar a la siguiente pantalla">
+                        <span aria-hidden="true">➡️</span>
+                    </button>
+                </div>
+            {% else %}
+                <p>No hay alumnos registrados en esta clase.</p>
+            {% endif %}
         </section>
-
     </main>
-
 {% endblock %}
 
 {% block scripts %}

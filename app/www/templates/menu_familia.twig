@@ -1,0 +1,14 @@
+{% extends "agenda_profesor.twig" %}
+
+{# Configurar enlaces propios del menú de familia #}
+{% set url_inicio = 'menu_familia.php' %}
+{% set aria_inicio = 'Ir al menú de familia' %}
+
+{% block titulo %}Menú de Familia - Doble Agenda{% endblock %}
+
+{% block opciones_menu %}
+    <a href="menu_familia.php" class="enlace-menu">Inicio</a>
+    <a href="crear_actividad.php" class="enlace-menu">Crear actividad</a>
+    <a href="agenda_diaria.php" class="enlace-menu">Consultar actividad</a>
+    <a href="asignar.php" class="enlace-menu">Asignar actividad</a>
+{% endblock %}

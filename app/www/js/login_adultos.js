@@ -59,12 +59,25 @@ document.addEventListener('DOMContentLoaded', () => {
 
             if (isLoginValid) {
                 const userId = result?.usuario?.id_usuario || result?.id_usuario || '';
-                const userRole = (result?.usuario?.categoria_usuario || '').toLowerCase();
+                
 
-                // Redirigir según el perfil del usuario autenticado (familia, profesorado o administración)
+                // Obtener el rol desde el objeto usuario o desde la raíz de la respuesta JSON
+                const rawRole = result?.usuario?.tipo
+                    || result?.usuario?.categoria_usuario
+                    || result?.tipo
+                    || result?.categoria_usuario
+                    || result?.rol
+                    || '';
+                const userRole = rawRole.toLowerCase().trim();
+
+                // Redirigir según el perfil del usuario autenticado
                 let targetPage = 'agenda_diaria.php';
                 if (userRole === 'administrador' || userRole === 'admin') {
                     targetPage = 'menu_administrador.php';
+                } else if (userRole === 'profesor') {
+                    targetPage = 'agenda_profesor.php';
+                } else if (userRole === 'familia') {
+                    targetPage = 'menu_familia.php';
                 }
 
                 const targetUrl = new URL(targetPage, window.location.href);

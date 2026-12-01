@@ -14,12 +14,17 @@ if ($currentUser['id'] != 0 && ($currentUser['rol'] == 'estudiante' || $currentU
         $selectedDate = date('Y-m-d');
     }
 
-    // Listado de hijos o estudiantes disponibles para el desplegable de Familia/Profesor (Tareas F2.1 y F2.3)
+    // Listado de hijos o estudiantes asociados al responsable activo (Tareas F2.1 y F2.3)
     $associatedStudents = [];
     if ($currentUser['rol'] === 'familia' || $currentUser['rol'] === 'profesor') {
-        $allStudents = getStudents();
-        if (is_array($allStudents)) {
-            $associatedStudents = $allStudents;
+        $responsibleStudents = getStudentsByResponsible((int) $currentUser['id']);
+        if (is_array($responsibleStudents)) {
+            foreach ($responsibleStudents as $studentRow) {
+                $associatedStudents[] = [
+                    'id'   => (int) $studentRow['id_usuario'],
+                    'name' => (string) $studentRow['nombre_usuario'],
+                ];
+            }
         }
     }
 
@@ -27,10 +32,13 @@ if ($currentUser['id'] != 0 && ($currentUser['rol'] == 'estudiante' || $currentU
     if ($currentUser['rol'] === 'familia' || $currentUser['rol'] === 'profesor') {
         $requestedStudentId = $_GET['studentId'] ?? ($_GET['id_estudiante'] ?? ($currentUser['id_estudiante'] ?? 0));
         $studentId = (int) $requestedStudentId;
+        $allowedStudentIds = array_column($associatedStudents, 'id');
 
-        // Si no se ha seleccionado ninguno aún y hay estudiantes disponibles, elegir el primero por defecto
-        if ($studentId === 0 && !empty($associatedStudents)) {
-            $studentId = (int) $associatedStudents[0]['id'];
+        // Validar que el estudiante pertenezca al responsable; si no, elegir el primero disponible
+        if (!empty($allowedStudentIds) && !in_array($studentId, $allowedStudentIds, true)) {
+            $studentId = (int) $allowedStudentIds[0];
+        } elseif (empty($allowedStudentIds)) {
+            $studentId = 0;
         }
     } else {
         $studentId = (int) $currentUser['id'];

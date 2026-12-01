@@ -1,51 +1,39 @@
 <?php
 require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__) . '/services/sesion_manager.php';
 require_once dirname(__DIR__) . '/utils/functions.php';
 
-use Twig\Environment;
-use Twig\Loader\FilesystemLoader;
+$currentUser = cargarSesion();
 
-$loader = new FilesystemLoader(dirname(__DIR__) . '/templates');
-$twig = new Environment($loader, [
-    'cache' => false,
-]);
+$userId = isset($_GET['id_usuario']) ? (int) $_GET['id_usuario'] : 0;
 
-$idGrupo = isset($_GET['id_grupo']) ? (int) $_GET['id_grupo'] : null;
-$idUsuario = isset($_GET['id_usuario']) ? (int) $_GET['id_usuario'] : 0;
-
-
-if ($idUsuario <= 0) {
+if ($userId <= 0) {
     header('Location: elige_clase.php');
-    exit;
+    exit();
 }
 
-
-$estudiante = getStudentProfileById($idUsuario);
-if (!$estudiante) {
+$student = getStudentProfileById($userId);
+if (!$student) {
     header('Location: elige_clase.php');
-    exit;
+    exit();
 }
 
-// Construir la imagen exactamente igual que en login_pin.php
-$fotoEstudiante = '';
-if (!empty($estudiante['foto_uri'])) {
-    $fotoEstudiante = $estudiante['foto_uri'];
-} elseif (!empty($estudiante['foto'])) {
-    $fotoEstudiante = str_starts_with($estudiante['foto'], 'data:image')
-        ? $estudiante['foto']
-        : 'data:image/png;base64,' . $estudiante['foto'];
+$studentPhoto = '';
+if (!empty($student['foto_uri'])) {
+    $studentPhoto = $student['foto_uri'];
+} elseif (!empty($student['foto'])) {
+    $studentPhoto = str_starts_with($student['foto'], 'data:image')
+        ? $student['foto']
+        : 'data:image/png;base64,' . $student['foto'];
 }
 
-$urlVolver = ($idGrupo !== null && $idGrupo > 0)
-    ? 'elige_perfil.php?id_grupo=' . $idGrupo
-    : 'elige_clase.php';
+$twig = new \Twig\Environment(new \Twig\Loader\FilesystemLoader(dirname(__DIR__) . '/templates'));
 
 echo $twig->render('login_estudiante.twig', [
-    'id_estudiante'     => $estudiante['id_usuario'],
-    'nombre_estudiante' => $estudiante['nombre_usuario'],
-    'foto_estudiante'   => $fotoEstudiante,
-    'action_url'        => '../api/login.php',
-    'url_inicio'        => 'elige_clase.php',
+    'currentUser'  => $currentUser,
+    'studentId'    => (int) $student['id_usuario'],
+    'studentName'  => $student['nombre_usuario'],
+    'studentPhoto' => $studentPhoto,
+    'actionUrl'    => '../api/login.php',
+    'homeUrl'      => 'elige_clase.php',
 ]);
-
-?>

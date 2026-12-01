@@ -1,26 +1,29 @@
 document.addEventListener('DOMContentLoaded', () => {
-    const franjas = document.querySelectorAll('.franja-actividad');
-    const btnMenu = document.getElementById('btn-menu');
+    // Obtener todas las franjas de actividad y el botón del menú principal
+    const activityStrips = document.querySelectorAll('.franja-actividad');
+    const menuButton = document.getElementById('btn-menu');
 
-    franjas.forEach((franja) => {
-        franja.addEventListener('click', (evento) => {
-            franjas.forEach((item) => item.classList.remove('es-activa'));
-            franja.classList.add('es-activa');
+    // Resaltar visualmente la actividad pulsada antes de navegar a su detalle
+    activityStrips.forEach((activityStrip) => {
+        activityStrip.addEventListener('click', (clickEvent) => {
+            activityStrips.forEach((item) => item.classList.remove('es-activa'));
+            activityStrip.classList.add('es-activa');
 
-            const destino = franja.getAttribute('href');
-            if (destino && !destino.startsWith('#')) {
-                evento.preventDefault();
+            const targetUrl = activityStrip.getAttribute('href');
+            if (targetUrl && !targetUrl.startsWith('#')) {
+                clickEvent.preventDefault();
                 setTimeout(() => {
-                    window.location.href = destino;
+                    window.location.href = targetUrl;
                 }, 120);
             }
         });
     });
 
-    if (btnMenu) {
-        btnMenu.addEventListener('click', () => {
-            const expandido = btnMenu.getAttribute('aria-expanded') === 'true';
-            btnMenu.setAttribute('aria-expanded', String(!expandido));
+    // Alternar el estado accesible aria-expanded del botón de menú si existe
+    if (menuButton) {
+        menuButton.addEventListener('click', () => {
+            const isExpanded = menuButton.getAttribute('aria-expanded') === 'true';
+            menuButton.setAttribute('aria-expanded', String(!isExpanded));
         });
     }
 });

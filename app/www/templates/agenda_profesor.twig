@@ -1,68 +1,62 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Agenda del Profesor - Doble Agenda</title>
-    <link rel="stylesheet" href="../css/personal.css">
-</head>
-<body>
+{% extends "base.twig" %}
 
-    <div class="app-container">
-        {# Barra superior con icono de perfil activo y menú #}
-        <header class="top-bar">
-            <span class="icono-box" aria-label="Usuario activo">👤</span>
-            <div class="icono-box" aria-label="Menú principal">☰</div>
-        </header>
+{# Configurar enlaces de la barra superior de base.twig #}
+{% set url_inicio = 'agenda_profesor.php' %}
+{% set aria_inicio = 'Ir al panel del profesor' %}
 
-        <main class="main-body">
-            {# Cabecera con título y botones principales de acción para profesor y familia #}
-            <div class="header-agenda">
-                <h1 class="titulo-pantalla no-margin">Agenda del Profesor</h1>
-                <div class="barra-acciones">
-                    <a href="crear_actividad.php" class="btn-accion-secundaria">➕ Crear Actividad</a>
-                    <a href="asignar.php" class="btn-accion-secundaria">👥 Asignar</a>
-                    <a href="agenda_diaria.php" class="btn-accion-secundaria">📅 Ver Agenda</a>
-                </div>
-            </div>
+{% block titulo %}Panel del Profesor - Doble Agenda{% endblock %}
 
-            {# Listado simplificado para reducir carga cognitiva #}
-            <section aria-label="Listado de actividades programadas para hoy" class="full-width-center">
-                {% if todayActivities is not empty %}
-                    <div class="lista-actividades">
-                        {% for activityItem in todayActivities %}
-                            <article class="tarjeta-actividad">
-                                <div class="info-actividad">
-                                    <h2>{{ activityItem.title }}</h2>
-                                    <p><strong>🕒 Horario:</strong> {{ activityItem.schedule }}</p>
-                                    <p><strong>📍 Ubicación:</strong> {{ activityItem.classroom }}</p>
-                                </div>
-                                <div>
-                                    <a href="detalle_actividad.php?id={{ activityItem.id|url_encode }}"
-                                       class="btn-ver-detalle"
-                                       aria-label="Ver detalles de {{ activityItem.title }}">
-                                        Ver Detalle
-                                    </a>
-                                </div>
-                            </article>
-                        {% endfor %}
-                    </div>
-                {% else %}
-                    {# Mensaje informativo cuando no existen actividades registradas en el día #}
-                    <div class="box-aviso-error" role="status" aria-live="polite">
-                        <span class="info-icon-large" aria-hidden="true">ℹ️</span>
-                        <h2 class="info-title-spaced">Sin actividades programadas</h2>
-                        <p>No hay actividades registradas para hoy en este momento.</p>
-                    </div>
-                {% endif %}
-            </section>
-        </main>
+{% block estilos_extra %}
+    <link rel="stylesheet" href="../css/estilos.css">
+{% endblock %}
 
-        {# Barra inferior de navegación #}
-        <footer class="bottom-bar">
-            <div class="icono-box icono-pie" aria-label="Pie">⌂</div>
-        </footer>
-    </div>
+{% block opciones_menu %}
+    <a href="agenda_profesor.php" class="enlace-menu">Inicio</a>
+    <a href="crear_actividad.php" class="enlace-menu">Crear actividad</a>
+    <a href="agenda_diaria.php" class="enlace-menu">Consultar actividad</a>
+    <a href="asignar.php" class="enlace-menu">Asignar actividad</a>
+{% endblock %}
 
-</body>
-</html>
+{% block contenido %}
+    <main id="contenido-principal" class="main-body menu-central-contenedor" tabindex="-1">
+        <section class="panel-menu-gestion" aria-labelledby="titulo-pregunta-menu">
+            <header class="cabecera-menu-gestion">
+                <h1 id="titulo-pregunta-menu" class="titulo-pregunta-menu">¿Qué deseas hacer?</h1>
+                <p class="subtitulo-pregunta-menu">Selecciona una opción para gestionar las actividades</p>
+            </header>
+
+            <nav class="columna-botones-menu" aria-label="Opciones principales de gestión">
+                <a href="crear_actividad.php" class="btn-menu-principal">
+                    <span class="icono-opcion-menu" aria-hidden="true">➕</span>
+                    <span class="texto-opcion-menu">
+                        <span class="titulo-opcion-menu">Crear Actividad</span>
+                        <span class="desc-opcion-menu">Añadir una nueva tarea o rutina con pictogramas</span>
+                    </span>
+                    <span class="flecha-opcion-menu" aria-hidden="true">➔</span>
+                </a>
+
+                <a href="agenda_diaria.php" class="btn-menu-principal">
+                    <span class="icono-opcion-menu" aria-hidden="true">📅</span>
+                    <span class="texto-opcion-menu">
+                        <span class="titulo-opcion-menu">Consultar Actividad</span>
+                        <span class="desc-opcion-menu">Ver la agenda diaria y el progreso de cada estudiante</span>
+                    </span>
+                    <span class="flecha-opcion-menu" aria-hidden="true">➔</span>
+                </a>
+
+                <a href="asignar.php" class="btn-menu-principal">
+                    <span class="icono-opcion-menu" aria-hidden="true">👥</span>
+                    <span class="texto-opcion-menu">
+                        <span class="titulo-opcion-menu">Asignar Actividad a un estudiante</span>
+                        <span class="desc-opcion-menu">Programar fecha y horario en su agenda</span>
+                    </span>
+                    <span class="flecha-opcion-menu" aria-hidden="true">➔</span>
+                </a>
+            </nav>
+        </section>
+    </main>
+{% endblock %}
+
+{% block scripts %}
+    <script src="../js/agenda_diaria.js" defer></script>
+{% endblock %}
