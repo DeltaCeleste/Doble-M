@@ -1,44 +1,53 @@
 <?php
+// Carga de dependencias para sesión, funciones de base de datos y Twig
 require_once __DIR__ . '/../services/sesion_manager.php';
 require_once __DIR__ . '/../utils/functions.php';
 require_once __DIR__ . '/../vendor/autoload.php';
 
+// Obtener los datos del usuario autenticado
 $currentUser = cargarSesion();
 
-// Verificamos que el usuario tenga rol de administrador
+// Verificar que el usuario tenga el rol de administrador
 if (!isset($currentUser['rol']) || $currentUser['rol'] !== 'administrador') {
-    header("Location: ../test.php");
+    header('Location: ../test.php');
     exit();
 }
 
-$msg = null;
-$error = null;
+$successMessage = null;
+$errorMessage = null;
 
-// Placeholder para cuando Dani y Minerva conecten la inserción en BD
+// Procesar el envío del formulario de creación de grupo
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $nombreGrupo = trim($_POST['nombre_grupo'] ?? '');
-    if ($nombreGrupo === '') {
-        $error = "El nombre del grupo es obligatorio.";
+    $groupName = trim($_POST['groupName'] ?? '');
+
+    if ($groupName === '') {
+        $errorMessage = 'El nombre del grupo es obligatorio.';
     } else {
-        $name = $_POST['nombre_grupo'];
-        $archivo = $_FILES['icono_grupo'];
+        $iconFile = $_FILES['groupIcon'] ?? null;
+        $isInserted = false;
 
-        $result = false;
-        if(strlen($archivo['tmp_name']) > 0){
-            $img = file_get_contents($archivo['tmp_name']);
-            $result = insertGroup($name, $img);
-        } else $result = insertGroup($name);
+        // Comprobar si se ha subido una imagen opcional para el grupo
+        if ($iconFile && strlen($iconFile['tmp_name']) > 0) {
+            $imageData = file_get_contents($iconFile['tmp_name']);
+            $isInserted = insertGroup($groupName, $imageData);
+        } else {
+            $isInserted = insertGroup($groupName);
+        }
 
-        if($result) $msg = "Grupo registrado";
-        else $error = "Problema en la creación del grupo, nombre ya registrado";
+        if ($isInserted) {
+            $successMessage = 'Grupo registrado correctamente.';
+        } else {
+            $errorMessage = 'Problema en la creación del grupo: el nombre ya está registrado.';
+        }
     }
 }
 
-$loader = new \Twig\Loader\FilesystemLoader(__DIR__ . '/../templates');
-$twigEnv = new \Twig\Environment($loader);
+// Configurar Twig y renderizar la plantilla de registro de grupo
+$twigLoader = new \Twig\Loader\FilesystemLoader(__DIR__ . '/../templates');
+$twigEnvironment = new \Twig\Environment($twigLoader);
 
-echo $twigEnv->render('registro_grupo.twig', [
-    'usuario' => $currentUser,
-    'mensaje' => $msg,
-    'error' => $error
+echo $twigEnvironment->render('registro_grupo.twig', [
+    'currentUser' => $currentUser,
+    'successMessage' => $successMessage,
+    'errorMessage' => $errorMessage
 ]);

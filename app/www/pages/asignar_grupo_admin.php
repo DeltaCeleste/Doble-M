@@ -1,5 +1,5 @@
 <?php
-// Tarea A4.4 (SCRUM-136): Asignación consistente de usuarios activos a grupos (Administrador)
+// Tarea A4.4 (SCRUM-136): Asignación de profesores y estudiantes activos a grupos
 require_once dirname(__DIR__) . '/vendor/autoload.php';
 require_once dirname(__DIR__) . '/services/sesion_manager.php';
 require_once dirname(__DIR__) . '/utils/functions.php';
@@ -7,53 +7,59 @@ require_once dirname(__DIR__) . '/utils/functions.php';
 // Cargar sesión del usuario activo
 $currentUser = cargarSesion();
 
-// Verificamos que el usuario tenga rol de administrador
+// Verificar que el usuario tenga rol de administrador
 if (!isset($currentUser['rol']) || $currentUser['rol'] !== 'administrador') {
-    header("Location: ../test.php");
+    header('Location: ../test.php');
     exit();
 }
 
-// Aquí el equipo de Backend conectará las funciones reales de usuarios activos y grupos
-$teachersList  = getTeachers();
-$studentsList  = getStudents();
-$activeUsers   = array_merge($teachersList, $studentsList);
+// Obtener listados de profesores, estudiantes y grupos desde el backend
+$teachersList = getTeachers();
+$studentsList = getStudents();
+$activeUsers = array_merge(
+    is_array($teachersList) ? $teachersList : [],
+    is_array($studentsList) ? $studentsList : []
+);
 
-$existingGroups  = getAllGroups();
+$existingGroups = getAllGroups();
+if (!is_array($existingGroups)) {
+    $existingGroups = [];
+}
 
 $feedbackMessage = '';
-$hasError        = false;
+$hasError = false;
 
-// Procesar el envío del formulario de asignación
+// Procesar el envío del formulario de asignación a grupo
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $userId  = trim($_POST['userId'] ?? '');
+    $userId = trim($_POST['userId'] ?? '');
     $groupId = trim($_POST['groupId'] ?? '');
 
     if (empty($userId) || empty($groupId)) {
         $feedbackMessage = 'Debe seleccionar obligatoriamente un usuario y un grupo en el formulario.';
-        $hasError        = true;
+        $hasError = true;
     } else {
         $statusCode = insertUsrBelongsToGrpById($userId, $groupId);
 
         switch ($statusCode) {
             case 0:
                 $feedbackMessage = 'Asignación realizada correctamente.';
-                $hasError        = false;
+                $hasError = false;
                 break;
             case 201:
-                $feedbackMessage = 'Asignación impedida: El usuario ya pertenecía al grupo';
-                $hasError        = true;
+                $feedbackMessage = 'Asignación impedida: El usuario ya pertenecía al grupo.';
+                $hasError = true;
                 break;
             case 300:
-                $feedbackMessage = 'Asignación impedida: El usuarioa no existe.';
-                $hasError        = true;
+                $feedbackMessage = 'Asignación impedida: El usuario no existe.';
+                $hasError = true;
                 break;
             case 301:
                 $feedbackMessage = 'Asignación impedida: El grupo no existe.';
-                $hasError        = true;
+                $hasError = true;
                 break;
             case 400:
                 $feedbackMessage = 'Asignación impedida: Alguno de los usuarios no es de la categoría correcta.';
-                $hasError        = true;
+                $hasError = true;
                 break;
         }
     }
@@ -61,11 +67,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 // Inicializar Twig y renderizar la vista
 $twigLoader = new \Twig\Loader\FilesystemLoader(dirname(__DIR__) . '/templates');
-$twigEnv    = new \Twig\Environment($twigLoader);
+$twigEnvironment = new \Twig\Environment($twigLoader);
 
-echo $twigEnv->render('asignar_grupo_admin.twig', [
-    'activeUsers'     => $activeUsers,
-    'existingGroups'  => $existingGroups,
+echo $twigEnvironment->render('asignar_grupo_admin.twig', [
+    'activeUsers' => $activeUsers,
+    'existingGroups' => $existingGroups,
     'feedbackMessage' => $feedbackMessage,
-    'hasError'        => $hasError
+    'hasError' => $hasError
 ]);

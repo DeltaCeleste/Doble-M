@@ -3,30 +3,51 @@
 {% block titulo %}Agenda{% endblock %}
 
 {% block contenido %}
-    <section class="cabecera-agenda" aria-labelledby="titulo-agenda-principal">
+    {# Cabecera principal con foto, título, fecha y selector de estudiante para Familia/Profesor #}
+    <section class="cabecera-agenda" aria-labelledby="main-agenda-title">
         <div class="tarjeta-cabecera">
             <div class="circulo-foto-estudiante">
-                {% if foto_estudiante is defined and foto_estudiante %}
-                    <img src="data:image/jpeg;base64,{{ foto_estudiante }}"
-                         alt="{{ nombre_estudiante ? 'Foto de perfil de ' ~ nombre_estudiante : 'Foto de perfil del estudiante' }}">
+                {% if studentPhoto is defined and studentPhoto %}
+                    <img src="data:image/jpeg;base64,{{ studentPhoto }}"
+                         alt="{{ studentName ? 'Foto de perfil de ' ~ studentName : 'Foto de perfil del estudiante' }}">
                 {% endif %}
             </div>
 
             <div class="datos-cabecera">
-                <h1 id="titulo-agenda-principal" class="titulo-agenda">
-                    {% if userRole == 'familia' %}Agenda del Hijo{% else %}Agenda{% endif %}
+                <h1 id="main-agenda-title" class="titulo-agenda">
+                    {% if userRole == 'familia' %}Agenda del Hijo{% elseif userRole == 'profesor' %}Agenda del Estudiante{% else %}Agenda{% endif %}
                 </h1>
                 <p class="texto-fecha">
-                    <span class="sr-only">Fecha: {{ fecha_accesible|default('Jueves, 19 de Noviembre') }}</span>
-                    <span aria-hidden="true">{{ fecha|default('📅 Jueves, 19 de Noviembre') }}</span>
+                    <span class="sr-only">Fecha: {{ accessibleDate|default('Jueves, 19 de Noviembre') }}</span>
+                    <span aria-hidden="true">{{ dateDisplay|default('📅 Jueves, 19 de Noviembre') }}</span>
                 </p>
-                {% if nombre_estudiante is defined and nombre_estudiante %}
+                {% if studentName is defined and studentName %}
                     <p class="nombre-estudiante">
-                        <span class="sr-only">Estudiante: </span>{{ nombre_estudiante }}
+                        <span class="sr-only">Estudiante: </span>{{ studentName }}
                     </p>
                 {% endif %}
             </div>
         </div>
+
+        {# Desplegable accesible para seleccionar el hijo o estudiante (Tareas F2.1 y F2.3) #}
+        {% if (userRole == 'familia' or userRole == 'profesor') and associatedStudents is not empty %}
+            <form action="agenda_diaria.php" method="GET" aria-label="Seleccionar estudiante" style="max-width: 480px; margin: 14px auto 0; display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap;">
+                <input type="hidden" name="date" value="{{ selectedDate }}">
+                <label for="student-selector" style="font-weight: bold; color: #1A1A1A;">
+                    {% if userRole == 'familia' %}Seleccionar hijo:{% else %}Seleccionar estudiante:{% endif %}
+                </label>
+                <select id="student-selector"
+                        name="studentId"
+                        onchange="this.form.submit()"
+                        style="min-height: 42px; padding: 8px 12px; border: 2px solid #2C3E50; border-radius: 8px; background: #FFFFFF; font-size: 1rem;">
+                    {% for childItem in associatedStudents %}
+                        <option value="{{ childItem.id }}" {% if childItem.id == studentId %}selected{% endif %}>
+                            {{ childItem.name }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </form>
+        {% endif %}
 
         {# Navegación accesible por días para consultar fechas anteriores, posteriores o elegir fecha (Tarea F5.3) #}
         <nav class="navegacion-dias" aria-label="Seleccionar día de la agenda" style="display: flex; justify-content: center; align-items: center; gap: 12px; margin: 16px auto; flex-wrap: wrap;">
@@ -35,11 +56,11 @@
             </a>
 
             <form action="agenda_diaria.php" method="GET" style="display: flex; align-items: center; gap: 8px; margin: 0;">
-                {% if userRole == 'familia' and studentId > 0 %}
-                    <input type="hidden" name="id_estudiante" value="{{ studentId }}">
+                {% if userRole != 'estudiante' and studentId > 0 %}
+                    <input type="hidden" name="studentId" value="{{ studentId }}">
                 {% endif %}
-                <label for="selector-fecha-agenda" class="sr-only">Elegir fecha</label>
-                <input type="date" id="selector-fecha-agenda" name="fecha" value="{{ selectedDate }}" style="min-height: 42px; padding: 6px 10px; border: 2px solid #2C3E50; border-radius: 8px; font-size: 1rem;">
+                <label for="agenda-date-picker" class="sr-only">Elegir fecha</label>
+                <input type="date" id="agenda-date-picker" name="date" value="{{ selectedDate }}" style="min-height: 42px; padding: 6px 10px; border: 2px solid #2C3E50; border-radius: 8px; font-size: 1rem;">
                 <button type="submit" style="min-height: 42px; padding: 8px 16px; border: 2px solid #2C3E50; border-radius: 8px; background: #A4BEA7; color: #1A1A1A; font-weight: bold; cursor: pointer;">
                     Ir
                 </button>
@@ -51,25 +72,26 @@
         </nav>
     </section>
 
-    <main id="contenido-principal" class="lista-actividades" tabindex="-1" aria-label="Actividades del día">
-        {% if actividades is not empty %}
+    {# Listado principal de actividades programadas para el día seleccionado #}
+    <main id="main-content" class="lista-actividades" tabindex="-1" aria-label="Actividades del día">
+        {% if activitiesList is not empty %}
             <ul class="lista-actividades-ul">
-                {% for actividad in actividades %}
+                {% for activityItem in activitiesList %}
                     <li class="item-actividad">
-                        <a href="{{ actividad.url|default('#tarea-' ~ actividad.id) }}"
-                           class="franja-actividad {{ actividad.activa ? 'es-activa' : '' }}"
-                           data-actividad-id="{{ actividad.id }}"
-                           aria-label="Hora {{ actividad.hora }}, actividad {{ actividad.nombre }}{{ actividad.activa ? ', actividad actual' : '' }}">
+                        <a href="{{ activityItem.url|default('#tarea-' ~ activityItem.id) }}"
+                           class="franja-actividad {{ activityItem.isActive ? 'es-activa' : '' }}"
+                           data-activity-id="{{ activityItem.id }}"
+                           aria-label="Hora {{ activityItem.time }}, actividad {{ activityItem.name }}{{ activityItem.isActive ? ', actividad actual' : '' }}">
 
                             <span class="circulo-hora" aria-hidden="true">
-                                <time datetime="{{ actividad.hora }}">{{ actividad.hora }}</time>
+                                <time datetime="{{ activityItem.time }}">{{ activityItem.time }}</time>
                             </span>
 
                             <span class="caja-nombre-actividad">
-                                {% if actividad.img is defined and actividad.img %}
-                                    <img src="data:image/png;base64,{{ actividad.img }}" alt="" aria-hidden="true" class="img-actividad">
+                                {% if activityItem.image is defined and activityItem.image %}
+                                    <img src="data:image/png;base64,{{ activityItem.image }}" alt="" aria-hidden="true" class="img-actividad">
                                 {% endif %}
-                                <span class="texto-actividad">{{ actividad.nombre }}</span>
+                                <span class="texto-actividad">{{ activityItem.name }}</span>
                             </span>
                         </a>
                     </li>
@@ -83,7 +105,7 @@
                     No hay actividades programadas
                 </h2>
                 <p style="margin: 0; font-size: 1.1rem; color: #2C3E50;">
-                    No existen tareas ni actividades registradas para la fecha seleccionada ({{ fecha_accesible }}).
+                    No existen tareas ni actividades registradas para la fecha seleccionada ({{ accessibleDate }}).
                 </p>
             </section>
         {% endif %}

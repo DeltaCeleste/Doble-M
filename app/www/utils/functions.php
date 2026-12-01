@@ -1057,24 +1057,27 @@ function getStudentPasswordLength($studentId) {
 
     // Usuario --------------------------------------------------------------------------------------
     // Crea un nuevo usuario de cualquier categoría en la base de datos si no existe y la categoría esta en la base de datos
-    function insertUser($name, $pass, $category){
-        if(userExists($name)) return false;
-        if(!categoryExists($category)) return false;
+    function insertUser($name, $pass, $category, $img = ''){
+        if(userExists($name)) return 200;
+        if(!categoryExists($category)) return 303;
 
         $conn = connect();
-        $stmt = $conn->prepare("INSERT INTO agenda.usuario(id_usuario, nombre_usuario, contraseña, categoria_usuario, estado_usuario) VALUES (?, ?, ?, ?, ?);");
+        if($img == '') $stmt = $conn->prepare("INSERT INTO agenda.usuario(id_usuario, nombre_usuario, contraseña, categoria_usuario, estado_usuario) VALUES (?, ?, ?, ?, ?);");
+        else $stmt = $conn->prepare("INSERT INTO agenda.usuario(id_usuario, nombre_usuario, contraseña, categoria_usuario, estado_usuario, foto) VALUES (?, ?, ?, ?, ?, ?);");
 
         $idusr = getNextUserID();
         $pass = password_hash($pass, PASSWORD_DEFAULT);
         $bool = 1;
 
-        $stmt->bind_param("issss", $idusr, $name, $pass, $category, $bool);
+        if($img == '') $stmt->bind_param("issss", $idusr, $name, $pass, $category, $bool);
+        else $stmt->bind_param("isssss", $idusr, $name, $pass, $category, $bool, $img);
+
         $stmt->execute();
 
         $stmt->close();
         disconnect($conn);
 
-        return true;
+        return 0;
     }
 
     // Crea un nuevo usuario de la categoría "estudiante" en la base de datos si no existe

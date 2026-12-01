@@ -6,7 +6,8 @@
     <title>Menú Administrador</title>
     <link rel="stylesheet" href="../css/personal.css">
     <style>
-        .menu-admin-container {
+        /* Contenedor principal centrado para las opciones del administrador */
+        .admin-menu-container {
             max-width: 600px;
             margin: 40px auto;
             display: flex;
@@ -14,7 +15,8 @@
             gap: 20px;
             padding: 20px;
         }
-        .btn-menu-admin {
+        /* Estilo accesible para los botones principales de navegación */
+        .admin-menu-btn {
             display: block;
             width: 100%;
             padding: 22px;
@@ -28,14 +30,15 @@
             border-radius: 10px;
             transition: background-color 0.2s ease, transform 0.1s ease;
         }
-        .btn-menu-admin:hover,
-        .btn-menu-admin:focus {
+        .admin-menu-btn:hover,
+        .admin-menu-btn:focus {
             background-color: #b8cce0;
             transform: translateY(-2px);
         }
     </style>
 </head>
 <body>
+    {# Barra superior con acciones de cierre de sesión y menú #}
     <header class="top-bar">
         <a href="../logout.php" class="btn-icon" aria-label="Cerrar sesión">✕</a>
         <button class="btn-icon" aria-label="Menú">☰</button>
@@ -44,11 +47,12 @@
     <main>
         <h1 style="text-align: center; margin-top: 20px;">Menú Administrador</h1>
 
-        <nav class="menu-admin-container" aria-label="Opciones de administración">
-            <a href="registro_usuario.php" class="btn-menu-admin">Crear Usuario</a>
-            <a href="registro_grupo.php" class="btn-menu-admin">Crear Grupo</a>
-            <a href="asignar_grupo_admin.php" class="btn-menu-admin">Asignar Usuario A Grupo</a>
-            <a href="asociar_estudiante_responsable.php" class="btn-menu-admin">Asignar Estudiante a Responsable</a>
+        {# Navegación hacia las distintas pantallas de gestión administrativa #}
+        <nav class="admin-menu-container" aria-label="Opciones de administración">
+            <a href="registro_usuario.php" class="admin-menu-btn">Crear Usuario</a>
+            <a href="registro_grupo.php" class="admin-menu-btn">Crear Grupo</a>
+            <a href="asignar_grupo_admin.php" class="admin-menu-btn">Asignar Usuario A Grupo</a>
+            <a href="asociar_estudiante_responsable.php" class="admin-menu-btn">Asignar Estudiante a Responsable</a>
         </nav>
     </main>
 </body>

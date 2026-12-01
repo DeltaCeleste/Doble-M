@@ -6,7 +6,8 @@
     <title>Registro de Grupo</title>
     <link rel="stylesheet" href="../css/personal.css">
     <style>
-        .form-admin-container {
+        /* Contenedor principal del formulario de registro de grupo */
+        .admin-form-container {
             max-width: 700px;
             margin: 30px auto;
             padding: 30px;
@@ -14,36 +15,37 @@
             border: 2px solid #2c3e50;
             border-radius: 12px;
         }
-        .grupo-row {
+        /* Distribución horizontal entre el campo de nombre y el icono circular */
+        .group-form-row {
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 24px;
             margin-bottom: 30px;
         }
-        .grupo-input-group {
+        .group-input-group {
             flex: 1;
             display: flex;
             flex-direction: column;
             gap: 8px;
         }
-        .grupo-input-group label {
+        .group-input-group label {
             font-weight: bold;
             font-size: 1.1rem;
         }
-        .grupo-input-group input[type="text"] {
+        .group-input-group input[type="text"] {
             padding: 12px;
             font-size: 1rem;
             border: 1px solid #2c3e50;
             border-radius: 6px;
         }
-        .foto-grupo-box {
+        .group-photo-box {
             display: flex;
             flex-direction: column;
             align-items: center;
             gap: 8px;
         }
-        .foto-circulo {
+        .photo-circle {
             width: 110px;
             height: 110px;
             border-radius: 50%;
@@ -58,12 +60,12 @@
             text-align: center;
             padding: 8px;
         }
-        .foto-circulo img {
+        .photo-circle img {
             width: 100%;
             height: 100%;
             object-fit: cover;
         }
-        .btn-registrar {
+        .submit-register-btn {
             display: block;
             margin: 0 auto;
             padding: 14px 40px;
@@ -74,12 +76,13 @@
             border-radius: 10px;
             cursor: pointer;
         }
-        .btn-registrar:hover {
+        .submit-register-btn:hover {
             background-color: #b0c6db;
         }
     </style>
 </head>
 <body>
+    {# Barra superior de navegación #}
     <header class="top-bar">
         <a href="menu_administrador.php" class="btn-icon" aria-label="Volver al menú">✕</a>
         <a href="menu_administrador.php" class="btn-icon" aria-label="Menú">☰</a>
@@ -88,42 +91,47 @@
     <main>
         <h1 style="text-align: center; margin-top: 20px;">Registro de Grupo</h1>
 
-        {% if error %}
-            <p role="alert" style="color: #b00020; text-align: center; font-weight: bold;">{{ error }}</p>
+        {# Mensajes de error o confirmación #}
+        {% if errorMessage %}
+            <p role="alert" style="color: #b00020; text-align: center; font-weight: bold;">{{ errorMessage }}</p>
         {% endif %}
-        {% if mensaje %}
-            <p role="status" style="color: #1b5e20; text-align: center; font-weight: bold;">{{ mensaje }}</p>
+        {% if successMessage %}
+            <p role="status" style="color: #1b5e20; text-align: center; font-weight: bold;">{{ successMessage }}</p>
         {% endif %}
 
-        <form action="registro_grupo.php" method="POST" enctype="multipart/form-data" class="form-admin-container">
-            <div class="grupo-row">
-                <div class="grupo-input-group">
-                    <label for="nombre_grupo">Nombre de Grupo:</label>
-                    <input type="text" id="nombre_grupo" name="nombre_grupo" required>
+        <form action="registro_grupo.php" method="POST" enctype="multipart/form-data" class="admin-form-container">
+            <div class="group-form-row">
+                <div class="group-input-group">
+                    <label for="group-name-input">Nombre de Grupo:</label>
+                    <input type="text" id="group-name-input" name="groupName" required>
                 </div>
 
-                <div class="foto-grupo-box">
-                    <label for="icono_grupo" class="foto-circulo" id="preview_circulo">
+                {# Selector circular para el icono identificativo del grupo #}
+                <div class="group-photo-box">
+                    <label for="group-icon-input" class="photo-circle" id="circle-preview-box">
                         <span>Subir icono</span>
                     </label>
-                    <input type="file" id="icono_grupo" name="icono_grupo" accept="image/*" style="display: none;">
+                    <input type="file" id="group-icon-input" name="groupIcon" accept="image/*" style="display: none;">
                 </div>
             </div>
 
-            <button type="submit" class="btn-registrar">Registrar</button>
+            <button type="submit" class="submit-register-btn">Registrar</button>
         </form>
     </main>
 
     <script>
-        document.getElementById('icono_grupo').addEventListener('change', function (e) {
-            const file = e.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = function (ev) {
-                const circle = document.getElementById('preview_circulo');
-                circle.innerHTML = '<img src="' + ev.target.result + '" alt="Vista previa del grupo">';
+        // Previsualizar la imagen elegida para el icono del grupo
+        document.getElementById('group-icon-input').addEventListener('change', function (event) {
+            const selectedFile = event.target.files[0];
+            if (!selectedFile) {
+                return;
+            }
+            const fileReader = new FileReader();
+            fileReader.onload = function (loadEvent) {
+                const circlePreview = document.getElementById('circle-preview-box');
+                circlePreview.innerHTML = '<img src="' + loadEvent.target.result + '" alt="Vista previa del grupo">';
             };
-            reader.readAsDataURL(file);
+            fileReader.readAsDataURL(selectedFile);
         });
     </script>
 </body>
