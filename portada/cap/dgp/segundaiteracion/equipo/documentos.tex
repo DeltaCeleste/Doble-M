@@ -1,0 +1,166 @@
+\section{Documentos Generados durante el Desarrollo}
+
+\subsection{Prototipo Agenda — Segunda Iteración}
+
+\subsubsection{Bocetos Agenda (Nuevos Bocetos Añadidos y Modificaciones)}
+
+Para esta segunda iteración, hemos ajustado diversos aspectos de los bocetos iniciales a partir de la reunión con el cliente para mejorar la accesibilidad y la coherencia de la aplicación. A continuación, se incluye el esquema de navegación de las nuevas interfaces realizadas y se explica en detalle cada una de las pantallas de la agenda añadidas, así como aquellas en las que se han introducido modificaciones. No obstante, las interfaces que se mantienen igual que en la primera iteración no se detallarán de nuevo.
+
+% --- ESQUEMA DE NAVEGACIÓN ---
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{img/segundaiteracion/esquema_navegacion.png}
+\caption{Esquema de navegación de las nuevas interfaces de la Iteración 2.}
+\label{fig:esquema-navegacion-it2}
+\end{figure}
+
+\paragraph{Agenda del Estudiante}
+
+El esquema de navegación guía al estudiante desde la selección de su clase e imagen de usuario hasta un inicio de sesión adaptado mediante contraseña de texto o pictogramas, según la opción configurada para cada estudiante de acuerdo con sus necesidades.
+
+Para garantizar la máxima accesibilidad desde el primer momento, lo primero que se muestra al abrir la aplicación es la pantalla inicial de selección de clase, incluyendo además un botón específico para los perfiles de \textit{Administrador} y \textit{Familia} que los redirige a sus respectivas interfaces y funcionalidades.
+
+Como novedad en esta iteración, el proceso de inicio de sesión se ha reorganizado para hacerlo más accesible y estructurado. Antes de identificar al alumno se muestra una pantalla inicial denominada \textbf{«Elige tu clase»}, donde se presentan varias opciones representadas mediante iconos para seleccionar el grupo correspondiente.
+\begin{figure}[H]
+\centering
+\begin{minipage}[b]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{img/segundaiteracion/elige_clase.png}
+    \caption{Pantalla inicial «Elige tu clase».}
+    \label{fig:boceto-elige-clase}
+\end{minipage}
+
+Una vez seleccionada la clase, la aplicación muestra la pantalla \textbf{«¿Quién eres?»}, filtrada exclusivamente para visualizar los perfiles de los alumnos pertenecientes a dicho grupo. El estudiante debe identificarse seleccionando su imagen de perfil. Otro cambio incorporado en esta iteración es que, dependiendo de la modalidad escogida en el momento del registro del estudiante, la contraseña se introducirá mediante un campo de texto tradicional o de forma visual mediante una secuencia de iconos (pictogramas).
+
+% --- BLOQUE DE IMÁGENES: LOGIN ESTUDIANTE ---
+\begin{figure}[H]
+\centering
+\begin{minipage}[b]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{img/segundaiteracion/quien_eres1.png}
+    \caption{Pantalla inicial «¿Quién eres?».}
+    \label{fig:boceto-quien-eres1}
+\end{minipage}
+\hfill
+\begin{minipage}[b]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{img/segundaiteracion/quien_eres2.png}
+    \caption{Acceso por texto.}
+    \label{fig:boceto-login-texto}
+\end{minipage}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[b]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{img/segundaiteracion/quien_eres3.png}
+    \caption{Inicio de sesión mediante pictogramas.}
+    \label{fig:boceto-login-picto}
+\end{minipage}
+
+
+Una vez iniciada la sesión como estudiante, el flujo principal se ha reorganizado para resultar más intuitivo. Tras autenticar al usuario correctamente, la primera pantalla muestra la \textbf{agenda diaria}, donde aparece la fecha junto con el listado de actividades programadas (manteniendo el diseño realizado en la primera iteración).
+
+% --- BLOQUE DE IMÁGENES: AGENDA Y TAREA ESTUDIANTE ---
+\begin{figure}[H]
+\centering
+\begin{minipage}[b]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{img/segundaiteracion/agenda_diaria_est.png}
+    \caption{Vista principal de la agenda diaria del estudiante.}
+    \label{fig:boceto-agenda-diaria}
+\end{minipage}
+Sin embargo, al pulsar sobre una actividad específica, el flujo ha cambiado respecto al diseño anterior: al seleccionar una actividad, la aplicación redirige a una pantalla donde se visualiza, en la parte superior, el nombre y pictograma de la primera tarea (paso) a realizar; en la zona central, un cuadro con la descripción detallada de la misma; y en la parte inferior, dos botones de \textbf{«Inicio»} y \textbf{«Fin»} para gestionar el progreso y la interacción del alumno con dicha tarea.
+
+
+
+\hfill
+\begin{minipage}[b]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{img/segundaiteracion/detalle_paso_actividad.png}
+    \caption{Pantalla de ejecución de tarea con botones «Inicio» y «Fin».}
+    \label{fig:boceto-detalle-paso}
+\end{minipage}
+\end{figure}
+
+Cabe destacar que los bocetos de la interfaz están diseñados de forma general utilizando formato de texto; no obstante, en aquellos casos en los que la interfaz está configurada para estudiantes que requieren el uso de pictogramas, la estructura visual se mantiene exactamente igual, adaptándose únicamente para que todo el contenido —incluidos los títulos y textos de la pantalla— se represente mediante pictogramas, garantizando así una accesibilidad completa y coherente con las necesidades del alumno.
+
+\paragraph{Interfaz del Administrador}
+
+Al iniciar sesión con el perfil de \textit{Administrador}, la interfaz se ha reestructurado por completo para centralizar toda la gestión desde un menú principal dividido en cuatro acciones: \textbf{crear usuario}, \textbf{crear grupo}, \textbf{asignar usuario a grupo} y \textbf{asignar estudiante a responsable}. A partir de estas opciones, el flujo permite dar de alta nuevos perfiles, registrar clases con su propio icono y vincular de forma sencilla a profesores, estudiantes y familias mediante listas desplegables.
+% --- IMAGEN MENÚ ADMINISTRADOR ---
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{img/segundaiteracion/admin_interfaz.jpg}
+\caption{Interfaz de navegación del perfil Administrador.}
+\label{fig:boceto-admin-interfaz}
+\end{figure}
+En la interfaz del menú principal del administrador se presentan los cuatro botones principales para crear usuarios, crear grupos, incorporar cada usuario a su grupo correspondiente y asignar a cada estudiante su responsable.
+
+
+
+\begin{minipage}[b]{0.32\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{img/segundaiteracion/menu_admin.png}
+    \caption{Menú principal del Administrador.}
+    \label{fig:boceto-menu-admin}
+\end{minipage}
+Si se selecciona el botón \textbf{«Crear Usuario»}, el sistema solicita el nombre de usuario, la fotografía y la categoría, pudiendo elegir entre \textit{Profesor}, \textit{Familia} o \textit{Estudiante}. En este último caso, aparece una nueva opción para seleccionar el tipo de contraseña: si se escoge \textit{«Texto»}, se muestran los recuadros de clave tradicional; mientras que si se selecciona \textit{«Pictogramas»}, dichos campos se ocultan y aparecen directamente los selectores visuales de imagen para configurar y confirmar la clave. Estas tres vistas forman parte de una única pantalla dinámica de registro de usuario que muestra u oculta campos automáticamente en función de lo elegido en los desplegables.
+
+% --- BLOQUE DE 3 IMÁGENES: CREAR USUARIO DINÁMICO ---
+\begin{figure}[H]
+\centering
+\begin{minipage}[b]{0.32\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{img/segundaiteracion/crear_usuario_base.png}
+    \caption{Registro base de usuario.}
+    \label{fig:boceto-crear-usr-base}
+\end{minipage}
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[b]{0.32\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{img/segundaiteracion/crear_usuario_texto.png}
+    \caption{Registro con texto de usuario.}
+    \label{fig:boceto-crear-usr-texto}
+\end{minipage}
+\hfill
+\begin{minipage}[b]{0.32\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{img/segundaiteracion/crear_usuario_picto.png}
+    \caption{Alta de estudiante con contraseña de pictogramas.}
+    \label{fig:boceto-crear-usr-picto}
+\end{minipage}
+\end{figure}
+
+Por otro lado, al seleccionar la opción \textbf{«Crear Grupo»}, se introduce el nombre del grupo que se desea añadir, se adjunta un icono o imagen representativa y se pulsa en \textbf{«Registrar»} para guardarlo en el sistema.
+
+% --- IMAGEN CREAR GRUPO ---
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{img/segundaiteracion/admin_crear_grupo.png}
+\caption{Interfaz de creación y registro de nuevos grupos.}
+\label{fig:boceto-admin-crear-grupo}
+\end{figure}
+
+Por último, tanto al seleccionar \textbf{«Asignar Usuario a Grupo»} como \textbf{«Asignar Estudiante a Responsable»}, se muestran dos pantallas que siguen exactamente la misma estructura basada en dos bloques con desplegables. En la primera, se elige al profesor o estudiante en la lista superior y el grupo al que se desea incorporar en la inferior; mientras que en la segunda se selecciona al responsable (\textit{Profesor} o \textit{Familia}) y se vincula con su estudiante correspondiente, pulsando finalmente en el botón \textbf{«Asignar»} para guardar los cambios en ambos casos.
+
+% --- BLOQUE DE 2 IMÁGENES: ASIGNACIONES ---
+\begin{figure}[H]
+\centering
+\begin{minipage}[b]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{img/segundaiteracion/admin_asignar_grupo.png}
+    \caption{Pantalla «Asignar Usuario a Grupo».}
+    \label{fig:boceto-asignar-grupo}
+\end{minipage}
+\hfill
+\begin{minipage}[b]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{img/segundaiteracion/admin_asignar_responsable.png}
+    \caption{Pantalla «Asignar Estudiante a Responsable».}
+    \label{fig:boceto-asignar-resp}
+\end{minipage}
+\end{figure}
