@@ -1,0 +1,124 @@
+\section{Informe de Introspección, Desviaciones y Re-planificación}
+
+\subsection{Balance de Resultados y Desviaciones en la Iteración 2}
+Durante la segunda iteración se ha producido una mejora notable en la estabilidad técnica respecto a la primera entrega, completándose la totalidad de las nuevas historias del perfil \textit{Familia} (\textsf{HU-F1}, \textsf{HU-F2}, \textsf{HU-F5}), la asignación familiar (\textsf{HU-A6}) y la gestión de pasos de actividad del estudiante (\textsf{HU-E7}), así como los flujos de inicio de sesión y navegación principal.
+
+No obstante, quedaron pendientes de cierre definitivo las interfaces de creación y asignación de actividades del profesorado (\textsf{HU-P3}, \textsf{HU-P6}) y los formularios avanzados de administración, además de producirse el \textbf{descarte formal de la historia \textsf{HU-E4} (Agenda semanal del estudiante)} tras la reunión de revisión con el cliente.
+
+\subsection{Introspección del Equipo de Desarrollo}
+El análisis interno del funcionamiento del grupo durante las tres semanas arroja dos conclusiones principales:
+\begin{itemize}
+    \item \textbf{Coordinación e integración Back-End:} La estrategia de centralizar la integración Front--Back en los integrantes de Back-End (Daniel y Minerva) ha funcionado eficazmente, manteniendo una comunicación fluida, entregas puntuales de APIs y soporte continuo al resto del equipo.
+    \item \textbf{Desempeño y comunicación en Front-End:} Se han detectado dificultades de coordinación con dos integrantes de Front-End (Cristina y Kirsten), caracterizadas por tiempos de respuesta elevados en los canales internos, falta de iniciativa para tomar tareas sin requerimiento previo y entregas tardías que precisaron revisiones exhaustivas y reajustes por parte de otros compañeros.
+\end{itemize}
+
+\subsubsection{Recálculo de la Velocidad Real del Equipo}
+De cara a la \textbf{Iteración 3} (3 semanas de duración, equivalente a $75\text{ días naturales}$ entre los 5 integrantes), y teniendo en cuenta tanto las incidencias de coordinación detectadas como la carga académica externa propia del cierre de cuatrimestre, se ajusta la dedicación real estimada al \textbf{$25\%$} ($1\text{ día ideal} = 4\text{ días reales}$):
+\[
+\text{Velocidad ajustada (Iteración 3)} = \frac{75\text{ días reales}}{4} \approx \mathbf{19\text{ Puntos de Historia (PH)}}
+\]
+
+\subsection{Re-planificación y Criterios de Selección para la Iteración 3}
+Bajo el nuevo techo realista de $19\text{ PH}$, la planificación de la Tercera Iteración se rige por dos criterios:
+\begin{enumerate}
+    \item \textbf{Priorización de historias bloqueantes y compromiso funcional:} Se incorporan aquellas historias no cerradas previamente que resultan esenciales para completar el ciclo de uso entre familia, profesorado y alumnado, dejando fuera de alcance la \textsf{HU-P4} para futuras evoluciones.
+    \item \textbf{Nuevos objetivos funcionales (Personalización de preferencias):} El eje central de la Iteración 3 es dotar al estudiante de capacidad para configurar sus preferencias visuales y de accesibilidad (\textsf{HU-E14}), permitiendo además que el profesorado consulte dicha configuración (\textsf{HU-P10}) y los participantes de cada actividad (\textsf{HU-P7}), y que la familia pueda crear actividades para sus hijos (\textsf{HU-F7}).
+\end{enumerate}
+
+\subsection{Tarjetas de la HU (Tercera Iteración)}
+
+% --- TARJETA HU-F7 ---
+\begin{table}[H]
+\centering
+\rowcolors{1}{white}{white}
+\begin{tabularx}{\textwidth}{|X|X|X|}
+\hline
+\rowcolor{azulclaro}
+\multicolumn{1}{|l|}{\textbf{Identificador:} HU-F7} & \multicolumn{2}{l|}{\textbf{Crear actividad Familia}} \\ \hline
+\multicolumn{3}{|p{\dimexpr\textwidth-2\tabcolsep-2\arrayrulewidth}|}{\textbf{Descripción:} Como Familia, quiero crear una actividad para un hijo para que pueda tenerla presente y pueda realizarla por su cuenta.} \\ \hline
+\rowcolor{white}
+\textbf{Estimación: 5} & \textbf{Prioridad: 2} & \textbf{Entrega: 1} \\ \hline
+\multicolumn{3}{|p{\dimexpr\textwidth-2\tabcolsep-2\arrayrulewidth}|}{%
+\textbf{Pruebas de aceptación:}
+\begin{itemize}[leftmargin=1.5em, itemsep=2pt, topsep=3pt]
+    \item En caso de que los datos sean correctos, el sistema registra la actividad y la asocia al estudiante correspondiente.
+    \item En caso de que falten datos obligatorios o estos sean incorrectos, el sistema previene la acción y muestra un aviso claro.
+\end{itemize}
+} \\ \hline
+\multicolumn{3}{|p{\dimexpr\textwidth-2\tabcolsep-2\arrayrulewidth}|}{\textbf{Observaciones:} Permite a los responsables familiares añadir tareas o rutinas específicas en la agenda diaria de sus hijos.} \\ \hline
+\end{tabularx}
+\end{table}
+
+\vspace{0.4cm}
+
+% --- TARJETA HU-P7 ---
+\begin{table}[H]
+\centering
+\rowcolors{1}{white}{white}
+\begin{tabularx}{\textwidth}{|X|X|X|}
+\hline
+\rowcolor{azulclaro}
+\multicolumn{1}{|l|}{\textbf{Identificador:} HU-P7} & \multicolumn{2}{l|}{\textbf{Consultar participantes}} \\ \hline
+\multicolumn{3}{|p{\dimexpr\textwidth-2\tabcolsep-2\arrayrulewidth}|}{\textbf{Descripción:} Como profesor/a, quiero consultar qué estudiantes participan en una actividad para conocer quiénes deben realizarla y organizar su desarrollo.} \\ \hline
+\rowcolor{white}
+\textbf{Estimación: 2} & \textbf{Prioridad: 2} & \textbf{Entrega: 1} \\ \hline
+\multicolumn{3}{|p{\dimexpr\textwidth-2\tabcolsep-2\arrayrulewidth}|}{%
+\textbf{Pruebas de aceptación:}
+\begin{itemize}[leftmargin=1.5em, itemsep=2pt, topsep=3pt]
+    \item En caso de que exista la actividad y esta esté asociada a estudiantes, el sistema muestra el listado de participantes.
+    \item En caso de que exista la actividad y esta no esté asociada a estudiantes, el sistema muestra la ausencia de alumnos asignados.
+    \item En caso de que no exista la actividad, el sistema muestra un mensaje de error.
+\end{itemize}
+} \\ \hline
+\multicolumn{3}{|p{\dimexpr\textwidth-2\tabcolsep-2\arrayrulewidth}|}{\textbf{Observaciones:} Facilita al profesorado el seguimiento de la asignación grupal o individual de cada actividad.} \\ \hline
+\end{tabularx}
+\end{table}
+
+\vspace{0.4cm}
+
+% --- TARJETA HU-P10 ---
+\begin{table}[H]
+\centering
+\rowcolors{1}{white}{white}
+\begin{tabularx}{\textwidth}{|X|X|X|}
+\hline
+\rowcolor{azulclaro}
+\multicolumn{1}{|l|}{\textbf{Identificador:} HU-P10} & \multicolumn{2}{l|}{\textbf{Consultar preferencias (Profesor)}} \\ \hline
+\multicolumn{3}{|p{\dimexpr\textwidth-2\tabcolsep-2\arrayrulewidth}|}{\textbf{Descripción:} Como profesor/a, quiero consultar la información relevante de un estudiante para adaptar las actividades a sus necesidades y facilitar su participación y aprendizaje.} \\ \hline
+\rowcolor{white}
+\textbf{Estimación: 3} & \textbf{Prioridad: 2} & \textbf{Entrega: 1} \\ \hline
+\multicolumn{3}{|p{\dimexpr\textwidth-2\tabcolsep-2\arrayrulewidth}|}{%
+\textbf{Pruebas de aceptación:}
+\begin{itemize}[leftmargin=1.5em, itemsep=2pt, topsep=3pt]
+    \item En caso de que exista el estudiante y esté relacionado con el profesor, el sistema muestra su configuración de preferencias.
+    \item En caso de que exista el estudiante pero no esté relacionado con el profesor, el sistema previene la acción y muestra el error correspondiente.
+    \item En caso de que no exista el estudiante, el sistema previene la acción y muestra un mensaje de error.
+\end{itemize}
+} \\ \hline
+\multicolumn{3}{|p{\dimexpr\textwidth-2\tabcolsep-2\arrayrulewidth}|}{\textbf{Observaciones:} Conecta directamente con las opciones de accesibilidad configuradas en la \textsf{HU-E14}.} \\ \hline
+\end{tabularx}
+\end{table}
+
+\vspace{0.4cm}
+
+% --- TARJETA HU-E14 ---
+\begin{table}[H]
+\centering
+\rowcolors{1}{white}{white}
+\begin{tabularx}{\textwidth}{|X|X|X|}
+\hline
+\rowcolor{azulclaro}
+\multicolumn{1}{|l|}{\textbf{Identificador:} HU-E14} & \multicolumn{2}{l|}{\textbf{Cambiar configuración de preferencias (Estudiante)}} \\ \hline
+\multicolumn{3}{|p{\dimexpr\textwidth-2\tabcolsep-2\arrayrulewidth}|}{\textbf{Descripción:} Como estudiante, quiero adaptar las preferencias de visualización de mi agenda a mis necesidades, para consultar las actividades de una forma que me resulte cómoda y comprensible.} \\ \hline
+\rowcolor{white}
+\textbf{Estimación: 8} & \textbf{Prioridad: 2} & \textbf{Entrega: 1} \\ \hline
+\multicolumn{3}{|p{\dimexpr\textwidth-2\tabcolsep-2\arrayrulewidth}|}{%
+\textbf{Pruebas de aceptación:}
+\begin{itemize}[leftmargin=1.5em, itemsep=2pt, topsep=3pt]
+    \item En caso de que los datos introducidos sean correctos, el sistema asocia la nueva configuración al usuario y adapta la visualización de su interfaz.
+    \item En caso de que los datos introducidos no sean correctos, el sistema previene la acción y muestra un mensaje de error.
+\end{itemize}
+} \\ \hline
+\multicolumn{3}{|p{\dimexpr\textwidth-2\tabcolsep-2\arrayrulewidth}|}{\textbf{Observaciones:} Historia principal de la Iteración 3 (suma total comprometida: \textbf{18 PH} dentro de la velocidad ajustada de $19\text{ PH}$).} \\ \hline
+\end{tabularx}
+\end{table}

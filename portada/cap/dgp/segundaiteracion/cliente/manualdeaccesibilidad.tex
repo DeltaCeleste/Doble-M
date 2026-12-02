@@ -1,0 +1,89 @@
+\section{Manual de Accesibilidad}
+
+\subsection{Control de Cambios y Evolución del Criterio Iconográfico}
+En la revisión actual del \textbf{Manual de Accesibilidad} se ha actualizado la normativa referente al uso de apoyo visual y pictogramas en la interfaz respecto al planteamiento inicial:
+
+\begin{itemize}
+    \item \textbf{Planteamiento inicial:} Se contemplaba el uso exclusivo y obligatorio de pictogramas de \textbf{ARASAAC} acompañando a todos los textos y botones de las vistas del alumnado.
+    \item \textbf{Decisión adoptada durante el desarrollo:} Se ha constatado que los pictogramas disponibles en el catálogo de ARASAAC no siempre representan con suficiente claridad la acción o el concepto específico de determinadas funcionalidades del sistema. En aquellos casos donde la relación visual entre el pictograma y el texto no resulta evidente, su inclusión generaba mayor carga y confusión cognitiva que ayuda.
+    \item \textbf{Criterio vigente:} Se mantiene el uso de pictogramas de ARASAAC para actividades y rutinas donde aportan claridad semántica directa, pero se autoriza e incorpora el uso de \textbf{emojis o iconos sencillos de alta reconocibilidad} en los elementos de navegación y controles de interfaz, acompañados siempre de texto explicativo en Lectura Fácil cuando resulta necesario.
+\end{itemize}
+
+\subsection{Estándares de Referencia}
+Todo el desarrollo de la aplicación \textbf{Doble Agenda} se evalúa bajo los siguientes marcos normativos y de apoyo comunicativo para garantizar la usabilidad del alumnado con discapacidad intelectual y baja visión:
+
+\begin{itemize}
+    \item \textbf{WCAG 2.1 (Nivel AA):} Directrices de Accesibilidad para el Contenido Web del W3C.
+    \item \textbf{Lectura Fácil:} Pautas de redacción de textos cortos, directos, literales y estructurados para facilitar la comprensión lectora.
+    \item \textbf{Sistemas Aumentativos y Alternativos de Comunicación (SAAC):} Uso combinado de pictogramas de \textbf{ARASAAC} (para actividades y pasos) junto con iconos sencillos o emojis estandarizados (para acciones de interfaz), priorizando siempre la claridad cognitiva frente a la saturación visual.
+\end{itemize}
+
+\subsection{Pautas de Diseño Accesible}
+
+\subsubsection{Estructura y Navegación}
+\begin{itemize}
+    \item \textbf{Simplicidad espacial:} Minimizar el número de columnas en el diseño; cuantas menos columnas existan, mejor será la lectura secuencial, salvo cuando sean estrictamente necesarias por la naturaleza de los datos (por ejemplo, en la interfaz de agenda semanal).
+    \item \textbf{Ausencia de desplazamiento (\textit{scroll}):} No incluir \textit{scroll} vertical ni horizontal en las interfaces del perfil de estudiante. Como alternativa obligatoria se emplea la \textbf{paginación}, utilizando botones claramente visibles y diferenciados para avanzar o retroceder entre páginas.
+    \item \textbf{Navegación directa sin desplegables:} Los menús de navegación no deben ser desplegables; cada selección debe cargar una nueva interfaz completa de forma predecible.
+    \item \textbf{Minimización de ventanas emergentes:} Evitar el uso de \textit{popups} o modales intrusivos, ya que interrumpen el hilo de atención y rompen el flujo cognitivo del usuario.
+\end{itemize}
+
+\subsubsection{Tipografía, Color y Contraste}
+\begin{itemize}
+    \item \textbf{Ratio de contraste mínimo (4.5:1):} Elegir combinaciones de texto y fondo con alto contraste que cumplan el nivel \textbf{WCAG 2.1 AA}, verificándolas previamente mediante la herramienta \href{https://webaim.org/resources/contrastchecker/}{\textit{WebAIM Contrast Checker}} en la categoría \textit{Normal Text}.
+    \item \textbf{Tipografía legible:} Utilizar fuentes de palo seco (\textit{sans-serif}) como Arial, Helvetica, Roboto o Atkinson Hyperlegible, manteniendo un tamaño base mínimo de $18\text{px}$ ($1.125\text{rem}$).
+    \item \textbf{Independencia del color:} La información relevante y los estados del sistema (por ejemplo, éxito, alerta o error) nunca deben transmitirse exclusivamente mediante el color; deben acompañarse siempre de texto explícito e iconografía identificativa.
+\end{itemize}
+
+\subsubsection{Uso de Pictogramas, Iconografía e Interacción}
+\begin{itemize}
+    \item \textbf{Apoyo visual coherente:} Los elementos textuales y botones de acción deben contar con un apoyo visual asociado (pictograma de ARASAAC en actividades/pasos, o emoji/icono sencillo en controles de navegación) siempre que refuerce la comprensión sin generar ambigüedad.
+    \item \textbf{Refuerzo dual y personalización:} Los botones de acción principal combinan el icono o pictograma con texto en Lectura Fácil, permitiendo además adaptar la visualización según las preferencias configuradas para cada estudiante.
+    \item \textbf{Área de pulsación táctil (\textit{Touch Target}):} Todo botón, enlace o control interactivo debe disponer de un área mínima de pulsación de $44 \times 44$ píxeles CSS para facilitar su uso en pantallas táctiles y tabletas.
+\end{itemize}
+
+\subsection{Pautas de Desarrollo Técnico}
+\begin{itemize}
+    \item \textbf{Textos alternativos en imágenes:} Toda etiqueta \texttt{<img>} informativa debe incluir un atributo \texttt{alt="descripción"} claro y conciso. Si la imagen o icono es puramente decorativo y su significado ya está cubierto por el texto adyacente, se empleará \texttt{alt=""} (o \texttt{aria-hidden="true"} en iconos tipográficos/emojis) para evitar redundancias en los lectores de pantalla.
+    \item \textbf{Semántica HTML estricta:} Utilizar etiquetas nativas según su función (\texttt{<button>} para acciones, \texttt{<a>} para navegación) y respetar la jerarquía de encabezados (\texttt{<h1>}, \texttt{<h2>}, \texttt{<h3>}) sin saltar niveles.
+    \item \textbf{Visibilidad del foco (\texttt{:focus}):} Garantizar que todos los elementos interactivos sean alcanzables mediante teclado o pulsadores y presenten un contorno de foco claramente visible.
+\end{itemize}
+
+\subsection{Herramientas de Testeo de Accesibilidad}
+Para automatizar y estandarizar la verificación de estas pautas durante el ciclo de desarrollo, el equipo emplea las siguientes herramientas de auditoría:
+
+\begin{itemize}
+    \item \textbf{WebAIM Contrast Checker:} Verificación previa de las combinaciones cromáticas de la hoja de estilos (\texttt{estilos.css}) para asegurar el cumplimiento del ratio mínimo 4.5:1.
+    \item \textbf{WAVE (\href{https://wave.webaim.org/}{wave.webaim.org}):} Extensión de navegador que señala de forma visual sobre la propia interfaz los errores de accesibilidad, ausencia de atributos \texttt{alt}, problemas de jerarquía y fallos de contraste. Es la herramienta principal de comprobación rápida para todo el equipo.
+    \item \textbf{axe DevTools (\href{https://github.com/dequelabs/axe-core}{axe-core}):} Extensión integrada en las herramientas de desarrollo del navegador (\texttt{F12}) que realiza un análisis exhaustivo a nivel de código DOM mediante la función \textit{Full Page Scan}, detectando infracciones técnicas de WCAG 2.1 AA.
+\end{itemize}
+
+\subsection{Protocolo de Revisión y Auditoría}
+La validación de accesibilidad se estructura en dos niveles de responsabilidad coordinados por la \textbf{Gestora de Accesibilidad} (Cristina):
+
+\subsubsection{Nivel 1: Verificación del Desarrollador (Previa al cierre de tarea)}
+Antes de dar por finalizada cualquier historia de usuario o vista en Jira, el desarrollador responsable debe comprobar tres bloques:
+\begin{enumerate}
+    \item \textbf{Verificación visual y cognitiva:}
+    \begin{itemize}
+        \item La pantalla contiene un máximo de 15 elementos interactivos contextuales (excluyendo la barra de navegación global).
+        \item No existen menús desplegables ni desplazamiento (\textit{scroll}) en las vistas del perfil de estudiante.
+        \item Los textos son breves, directos en Lectura Fácil y están apoyados por pictogramas de ARASAAC o iconos/emojis claros sin generar ambigüedad.
+    \end{itemize}
+    \item \textbf{Verificación de marcado HTML y CSS:}
+    \begin{itemize}
+        \item Todas las imágenes disponen de atributo \texttt{alt} adecuado (descriptivo o vacío si es decorativo).
+        \item Todos los botones y enlaces cumplen el tamaño mínimo táctil de $44 \times 44$ píxeles.
+    \end{itemize}
+    \item \textbf{Análisis automatizado:}
+    \begin{itemize}
+        \item Ejecución de \textbf{WAVE} o \textbf{axe DevTools} sobre la vista renderizada y resolución obligatoria de todos los errores críticos (marcados en rojo) antes de integrar el código.
+    \end{itemize}
+\end{enumerate}
+
+\subsubsection{Nivel 2: Auditoría de la Gestora de Accesibilidad}
+Sobre las funcionalidades integradas en cada sprint, la Gestora de Accesibilidad ejecuta dos pruebas funcionales adicionales:
+\begin{enumerate}
+    \item \textbf{Prueba de Zoom (200\%):} Ampliación de la ventana del navegador al $200\%$ comprobando que todos los textos, botones e iconos siguen siendo legibles y operables sin solapamientos ni pérdida de información.
+    \item \textbf{Prueba de Navegación por Teclado:} Recorrido completo por todos los controles e \textit{inputs} de la pantalla utilizando únicamente las teclas \texttt{Tab} / \texttt{Shift+Tab} y activación mediante \texttt{Enter} o \texttt{Espacio}, verificando la visibilidad constante del indicador de foco.
+\end{enumerate}

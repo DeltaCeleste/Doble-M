@@ -1,0 +1,98 @@
+% =====================================================================
+% CRONOGRAMA EJECUTIVO PARA EL CLIENTE (ITERACIÓN 2 + ITERACIÓN 3)
+% =====================================================================
+\providecolor{azulPastelApagado}{HTML}{5B7FA6}
+\providecolor{azulclaro}{HTML}{DCE6F2}
+\providecolor{textoOscuro}{HTML}{2C3E50}
+\providecolor{grupoSuave}{HTML}{7A99B8}
+\providecolor{colIter2}{HTML}{5A9E8F}
+\providecolor{colIter3}{HTML}{7E74A6}
+\providecolor{rojoFallo}{HTML}{D1584F}
+
+\providecommand{\cajita}[1]{\fcolorbox{black!30}{#1}{\rule{0pt}{0.8ex}\rule{1.1em}{0pt}}}
+
+\section{Cronograma (Iteraciones 2 y 3)}
+
+ETras el ejercicio de análisis e introspección realizado en la reunión de retrospectiva de la segunda iteración, el equipo ha decidido \textbf{reajustar de forma deliberada el ritmo de incorporación de nuevas funcionalidades} de cara a la recta final del proyecto. Esta decisión responde a cuatro factores clave detectados en el balance interno:
+
+\begin{itemize}
+    \item \textbf{Coordinación y sincronización interna:} Se identificaron desajustes de comunicación y ritmos desiguales de entrega dentro del área de interfaz (\textit{Front-End}), lo que generó dependencias y retrasos en las entregas parciales respecto al área de servidor (\textit{Back-End}).
+    \item \textbf{Rediseño por accesibilidad y \textit{feedback}:} La adaptación de flujos a Lectura Fácil tras la validación conjunta (acceso por clase y pictogramas, y descarte de la vista semanal) exigió rehacer pantallas ya planteadas.
+    \item \textbf{Esfuerzo de integración:} Las tareas de sincronización de estados e integración continua consumieron más tiempo del estimado inicialmente.
+    \item \textbf{Capacidad realista en cierre de semestre:} La necesidad de compatibilizar el desarrollo con la carga académica del tramo final del cuatrimestre.
+\end{itemize}
+
+Para corregir estas desviaciones y asegurar la cohesión del grupo, se ha implantado un control de seguimiento más frecuente en Jira y se ha fijado una velocidad sostenible de \textbf{19 puntos de historia} para la Iteración 3, priorizando que todas las funcionalidades comprometidas se entreguen completamente integradas y verificadas.
+
+Bajo este enfoque, el siguiente cronograma presenta el estado de entrega de las funcionalidades cerradas en la \textbf{Iteración 2 (12 nov -- 2 dic)} junto con la hoja de ruta prevista para la \textbf{Iteración 3 (3 dic -- 22 dic)}, destacando los bloques funcionales visibles para cada perfil de usuario y los hitos de validación conjunta:
+\begin{center}
+\small
+\cajita{colIter2}~Iteración 2 \quad
+\cajita{colIter3}~Iteración 3 \quad
+\cajita{rojoFallo}~Hitos y Revisiones con Cliente
+\end{center}
+
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{ganttchart}[
+    hgrid, vgrid,
+    x unit=1.85cm,
+    y unit title=0.66cm,
+    y unit chart=0.62cm,
+    title height=1,
+    bar label font=\footnotesize\color{textoOscuro},
+    group label font=\footnotesize\bfseries\color{textoOscuro},
+    group/.append style={fill=grupoSuave, draw=grupoSuave!85!black},
+    group right peak width=0.15,
+    group left peak width=0.15,
+    bar/.append style={draw=black!35},
+    milestone/.append style={fill=rojoFallo, draw=rojoFallo!70!black}
+]{1}{6}
+  % Cabecera 1: Iteraciones Actual y Siguiente (texto blanco)
+  \gantttitle[title/.style={fill=colIter2, draw=white}, title label font=\bfseries\small\color{white}, title label node/.append style={text=white}]{Iteración 2 (Entregado)}{3}
+  \gantttitle[title/.style={fill=colIter3, draw=white}, title label font=\bfseries\small\color{white}, title label node/.append style={text=white}]{Iteración 3 (Planificado)}{3} \\
+
+  % Cabecera 2: Semanas (texto oscuro bien legible)
+  \gantttitle[title/.style={fill=colIter2!25, draw=black!20}, title label font=\footnotesize\bfseries\color{textoOscuro}, title label node/.append style={text=textoOscuro}]{12--18}{1}
+  \gantttitle[title/.style={fill=colIter2!25, draw=black!20}, title label font=\footnotesize\bfseries\color{textoOscuro}, title label node/.append style={text=textoOscuro}]{19--25}{1}
+  \gantttitle[title/.style={fill=colIter2!25, draw=black!20}, title label font=\footnotesize\bfseries\color{textoOscuro}, title label node/.append style={text=textoOscuro}]{26--02}{1}
+  \gantttitle[title/.style={fill=colIter3!25, draw=black!20}, title label font=\footnotesize\bfseries\color{textoOscuro}, title label node/.append style={text=textoOscuro}]{03--09}{1}
+  \gantttitle[title/.style={fill=colIter3!25, draw=black!20}, title label font=\footnotesize\bfseries\color{textoOscuro}, title label node/.append style={text=textoOscuro}]{10--16}{1}
+  \gantttitle[title/.style={fill=colIter3!25, draw=black!20}, title label font=\footnotesize\bfseries\color{textoOscuro}, title label node/.append style={text=textoOscuro}]{17--22}{1} \\
+
+  % ================= BLOQUE 1: ITERACIÓN 2 (ENTREGADO) =================
+  \ganttgroup{Iteración 2: Accesibilidad, Familias y Seguimiento}{1}{3} \\
+  \ganttbar[bar/.append style={fill=colIter2}]{Acceso accesible: selección de clase e inicio por pictogramas}{1}{2} \\
+  \ganttbar[bar/.append style={fill=colIter2}]{Portal Familias: inicio de sesión, hijos y consulta de agenda}{1}{2} \\
+  \ganttbar[bar/.append style={fill=colIter2}]{Panel Administración: alta de usuarios, grupos y vínculos}{1}{3} \\
+  \ganttbar[bar/.append style={fill=colIter2}]{Ejecución guiada paso a paso de actividades (Estudiante)}{2}{3} \\
+  \ganttmilestone[milestone/.append style={fill=rojoFallo}]{Revisión 2 (02 Dic)}{3} \\
+
+  % ================= BLOQUE 2: ITERACIÓN 3 (PLANIFICADO) =================
+  \ganttgroup{Iteración 3: Personalización y Nuevas Funciones}{4}{6} \\
+  \ganttbar[bar/.append style={fill=colIter3}]{Creación de actividades por parte de las Familias}{4}{5} \\
+  \ganttbar[bar/.append style={fill=colIter3}]{Consulta de participantes y necesidades (Profesorado)}{4}{5} \\
+  \ganttbar[bar/.append style={fill=colIter3}]{Configuración de preferencias visuales del Estudiante}{5}{6} \\
+  \ganttbar[bar/.append style={fill=colIter3}]{Validación funcional, accesibilidad y cierre del sistema}{5}{6} \\
+  \ganttmilestone[milestone/.append style={fill=rojoFallo}]{Entrega Final (22 Dic)}{6}
+\end{ganttchart}%
+}
+\caption{Cronograma ejecutivo para el cliente: entregables de la Iteración 2 y planificación de la Iteración 3.}
+\label{fig:cronograma-cliente-it2-it3}
+\end{figure}
+
+\vspace{0.2cm}
+\begin{table}[H]
+\centering
+\small
+\rowcolors{2}{azulclaro!25}{white}
+\begin{tabularx}{\textwidth}{l c X}
+\rowcolor{azulPastelApagado}
+\textbf{\color{white}Iteración} & \textbf{\color{white}Fecha Cierre} & \textbf{\color{white}Resumen ejecutivo de funcionalidades para el cliente} \\
+\textbf{Iteración 2} & 02 Dic 2026 & \textbf{Entregado:} Acceso adaptado por clase y pictogramas, portal completo de Familias (selección de hijos y consulta de agenda diaria), gestión de usuarios y grupos en Administración, y seguimiento paso a paso de actividades. \textit{(Se acuerda descartar la vista semanal para mantener la simplicidad de Lectura Fácil).} \\
+\textbf{Iteración 3} & 22 Dic 2026 & \textbf{Planificado:} Personalización de preferencias visuales por el propio estudiante (pictogramas, texto, contraste), consulta de dichas preferencias y participantes por parte del profesorado, y creación de actividades desde el perfil Familia. \\
+\end{tabularx}
+\caption{Compromisos funcionales entregados y planificados (Iteraciones 2 y 3).}
+\label{tab:hitos-cliente-it2-it3}
+\end{table}

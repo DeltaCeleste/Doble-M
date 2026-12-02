@@ -1,0 +1,393 @@
+\section{Documentos Generados durante el Desarrollo}
+
+\subsection{Prototipo Agenda — Segunda Iteración}
+
+\subsubsection{Bocetos Agenda (Nuevos Bocetos Añadidos y Modificaciones)}
+
+Para esta segunda iteración, hemos ajustado diversos aspectos de los bocetos iniciales a partir de la reunión con el cliente para mejorar la accesibilidad y la coherencia de la aplicación. A continuación, se incluye el esquema de navegación de las nuevas interfaces realizadas y se explica en detalle cada una de las pantallas de la agenda añadidas, así como aquellas en las que se han introducido modificaciones. No obstante, las interfaces que se mantienen igual que en la primera iteración no se detallarán de nuevo.
+
+\paragraph{Agenda del Estudiante}
+
+% --- ESQUEMA DE NAVEGACIÓN ---
+\begin{figure}[H]
+\centering
+\makebox[\textwidth][c]{%
+    \includegraphics[width=1.4\textwidth]{img/segundaiteracion/navegacion.jpg}%
+}
+\caption{Esquema de navegación de las nuevas interfaces de la Iteración 2.}
+\label{fig:esquema-navegacion-it2}
+\end{figure}
+El esquema de navegación guía al estudiante desde la selección de su clase e imagen de usuario hasta un inicio de sesión adaptado mediante contraseña de texto o pictogramas, según la opción configurada para cada estudiante de acuerdo con sus necesidades.
+
+Para garantizar la máxima accesibilidad desde el primer momento, lo primero que se muestra al abrir la aplicación es la pantalla inicial de selección de clase, incluyendo además un botón específico para los perfiles de \textit{Administrador} y \textit{Familia} que los redirige a sus respectivas interfaces y funcionalidades.
+
+Como novedad en esta iteración, el proceso de inicio de sesión se ha reorganizado para hacerlo más accesible y estructurado. Antes de identificar al alumno se muestra una pantalla inicial denominada \textbf{«Elige tu clase»}, donde se presentan varias opciones representadas mediante iconos para seleccionar el grupo correspondiente.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.48\textwidth]{img/segundaiteracion/elige_clase.png}
+\caption{Pantalla inicial «Elige tu clase».}
+\label{fig:boceto-elige-clase}
+\end{figure}
+
+Una vez seleccionada la clase, la aplicación muestra la pantalla \textbf{«¿Quién eres?»}, filtrada exclusivamente para visualizar los perfiles de los alumnos pertenecientes a dicho grupo. El estudiante debe identificarse seleccionando su imagen de perfil. Otro cambio incorporado en esta iteración es que, dependiendo de la modalidad escogida en el momento del registro del estudiante, la contraseña se introducirá mediante un campo de texto tradicional o de forma visual mediante una secuencia de iconos (pictogramas).
+
+% --- BLOQUE DE 3 IMÁGENES CASI PEGADAS: LOGIN ESTUDIANTE ---
+\begin{figure}[H]
+\centering
+\begin{minipage}[t]{0.328\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{img/segundaiteracion/quien_eres.png}
+    \caption{Pantalla inicial «¿Quién eres?».}
+    \label{fig:boceto-quien-eres}
+\end{minipage}%
+\hspace{0.006\textwidth}%
+\begin{minipage}[t]{0.328\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{img/segundaiteracion/quien_eres2.png}
+    \caption{Acceso por texto.}
+    \label{fig:boceto-login-texto}
+\end{minipage}%
+\hspace{0.006\textwidth}%
+\begin{minipage}[t]{0.328\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{img/segundaiteracion/quien_eres3.png}
+    \caption{Inicio de sesión mediante pictogramas.}
+    \label{fig:boceto-login-picto}
+\end{minipage}
+\end{figure}
+
+Una vez iniciada la sesión como estudiante, el flujo principal se ha reorganizado para resultar más intuitivo. Tras autenticar al usuario correctamente, la primera pantalla muestra la \textbf{agenda diaria}, donde aparece la fecha junto con el listado de actividades programadas (manteniendo el diseño realizado en la primera iteración).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.48\textwidth]{img/segundaiteracion/agenda_diaria.png}
+\caption{Vista principal de la agenda diaria del estudiante.}
+\label{fig:boceto-agenda-diaria}
+\end{figure}
+
+Sin embargo, al pulsar sobre una actividad específica, el flujo ha cambiado respecto al diseño anterior: al seleccionar una actividad, la aplicación redirige a una pantalla donde se visualiza, en la parte superior, el nombre y pictograma de la primera tarea (paso) a realizar; en la zona central, un cuadro con la descripción detallada de la misma; y en la parte inferior, dos botones de \textbf{«Inicio»} y \textbf{«Fin»} para gestionar el progreso y la interacción del alumno con dicha tarea.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.48\textwidth]{img/segundaiteracion/detalle_paso_actividad.png}
+\caption{Pantalla de ejecución de tarea con botones «Inicio» y «Fin».}
+\label{fig:boceto-detalle-paso}
+\end{figure}
+
+Cabe destacar que los bocetos de la interfaz están diseñados de forma general utilizando formato de texto; no obstante, en aquellos casos en los que la interfaz está configurada para estudiantes que requieren el uso de pictogramas, la estructura visual se mantiene exactamente igual, adaptándose únicamente para que todo el contenido —incluidos los títulos y textos de la pantalla— se represente mediante pictogramas, garantizando así una accesibilidad completa y coherente con las necesidades del alumno.
+
+\paragraph{Interfaz del Administrador}
+
+Al iniciar sesión con el perfil de \textit{Administrador}, la interfaz se ha reestructurado por completo para centralizar toda la gestión desde un menú principal dividido en cuatro acciones: \textbf{crear usuario}, \textbf{crear grupo}, \textbf{asignar usuario a grupo} y \textbf{asignar estudiante a responsable}. A partir de estas opciones, el flujo permite dar de alta nuevos perfiles, registrar clases con su propio icono y vincular de forma sencilla a profesores, estudiantes y familias mediante listas desplegables.
+
+% --- IMAGEN MENÚ ADMINISTRADOR ---
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{img/segundaiteracion/admin_interfaz.jpg}
+\caption{Interfaz de navegación del perfil Administrador.}
+\label{fig:boceto-admin-interfaz}
+\end{figure}
+
+En la interfaz del menú principal del administrador se presentan los cuatro botones principales para crear usuarios, crear grupos, incorporar cada usuario a su grupo correspondiente y asignar a cada estudiante su responsable.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.45\textwidth]{img/segundaiteracion/menu_admin.png}
+\caption{Menú principal del Administrador.}
+\label{fig:boceto-menu-admin}
+\end{figure}
+
+Si se selecciona el botón \textbf{«Crear Usuario»}, el sistema solicita el nombre de usuario, la fotografía y la categoría, pudiendo elegir entre \textit{Profesor}, \textit{Familia} o \textit{Estudiante}. En este último caso, aparece una nueva opción para seleccionar el tipo de contraseña: si se escoge \textit{«Texto»}, se muestran los recuadros de clave tradicional; mientras que si se selecciona \textit{«Pictogramas»}, dichos campos se ocultan y aparecen directamente los selectores visuales de imagen para configurar y confirmar la clave. Estas tres vistas forman parte de una única pantalla dinámica de registro de usuario que muestra u oculta campos automáticamente en función de lo elegido en los desplegables.
+
+% --- BLOQUE DE 3 IMÁGENES ALINEADAS Y CASI PEGADAS: CREAR USUARIO DINÁMICO ---
+\begin{figure}[H]
+\centering
+\begin{minipage}[t]{0.328\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{img/segundaiteracion/crear_usuario_base.png}
+    \caption{Registro base de usuario.}
+    \label{fig:boceto-crear-usr-base}
+\end{minipage}%
+\hspace{0.006\textwidth}%
+\begin{minipage}[t]{0.328\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{img/segundaiteracion/crear_usuario_texto.png}
+    \caption{Registro con texto de usuario.}
+    \label{fig:boceto-crear-usr-texto}
+\end{minipage}%
+\hspace{0.006\textwidth}%
+\begin{minipage}[t]{0.328\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{img/segundaiteracion/crear_usuario_picto.png}
+    \caption{Alta de estudiante con contraseña de pictogramas.}
+    \label{fig:boceto-crear-usr-picto}
+\end{minipage}
+\end{figure}
+
+Por otro lado, al seleccionar la opción \textbf{«Crear Grupo»}, se introduce el nombre del grupo que se desea añadir, se adjunta un icono o imagen representativa y se pulsa en \textbf{«Registrar»} para guardarlo en el sistema.
+
+% --- IMAGEN CREAR GRUPO ---
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.5\textwidth]{img/segundaiteracion/admin_crear_grupo.png}
+\caption{Interfaz de creación y registro de nuevos grupos.}
+\label{fig:boceto-admin-crear-grupo}
+\end{figure}
+
+Por último, tanto al seleccionar \textbf{«Asignar Usuario a Grupo»} como \textbf{«Asignar Estudiante a Responsable»}, se muestran dos pantallas que siguen exactamente la misma estructura basada en dos bloques con desplegables. En la primera, se elige al profesor o estudiante en la lista superior y el grupo al que se desea incorporar en la inferior; mientras que en la segunda se selecciona al responsable (\textit{Profesor} o \textit{Familia}) y se vincula con su estudiante correspondiente, pulsando finalmente en el botón \textbf{«Asignar»} para guardar los cambios en ambos casos.
+
+% --- BLOQUE DE 2 IMÁGENES ALINEADAS Y CASI PEGADAS: ASIGNACIONES ---
+\begin{figure}[H]
+\centering
+\begin{minipage}[t]{0.495\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{img/segundaiteracion/admin_asignar_grupo.png}
+    \caption{Pantalla «Asignar Usuario a Grupo».}
+    \label{fig:boceto-asignar-grupo}
+\end{minipage}%
+\hspace{0.008\textwidth}%
+\begin{minipage}[t]{0.495\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{img/segundaiteracion/admin_asignar_responsable.png}
+    \caption{Pantalla «Asignar Estudiante a Responsable».}
+    \label{fig:boceto-asignar-resp}
+\end{minipage}
+\end{figure}
+% =====================================================================
+% NUEVA SUBSECCIÓN DENTRO DE "DOCUMENTOS GENERADOS DURANTE EL DESARROLLO"
+% Pegar justo debajo de las imágenes de asignaciones del Administrador
+% =====================================================================
+
+\subsection{Diseño de la Base de Datos (Iteración 2)}
+
+Para soportar las nuevas funcionalidades de vinculación familiar, selección por grupos, seguimiento paso a paso de actividades y autenticación mediante pictogramas, se ha actualizado la estructura de persistencia del sistema. A continuación se presentan los diagramas conceptual y relacional resultantes.
+
+\subsubsection{Modelo Conceptual (Entidad--Relación)}
+
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    entity/.style={rectangle, draw=azulPastelApagado!80!black, fill=azulclaro!60, thick, minimum width=2.8cm, minimum height=0.95cm, font=\small\bfseries\sffamily\color{textoOscuro}},
+    rel/.style={diamond, draw=verdeApagado!80!black, fill=verdeApagado!35, thick, aspect=2.1, inner sep=2pt, align=center, font=\scriptsize\sffamily\color{textoOscuro}},
+    attr/.style={ellipse, draw=gray!70, fill=white, inner sep=1.3pt, font=\scriptsize\sffamily\color{textoOscuro}},
+    pk/.style={ellipse, draw=azulPastelApagado!80!black, fill=azulclaro!30, inner sep=1.3pt, font=\scriptsize\sffamily\bfseries\color{textoOscuro}},
+    card/.style={font=\scriptsize\bfseries\sffamily\color{textoOscuro}, fill=white, inner sep=1.5pt},
+    line/.style={thick, draw=textoOscuro!75}
+]
+
+% --- ENTIDADES ---
+\node[entity] (grupo) at (-5.2, 5.5) {GRUPO};
+\node[entity] (preferencia) at (5.2, 5.5) {PREFERENCIA};
+\node[entity] (usuario) at (0, 0.8) {USUARIO};
+\node[entity] (actividad) at (0, -5.8) {ACTIVIDAD};
+\node[entity] (pictograma) at (5.5, -9.2) {PICTOGRAMA\_LOGIN};
+
+% --- RELACIONES ---
+\node[rel] (pertenece) at (-2.8, 3.4) {Pertenece};
+\node[rel] (configura) at (2.8, 3.4) {Configura};
+\node[rel] (asociado) at (-5.4, 0.8) {Asociado};
+\node[rel] (crea) at (-2.8, -2.5) {Crea};
+\node[rel] (asignada) at (2.8, -2.5) {Tiene\\asignada};
+\node[rel] (pasos) at (-2.8, -9.2) {Se divide\\en pasos};
+
+% --- CONEXIONES Y CARDINALIDADES ---
+\draw[line] (usuario.north west) -- node[card, left] {N} (pertenece);
+\draw[line] (pertenece) -- node[card, left] {M} (grupo.south east);
+
+\draw[line] (usuario.north east) -- node[card, right] {N} (configura);
+\draw[line] (configura) -- node[card, right] {M} (preferencia.south west);
+
+\draw[line] ($(usuario.west)+(0,0.22)$) -- node[card, above] {N} ($(asociado.east)+(0,0.22)$);
+\draw[line] ($(asociado.east)+(0,-0.22)$) -- node[card, below] {M} ($(usuario.west)+(0,-0.22)$);
+
+\draw[line] (usuario.south west) -- node[card, left] {N} (crea);
+\draw[line] (crea) -- node[card, left] {M} (actividad.north west);
+
+\draw[line] (usuario.south east) -- node[card, right] {N} (asignada);
+\draw[line] (asignada) -- node[card, right] {M} (actividad.north east);
+
+\draw[line] (actividad.south west) |- node[card, pos=0.25, left] {1 (padre)} (pasos.west);
+\draw[line] (pasos.east) -| node[card, pos=0.75, right] {N (paso)} ($(actividad.south)+(0.3,0)$);
+
+% --- ATRIBUTOS PRINCIPALES ---
+\node[pk] (g_id) at (-6.6, 6.8) {\underline{id\_grupo}};
+\node[attr] (g_nom) at (-4.2, 6.9) {nombre\_grupo};
+\node[attr] (g_img) at (-7.4, 5.1) {imagen};
+\draw (grupo) -- (g_id); \draw (grupo) -- (g_nom); \draw (grupo) -- (g_img);
+
+\node[pk] (p_id) at (3.8, 6.9) {\underline{id\_preferencia}};
+\node[attr] (p_fmt) at (6.6, 6.8) {formato\_visual};
+\node[attr] (p_sem) at (8.6, 5.7) {permite\_vista\_semanal};
+\node[attr] (p_tmp) at (7.4, 4.6) {permitir\_tiempo};
+\node[attr] (p_pal) at (5.3, 3.9) {paleta\_color};
+\draw (preferencia) -- (p_id); \draw (preferencia) -- (p_fmt); \draw (preferencia) -- (p_sem);
+\draw (preferencia) -- (p_tmp); \draw (preferencia) -- (p_pal);
+
+\node[pk] (u_id) at (0, 2.5) {\underline{id\_usuario}};
+\node[attr] (u_nom) at (3.2, 1.6) {nombre\_usuario};
+\node[attr] (u_cat) at (3.5, 0.8) {categoria\_usuario};
+\node[attr] (u_pass) at (3.2, 0.0) {contrasena};
+\node[attr] (u_est) at (-2.9, 1.8) {estado\_usuario};
+\node[attr] (u_foto) at (0, -0.9) {foto};
+\draw (usuario) -- (u_id); \draw (usuario) -- (u_nom); \draw (usuario) -- (u_cat);
+\draw (usuario) -- (u_pass); \draw (usuario) -- (u_est); \draw (usuario) -- (u_foto);
+
+\node[pk] (a_id) at (-3.1, -5.2) {\underline{id\_actividad}};
+\node[attr] (a_nom) at (-3.3, -6.4) {nombre\_actividad};
+\node[attr] (a_desc) at (3.1, -5.2) {descripcion};
+\node[attr] (a_img) at (2.8, -6.4) {img};
+\draw (actividad) -- (a_id); \draw (actividad) -- (a_nom); \draw (actividad) -- (a_desc); \draw (actividad) -- (a_img);
+
+\node[attr] (as_fec) at (5.3, -1.5) {fecha};
+\node[attr] (as_hi) at (5.7, -2.1) {hora\_inicio};
+\node[attr] (as_hf) at (5.7, -2.7) {hora\_fin};
+\node[attr] (as_com) at (5.4, -3.3) {completada};
+\node[attr] (as_pri) at (4.7, -3.9) {principal};
+\draw (asignada) -- (as_fec); \draw (asignada) -- (as_hi); \draw (asignada) -- (as_hf);
+\draw (asignada) -- (as_com); \draw (asignada) -- (as_pri);
+
+\node[attr] (pa_num) at (-5.3, -9.2) {num\_paso};
+\draw (pasos) -- (pa_num);
+
+\node[pk] (pic_id) at (2.9, -8.4) {\underline{id\_pictograma}};
+\node[attr] (pic_nom) at (2.0, -9.2) {nombre};
+\node[attr] (pic_img) at (2.9, -10.0) {imagen};
+\draw (pictograma) -- (pic_id); \draw (pictograma) -- (pic_nom); \draw (pictograma) -- (pic_img);
+
+\end{tikzpicture}%
+}
+\caption{Diagrama Entidad--Relación (Modelo Conceptual) del sistema.}
+\label{fig:modelo-conceptual}
+\end{figure}
+
+\subsubsection{Modelo Relacional}
+
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    tabla/.style={
+        rectangle, draw=azulPastelApagado!85!black, fill=white, thick, rounded corners=2pt,
+        inner sep=0pt, font=\scriptsize\sffamily\color{textoOscuro}
+    },
+    fk/.style={-{Stealth[scale=0.9]}, thick, draw=textoOscuro!75}
+]
+
+\newcommand{\drawtable}[4]{%
+    \node[tabla] (#1) at #2 {%
+        \begin{tabular}{l}
+            \rowcolor{azulclaro!75}
+            \multicolumn{1}{c}{\textbf{#3}} \\ \hline
+            #4
+        \end{tabular}%
+    };
+}
+
+% --- FILA SUPERIOR: Catálogos y Grupos ---
+\drawtable{categoria}{(0, 6)}{categoria\_usr}{%
+    \underline{\textbf{tipo}} (PK)
+}
+
+\drawtable{grupo}{(5.5, 6)}{grupo}{%
+    \underline{\textbf{id\_grupo}} (PK) \\
+    nombre\_grupo \\
+    imagen
+}
+
+\drawtable{pertenece}{(10.5, 6)}{pertenece}{%
+    \underline{\textbf{\textit{id\_usuario}}} (PK, FK) \\
+    \underline{\textbf{\textit{id\_grupo}}} (PK, FK)
+}
+
+\drawtable{formato}{(16, 6)}{formato\_visual}{%
+    \underline{\textbf{tipo}} (PK)
+}
+
+% --- FILA CENTRAL: Usuario, Asociado, Configura, Preferencia ---
+\drawtable{asociado}{(0, 1.5)}{asociado}{%
+    \underline{\textbf{\textit{id\_estudiante}}} (PK, FK) \\
+    \underline{\textbf{\textit{id\_responsable}}} (PK, FK)
+}
+
+\drawtable{usuario}{(5.5, 1.5)}{usuario}{%
+    \underline{\textbf{id\_usuario}} (PK) \\
+    nombre\_usuario \\
+    contrasena \\
+    \textit{categoria\_usuario} (FK) \\
+    estado\_usuario \\
+    foto
+}
+
+\drawtable{configura}{(11, 1.5)}{configura}{%
+    \underline{\textbf{\textit{id\_usuario}}} (PK, FK) \\
+    \underline{\textbf{\textit{id\_preferencia}}} (PK, FK)
+}
+
+\drawtable{preferencia}{(16, 1.5)}{preferencia}{%
+    \underline{\textbf{id\_preferencia}} (PK) \\
+    \textit{formato\_visual} (FK) \\
+    permite\_vista\_semanal \\
+    permitir\_tiempo \\
+    paleta\_color
+}
+
+% --- FILA INFERIOR: Actividades y Pictogramas ---
+\drawtable{crea}{(0, -3.5)}{crea}{%
+    \underline{\textbf{\textit{id\_creador}}} (PK, FK) \\
+    \underline{\textbf{\textit{id\_actividad}}} (PK, FK)
+}
+
+\drawtable{asignacion}{(5.5, -3.5)}{asignacion\_actividad}{%
+    \underline{\textbf{\textit{id\_usuario}}} (PK, FK) \\
+    \underline{\textbf{\textit{id\_actividad}}} (PK, FK) \\
+    \underline{\textbf{fecha}} (PK) \\
+    \underline{\textbf{hora\_inicio}} (PK) \\
+    hora\_fin \\
+    completada \\
+    principal
+}
+
+\drawtable{actividad}{(11, -3.5)}{actividad}{%
+    \underline{\textbf{id\_actividad}} (PK) \\
+    nombre\_actividad \\
+    descripcion \\
+    img
+}
+
+\drawtable{paso}{(16, -3.5)}{paso\_actividad}{%
+    \underline{\textbf{\textit{id\_padre}}} (PK, FK) \\
+    \underline{\textbf{num\_paso}} (PK) \\
+    \underline{\textbf{\textit{id\_paso}}} (PK, FK)
+}
+
+\drawtable{pictograma}{(16, -6.8)}{pictograma\_login}{%
+    \underline{\textbf{id\_pictograma}} (PK) \\
+    nombre \\
+    imagen
+}
+
+% --- RELACIONES DE CLAVE FORÁNEA (FK -> PK) ---
+\draw[fk] (usuario.north west) -- (categoria.south);
+\draw[fk] (pertenece.west) -- (grupo.east);
+\draw[fk] (pertenece.south west) -- (usuario.north east);
+
+\draw[fk] (asociado.east) -- (usuario.west);
+\draw[fk] (configura.west) -- (usuario.east);
+\draw[fk] (configura.east) -- (preferencia.west);
+\draw[fk] (preferencia.north) -- (formato.south);
+
+\draw[fk] (crea.north east) -- (usuario.south west);
+\draw[fk] (crea.south) |- ($(actividad.south west)+(0,-0.3)$) -- (actividad.south west);
+
+\draw[fk] (asignacion.north) -- (usuario.south);
+\draw[fk] (asignacion.east) -- (actividad.west);
+
+\draw[fk] (paso.west) -- (actividad.east);
+
+\end{tikzpicture}%
+}
+\caption{Modelo Relacional de la base de datos \texttt{agenda}.}
+\label{fig:modelo-relacional}
+\end{figure}

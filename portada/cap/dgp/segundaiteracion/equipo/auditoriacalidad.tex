@@ -1,0 +1,86 @@
+\section{Auditoría y Verificación de Calidad (Iteración 2)}
+
+\subsection{Protocolo y Checklists Aplicados en Jira}
+Con el objetivo de garantizar que todo el código desarrollado e integrado durante la \textbf{Iteración 2} cumple con los estándares fijados en el Manual de Calidad, la Gestora de Calidad ha incorporado y verificado sistemáticamente dos listas de comprobación (\textit{checklists}) obligatorias en cada Historia de Usuario (\textsf{HU}) del tablero Scrum de Jira antes de autorizar su cierre:
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X | >{\raggedright\arraybackslash}X}
+\toprule
+\rowcolor{azulPastelApagado}
+\textbf{\color{white}Checklist de Calidad — Front-End} & \textbf{\color{white}Checklist de Calidad — Back-End e Integración} \\
+\midrule
+\begin{itemize}[leftmargin=1.3em, itemsep=2pt, topsep=0pt, after=\vspace{-\baselineskip}]
+    \item[\textcolor{verdeOk}{\faCheckSquare}] Interfaz y código front-end revisados por otro integrante (\textit{Peer Review}).
+    \item[\textcolor{verdeOk}{\faCheckSquare}] Flujo visual de la pantalla verificado sin errores de interfaz ni de navegación.
+    \item[\textcolor{verdeOk}{\faCheckSquare}] Horas reales imputadas en subtareas front-end con desviación $\le 15\%$.
+\end{itemize}
+&
+\begin{itemize}[leftmargin=1.3em, itemsep=2pt, topsep=0pt, after=\vspace{-\baselineskip}]
+    \item[\textcolor{verdeOk}{\faCheckSquare}] Código back-end e integración con front-end revisados por otro integrante (\textit{Peer Review}).
+    \item[\textcolor{verdeOk}{\faCheckSquare}] \textit{Endpoints} e integración con las vistas verificados sin errores de conexión.
+    \item[\textcolor{verdeOk}{\faCheckSquare}] Incidencias detectadas durante la integración registradas y resueltas en Jira.
+    \item[\textcolor{verdeOk}{\faCheckSquare}] Horas reales imputadas en subtareas back-end/integración con desviación $\le 15\%$.
+\end{itemize} \\
+\bottomrule
+\end{tabularx}
+\caption{Checklists de control de calidad aplicados en Jira por área funcional.}
+\label{tab:checklists-calidad-jira}
+\end{table}
+
+\subsection{Resultados de la Auditoría por Historia de Usuario}
+Tras someter los entregables de la Iteración 2 a las pruebas funcionales, revisiones cruzadas (\textit{Peer Review}) y auditoría de tiempos en Jira, todas las historias comprometidas superaron satisfactoriamente los criterios técnicos de código e integración. No obstante, en el control de esfuerzo se registraron tres bloques de subtareas que superaron el umbral máximo de desviación del $15\%$:
+
+\begin{table}[H]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\setlength{\tabcolsep}{5pt}
+\rowcolors{2}{white}{azulclaro!30}
+\begin{tabularx}{\textwidth}{l >{\raggedright\arraybackslash}X c c c l}
+\toprule
+\rowcolor{azulPastelApagado}
+\textbf{\color{white}HU} & \textbf{\color{white}Alcance Auditado} & \textbf{\color{white}Review} & \textbf{\color{white}Flujo/API} & \textbf{\color{white}Desv. $\le 15\%$} & \textbf{\color{white}Dictamen} \\
+\midrule
+\textbf{HU-F1} & Inicio de sesión de perfil Familiar & \textcolor{verdeOk}{\faCheckCircle\ Sí} & \textcolor{verdeOk}{\faCheckCircle\ OK} & \textcolor{ambarParcial}{\faExclamationTriangle\ +20\%} & \textbf{Aprobada} \scriptsize{(con obs.)} \\
+\textbf{HU-F2} & Selección de hijos asociados (Familia) & \textcolor{verdeOk}{\faCheckCircle\ Sí} & \textcolor{verdeOk}{\faCheckCircle\ OK} & \textcolor{verdeOk}{\faCheckCircle\ Sí} & \textbf{Aprobada} \\
+\textbf{HU-F5} & Consulta de agenda diaria del hijo & \textcolor{verdeOk}{\faCheckCircle\ Sí} & \textcolor{verdeOk}{\faCheckCircle\ OK} & \textcolor{verdeOk}{\faCheckCircle\ Sí} & \textbf{Aprobada} \\
+\textbf{HU-A6} & Asignación estudiante--familiar (Admin) & \textcolor{verdeOk}{\faCheckCircle\ Sí} & \textcolor{verdeOk}{\faCheckCircle\ OK} & \textcolor{ambarParcial}{\faExclamationTriangle\ +37,5\%} & \textbf{Aprobada} \scriptsize{(con obs.)} \\
+\textbf{HU-E7} & Vista y completación de pasos (Estudiante) & \textcolor{verdeOk}{\faCheckCircle\ Sí} & \textcolor{verdeOk}{\faCheckCircle\ OK} & \textcolor{ambarParcial}{\faExclamationTriangle\ +50\%} & \textbf{Aprobada} \scriptsize{(con obs.)} \\
+\bottomrule
+\end{tabularx}
+\caption{Matriz de auditoría de calidad sobre las Historias de Usuario de la Iteración 2.}
+\label{tab:auditoria-hu-it2}
+\end{table}
+
+\subsection{Análisis de Subtareas que Superan el Umbral de Desviación ($> 15\%$)}
+De acuerdo con el indicador de \textit{Trazabilidad del Esfuerzo} definido en el Manual de Calidad, se detallan a continuación los tres bloques de subtareas cuya dedicación real excedió el margen de tolerancia del $15\%$ respecto a la estimación inicial, junto con su desglose diario y la causa técnica que originó cada desviación:
+\begin{table}[H]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\setlength{\tabcolsep}{4pt}
+\rowcolors{2}{white}{azulclaro!30}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.9cm} >{\centering\arraybackslash}p{2.2cm} >{\centering\arraybackslash}p{1.3cm} >{\raggedright\arraybackslash}X}
+\toprule
+\rowcolor{verdeApagado}
+\textbf{\color{textoOscuro}Bloque / Resp.} & \textbf{\color{textoOscuro}Esfuerzo} & \textbf{\color{textoOscuro}Desv.} & \textbf{\color{textoOscuro}Causa de la desviación} \\
+\midrule
+\textbf{F1.2 + F1.3 + F1.5} \newline \scriptsize{Login y validación} \newline \textit{Resp.: Ángela} & $5{,}0\text{ h} \rightarrow \mathbf{6{,}0\text{ h}}$ \newline \scriptsize{(14--17 Nov)} & \textcolor{ambarParcial}{\textbf{+20,0 \%}} & $+1\text{ h}$ tras la reunión con el cliente (17/11) para adaptar mensajes de error a Lectura Fácil. \\
+\midrule
+\textbf{E7.5 + E7.6} \newline \scriptsize{Pasos y estado} \newline \textit{Resp.: Ángela} & $2{,}0\text{ h} \rightarrow \mathbf{3{,}0\text{ h}}$ \newline \scriptsize{(25 Nov)} & \textcolor{rojoFallo}{\textbf{+50,0 \%}} & Pruebas extra de sincronización y refresco en tiempo real con la API del back-end. \\
+\midrule
+\textbf{E7.7 + A6.7} \newline \scriptsize{Integración} \newline \textit{Resp.: Daniel} & $8{,}0\text{ h} \rightarrow \mathbf{11{,}0\text{ h}}$ \newline \scriptsize{(25 Nov--02 Dic)} & \textcolor{rojoFallo}{\textbf{+37,5 \%}} & Dependencias entre vistas de pasos, validación de no duplicidad e integración final. \\
+\bottomrule
+\end{tabularx}
+\caption{Resumen de subtareas con desviación superior al $15\%$ en la Iteración 2.}
+\label{tab:desviaciones-horas-it2}
+\end{table}
+
+\subsection{Conclusiones y Acciones Correctivas para la Iteración 3}
+\begin{itemize}
+    \item \textbf{Calidad del producto software (100\% conforme):} Todas las funcionalidades entregadas en la rama \texttt{main} superaron las revisiones de código y las pruebas de extremo a extremo sin errores de ejecución ni incidencias abiertas al cierre de la iteración.
+    \item \textbf{Ajuste en la estimación de tareas de integración:} Dado que las tres desviaciones registradas se concentran en tareas de integración Front--Back y validación post-cliente, para la \textbf{Iteración 3} se ha reservado un bloque dedicado de integración continua (del 12/12 al 22/12) con mayor holgura de horas estimadas para absorber posibles ajustes de sincronización.
+\end{itemize}
