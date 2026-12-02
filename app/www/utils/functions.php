@@ -1276,35 +1276,35 @@ function getStudentPasswordLength($studentId) {
     // Asignación actividades --------------------------------------------------------------------------
     // Inserta la asignación de la actividad al alumno en una fecha y tramo horario
     function insertActivityAssignment($userId, $activityId, $date, $startTime, $endTime, $main = 0) {
-        // Evita duplicar exactamente la misma actividad en la misma fecha y hora de inicio
-        if (assignmentExists($userId, $activityId, $date, $startTime)) {
-            return false;
-        }
-
-        //Comprobar el no solapamiento
-        if (validTime($userId, $activityId, $date, $startTime, $endTime)) {
-            return false;
-        }
-
-        $conn = connect();
-
-        $stmt = "INSERT INTO agenda.asignacion_actividad (id_usuario, id_actividad, fecha, hora_inicio, hora_fin, principal) 
-                VALUES (?, ?, ?, ?, ?, ?);";
-        $prepare = $conn->prepare($stmt);
-        $prepare->bind_param("iisssi", $userId, $activityId, $date, $startTime, $endTime, $main);
-        $result = $prepare->execute();
-
-        $prepare->close();
-        disconnect($conn);
-
-        // Obtenemos sus pasos (si la tarea se asigna, sus pasos también)
-        $pasos = getActivitySteps($activityId);
-        foreach ($pasos as $paso){
-            insertActivityAssignment($userId, $paso['id_paso'], $date, $startTime, $endTime);
-        }
-
-        return $result;
+    if (assignmentExists($userId, $activityId, $date, $startTime)) {
+        return false;
     }
+
+    // Comprueba solapamiento solo en la actividad principal ($main === 1)
+    if ((int) $main === 1 && !validTime($userId, $activityId, $date, $startTime, $endTime)) {
+        return false;
+    }
+
+    $conn = connect();
+
+    $stmt = "INSERT INTO agenda.asignacion_actividad (id_usuario, id_actividad, fecha, hora_inicio, hora_fin, principal) 
+             VALUES (?, ?, ?, ?, ?, ?);";
+    $prepare = $conn->prepare($stmt);
+    $prepare->bind_param("iisssi", $userId, $activityId, $date, $startTime, $endTime, $main);
+    $result = $prepare->execute();
+
+    $prepare->close();
+    disconnect($conn);
+
+    if ($result && (int) $main === 1) {
+        $steps = getActivitySteps($activityId);
+        foreach ($steps as $step) {
+            insertActivityAssignment($userId, $step['id_paso'], $date, $startTime, $endTime, 0);
+        }
+    }
+
+    return $result;
+}
     function insertActivityCreator($creatorId, $activityId) {
     $conn = connect();
     $prepare = $conn->prepare("INSERT INTO agenda.crea (id_creador, id_actividad) VALUES (?, ?);");

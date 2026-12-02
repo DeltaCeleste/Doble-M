@@ -2269,3 +2269,154 @@ button:focus-visible,
 .alerta-error {
     background-color: #f8d7da;
 }
+
+
+
+
+/* =====================================================================
+   ESTILOS DE LA PANTALLA ASIGNAR ACTIVIDAD (css/estilos.css)
+   ===================================================================== */
+
+.contenedor-principal {
+    max-width: 680px;
+    margin: 2rem auto;
+    padding: 0 1.25rem;
+}
+
+.titulo-pagina {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #1e293b;
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+/* Alertas de estado */
+.alerta-exito,
+.alerta-error {
+    padding: 0.95rem 1.2rem;
+    border-radius: 10px;
+    font-weight: 600;
+    margin-bottom: 1.25rem;
+    text-align: center;
+}
+
+.alerta-exito {
+    background-color: #dcfce7;
+    color: #166534;
+    border: 2px solid #86efac;
+}
+
+.alerta-error {
+    background-color: #fee2e2;
+    color: #991b1b;
+    border: 2px solid #fca5a5;
+}
+
+/* Tarjeta del formulario */
+.formulario-tarjeta {
+    background-color: #ffffff;
+    border: 2px solid #cbd5e1;
+    border-radius: 16px;
+    padding: 2rem;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.campo-grupo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+}
+
+.campo-grupo label {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #1e293b;
+}
+
+.campo-grupo select,
+.campo-grupo input[type="date"],
+.campo-grupo input[type="time"] {
+    width: 100%;
+    padding: 0.75rem 0.95rem;
+    font-size: 1rem;
+    color: #0f172a;
+    background-color: #f8fafc;
+    border: 2px solid #94a3b8;
+    border-radius: 10px;
+    box-sizing: border-box;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.campo-grupo select:focus,
+.campo-grupo input:focus {
+    outline: none;
+    border-color: #2563eb;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+}
+/* Fila doble para hora de inicio y hora de fin */
+.fila-horas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    width: 100%;
+}
+
+.fila-horas .campo-grupo {
+    min-width: 0;
+}
+
+.fila-horas input[type="time"] {
+    min-width: 0;
+    max-width: 100%;
+}
+/* Botón principal de acción */
+.campo-boton {
+    margin-top: 0.5rem;
+    display: flex;
+    justify-content: center;
+}
+
+.boton-accion {
+    width: 100%;
+    padding: 0.9rem 1.5rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #ffffff;
+    background-color: #2563eb;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.boton-accion:hover {
+    background-color: #1d4ed8;
+}
+
+.boton-accion:focus-visible {
+    outline: 3px solid #1e40af;
+    outline-offset: 2px;
+}
+
+.boton-accion:active {
+    transform: scale(0.99);
+}
+
+/* Adaptación móvil */
+@media (max-width: 540px) {
+    .formulario-tarjeta {
+        padding: 1.35rem;
+    }
+
+    .fila-horas {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+
