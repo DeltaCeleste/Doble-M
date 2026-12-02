@@ -59,8 +59,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             switch ($userCategory) {
                 case 'estudiante':
                     $created = ($imageData !== null)
-                        ? insertStudent($userName, $finalPassword, $imageData)
-                        : insertStudent($userName, $finalPassword);
+                        ? insertStudent($userName, $finalPassword, $passwordType, $imageData)
+                        : insertStudent($userName, $finalPassword, $passwordType);
                     break;
 
                 case 'profesor':
@@ -81,10 +81,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
 
             if ($errorMessage === null) {
-                if ($created) {
+                if ($created === 0) {
                     $successMessage = 'Usuario registrado correctamente.';
-                } else {
+                } else if ($created === 200){
                     $errorMessage = 'El nombre de usuario ya está en uso.';
+                } else if ($created === 303){
+                    $errorMessage = 'La categoría no existe en la base de datos.';
                 }
             }
         }
@@ -93,12 +95,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 $categories = array_diff(getAllCategories() ?: [], ['administrador']);
 arsort($categories);
+$formats = getAllFormats();
 
 $twigLoader      = new \Twig\Loader\FilesystemLoader(__DIR__ . '/../templates');
 $twigEnvironment = new \Twig\Environment($twigLoader);
 
 echo $twigEnvironment->render('registro_usuario.twig', [
     'categories'     => $categories,
+    'formats'        => $formats,
     'currentUser'    => $currentUser,
     'pictogramList'  => $pictogramList,
     'successMessage' => $successMessage,

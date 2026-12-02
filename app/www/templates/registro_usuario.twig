@@ -68,8 +68,9 @@
             <div id="bloque-tipo-contrasena" class="campo-grupo" hidden>
                 <label for="select-password-type" class="etiqueta-campo">Tipo de Contraseña:</label>
                 <select id="select-password-type" name="passwordType" class="select-formulario">
-                    <option value="texto">Texto</option>
-                    <option value="pictograma">Pictograma</option>
+                    {% for format in formats %}
+                        <option value="{{ format }}">{{ format|capitalize }}</option>
+                    {% endfor %}
                 </select>
             </div>
 

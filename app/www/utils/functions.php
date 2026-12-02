@@ -1016,7 +1016,7 @@ function getStudentPasswordLength($studentId) {
 
     // Preferencias ---------------------------------------------------------------------------------------
     // Consulta las preferencias de un estudiante dado su ID
-        function getStudentPreferences($userId) {
+    function getStudentPreferences($userId) {
         $conn = connect();
 
         $stmt = "SELECT p.id_preferencia, p.formato_visual, p.permite_vista_semanal, p.permitir_tiempo, p.paleta_color 
@@ -1042,6 +1042,56 @@ function getStudentPasswordLength($studentId) {
         disconnect($conn);
 
         return $preferences;
+    }
+
+    // Devuelve el Id de una preferencia si esta existe, si no, devuelve -1
+    function getPreferenceId($visualFormat, $allowWeeklyView = 1, $allowTime = 1, $colorPalette = null){
+        $conn = connect();
+
+        if($colorPalette === null){
+            $stmt = "SELECT id_preferencia 
+                    FROM agenda.preferencia   
+                    WHERE formato_visual = ? and permite_vista_semanal = ? and permitir_tiempo = ?;";
+            $prepare = $conn->prepare($stmt);
+            $prepare->bind_param("sii", $visualFormat, $allowWeeklyView, $allowTime);
+        } else {
+            $stmt = "SELECT id_preferencia 
+                    FROM agenda.preferencia   
+                    WHERE formato_visual = ? and permite_vista_semanal = ? and permitir_tiempo = ? and paleta_color = ?;";
+            $prepare = $conn->prepare($stmt);
+            $prepare->bind_param("siis", $visualFormat, $allowWeeklyView, $allowTime, $colorPalette);
+        }
+        
+        $prepare->execute();
+        $result = $prepare->get_result();
+
+        $preferenceId = -1;
+        if ($result->num_rows > 0) {
+            $row = $result->fetch_assoc();
+            $preferenceId = $row['id_preferencia'];   
+        }
+
+        $prepare->close();
+        disconnect($conn);
+
+        return $preferenceId;
+    }
+
+    function getNextPreferenceId(){
+        $conn = connect();
+
+        $stmt = "SELECT MAX(id_preferencia) FROM agenda.preferencia;";
+        $result = $conn->query($stmt);
+        if ($result->num_rows > 0) {
+            $row = $result->fetch_assoc();
+            $idusr = $row["MAX(id_preferencia)"];
+        }
+        $result->close();
+        $idusr++;
+
+        disconnect($conn);
+
+        return $idusr;
     }
 
     // Formato visual --------------------------------------------------------------------------------------
@@ -1092,23 +1142,29 @@ function getStudentPasswordLength($studentId) {
     }
 
     // Crea un nuevo usuario de la categoría "estudiante" en la base de datos si no existe
-    function insertStudent($name, $pass){
-        return insertUser($name, $pass, "estudiante");
+    function insertStudent($name, $pass, $passType, $img = ''){
+        $result = insertUser($name, $pass, "estudiante", $img);
+        if($result === 0){
+            if(saveStudentPreferences(getUserID($name), $passType)) return 0;
+            else return 100;
+        } else {
+            return $result;
+        }
     }
 
     // Crea un nuevo usuario de la categoría "familia" en la base de datos si no existe
-    function insertFamily($name, $pass){
-        return insertUser($name, $pass, "familia");
+    function insertFamily($name, $pass, $img = ''){
+        return insertUser($name, $pass, "familia", $img);
     }
 
     // Crea un nuevo usuario de la categoría "profesor" en la base de datos si no existe
-    function insertTeacher($name, $pass){
-        return insertUser($name, $pass, "profesor");
+    function insertTeacher($name, $pass, $img = ''){
+        return insertUser($name, $pass, "profesor", $img);
     }
 
     // Crea un nuevo usuario de la categoría "administrador" en la base de datos si no existe
-    function insertAdmin($name, $pass){
-        return insertUser($name, $pass, "administrador");
+    function insertAdmin($name, $pass, $img = ''){
+        return insertUser($name, $pass, "administrador", $img);
     }
 
     // Grupo --------------------------------------------------------------------------------------
@@ -1302,30 +1358,28 @@ function getStudentPasswordLength($studentId) {
     //Preferencias ---------------------------------------------------------------------------------------
     // Crea o actualiza las preferencias de un estudiante ('picto' o 'texto')
      function saveStudentPreferences($userId, $visualFormat, $allowWeeklyView = 1, $allowTime = 1, $colorPalette = null) {
-        if (!in_array($visualFormat, ['picto', 'texto'], true)) {
+        if (!in_array($visualFormat, getAllFormats(), true)) {
             return false;
         }
 
-        $existing = getStudentPreferences($userId);
+        $existing = getPreferenceId($visualFormat, $allowWeeklyView = 1, $allowTime = 1, $colorPalette = null);
         $conn = connect();
-
-        if ($existing) {
-            $stmt = "UPDATE agenda.preferencia 
-                     SET formato_visual = ?, permite_vista_semanal = ?, permitir_tiempo = ?, paleta_color = ? 
-                     WHERE id_preferencia = ?;";
-            $prepare = $conn->prepare($stmt);
-            $prepare->bind_param("siiii", $visualFormat, $allowWeeklyView, $allowTime, $colorPalette, $existing['id_preferencia']);
+        
+        if ($existing !== -1) {
+            $stmtConf = "INSERT INTO agenda.configura (id_usuario, id_preferencia) VALUES (?, ?);";
+            $prepare = $conn->prepare($stmtConf);
+            $prepare->bind_param("ii", $userId, $existing);
             $ok = $prepare->execute();
             $prepare->close();
             disconnect($conn);
             return $ok;
         } else {
-            $stmt = "INSERT INTO agenda.preferencia (formato_visual, permite_vista_semanal, permitir_tiempo, paleta_color) 
-                     VALUES (?, ?, ?, ?);";
+            $newPrefId = getNextPreferenceId();
+            $stmt = "INSERT INTO agenda.preferencia (id_preferencia, formato_visual, permite_vista_semanal, permitir_tiempo, paleta_color) 
+                     VALUES (?, ?, ?, ?, ?);";
             $prepare = $conn->prepare($stmt);
-            $prepare->bind_param("siii", $visualFormat, $allowWeeklyView, $allowTime, $colorPalette);
+            $prepare->bind_param("isiii", $newPrefId, $visualFormat, $allowWeeklyView, $allowTime, $colorPalette);
             $ok = $prepare->execute();
-            $newPrefId = $conn->insert_id;
             $prepare->close();
 
             if ($ok && $newPrefId) {
@@ -1340,4 +1394,6 @@ function getStudentPasswordLength($studentId) {
             return $ok;
         }
     }
+
+    
 ?>
