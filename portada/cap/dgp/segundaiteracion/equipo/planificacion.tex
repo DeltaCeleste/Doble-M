@@ -1,0 +1,234 @@
+% =====================================================================
+% ITERACIÓN 2: GANTT POR INTEGRANTE + GANTT PLANIFICADO VS REAL
+% Requiere en preámbulo: pgfgantt, xcolor[table], tabularx, booktabs, float
+% =====================================================================
+\providecolor{azulPastelApagado}{HTML}{5B7FA6}
+\providecolor{azulclaro}{HTML}{DCE6F2}
+\providecolor{textoOscuro}{HTML}{2C3E50}
+\providecolor{grupoSuave}{HTML}{7A99B8}
+\providecolor{grisPlan}{HTML}{D5D9DE}
+\providecolor{verdeOk}{HTML}{5FA777}
+\providecolor{ambarParcial}{HTML}{E5A93D}
+\providecolor{rojoFallo}{HTML}{D1584F}
+
+% Colores suaves para cada Sprint (Jueves a Jueves)
+\providecolor{colSprint1}{HTML}{5B7FA6}
+\providecolor{colSprint2}{HTML}{5A9E8F}
+\providecolor{colSprint3}{HTML}{7E74A6}
+
+% Colores por integrante del equipo
+\providecolor{colAngela}{HTML}{8E6BBF}
+\providecolor{colCristina}{HTML}{D96B8A}
+\providecolor{colKirsten}{HTML}{3B9AB2}
+\providecolor{colMinerva}{HTML}{4A7FBF}
+\providecolor{colDaniel}{HTML}{E0823D}
+
+\providecommand{\cajita}[1]{\fcolorbox{black!30}{#1}{\rule{0pt}{0.8ex}\rule{1.1em}{0pt}}}
+
+\providecommand{\planreal}[6]{%
+  \ganttbar[bar height=0.85, bar/.append style={fill=grisPlan, draw=grisPlan!60!black}]{#1}{#2}{#3}%
+  \ganttbar[bar height=0.35, bar/.append style={fill=#6, draw=#6!60!black}]{}{#4}{#5}%
+  \ganttnewline}
+
+\section{Análisis Visual de la Planificación de las Iteraciones}
+
+% =====================================================================
+% 1. EJECUCIÓN REAL POR INTEGRANTE Y SPRINTS
+% =====================================================================
+\subsection{Iteración 2: Ejecución Real por Integrante y Sprints}
+
+El siguiente diagrama muestra la ejecución real de las tareas entre el \textbf{jueves 12 de noviembre y el miércoles 2 de diciembre de 2026}, desglosada por integrante. En la cabecera superior se distinguen por color los tres \textbf{sprints semanales (de jueves a jueves)}.
+
+\begin{center}
+\small
+\cajita{colAngela}~Ángela (Front) \quad
+\cajita{colCristina}~Cristina (Front) \quad
+\cajita{colKirsten}~Kirsten (Front) \quad
+\cajita{colMinerva}~Minerva (Back / Int.) \quad
+\cajita{colDaniel}~Daniel (Back / Int.)
+\end{center}
+
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{ganttchart}[
+    hgrid, vgrid,
+    x unit=0.58cm,
+    y unit title=0.62cm,
+    y unit chart=0.58cm,
+    title height=1,
+    title label font=\bfseries\small\color{white},
+    title label node/.append style={text=white},
+    bar label font=\scriptsize\color{textoOscuro},
+    group label font=\footnotesize\bfseries\color{textoOscuro},
+    group/.append style={fill=grupoSuave, draw=grupoSuave!85!black},
+    group right peak width=0.2,
+    group left peak width=0.2,
+    bar/.append style={draw=black!35}
+]{1}{21}
+  % Cabecera 1: Sprints coloreados (de jueves a jueves)
+  \gantttitle[title/.style={fill=colSprint1, draw=white}]{Sprint 1}{7}
+  \gantttitle[title/.style={fill=colSprint2, draw=white}]{Sprint 2}{7}
+  \gantttitle[title/.style={fill=colSprint3, draw=white}]{Sprint 3}{7} \\
+
+  % Cabecera 2: Días del mes con el color tenue de su sprint
+  \gantttitle[title/.style={fill=colSprint1!22, draw=black!15}, title label font=\scriptsize\bfseries\color{textoOscuro}]{12}{1}
+  \gantttitle[title/.style={fill=colSprint1!22, draw=black!15}, title label font=\scriptsize\bfseries\color{textoOscuro}]{13}{1}
+  \gantttitle[title/.style={fill=colSprint1!22, draw=black!15}, title label font=\scriptsize\bfseries\color{textoOscuro}]{14}{1}
+  \gantttitle[title/.style={fill=colSprint1!22, draw=black!15}, title label font=\scriptsize\bfseries\color{textoOscuro}]{15}{1}
+  \gantttitle[title/.style={fill=colSprint1!22, draw=black!15}, title label font=\scriptsize\bfseries\color{textoOscuro}]{16}{1}
+  \gantttitle[title/.style={fill=colSprint1!22, draw=black!15}, title label font=\scriptsize\bfseries\color{textoOscuro}]{17}{1}
+  \gantttitle[title/.style={fill=colSprint1!22, draw=black!15}, title label font=\scriptsize\bfseries\color{textoOscuro}]{18}{1}
+  \gantttitle[title/.style={fill=colSprint2!22, draw=black!15}, title label font=\scriptsize\bfseries\color{textoOscuro}]{19}{1}
+  \gantttitle[title/.style={fill=colSprint2!22, draw=black!15}, title label font=\scriptsize\bfseries\color{textoOscuro}]{20}{1}
+  \gantttitle[title/.style={fill=colSprint2!22, draw=black!15}, title label font=\scriptsize\bfseries\color{textoOscuro}]{21}{1}
+  \gantttitle[title/.style={fill=colSprint2!22, draw=black!15}, title label font=\scriptsize\bfseries\color{textoOscuro}]{22}{1}
+  \gantttitle[title/.style={fill=colSprint2!22, draw=black!15}, title label font=\scriptsize\bfseries\color{textoOscuro}]{23}{1}
+  \gantttitle[title/.style={fill=colSprint2!22, draw=black!15}, title label font=\scriptsize\bfseries\color{textoOscuro}]{24}{1}
+  \gantttitle[title/.style={fill=colSprint2!22, draw=black!15}, title label font=\scriptsize\bfseries\color{textoOscuro}]{25}{1}
+  \gantttitle[title/.style={fill=colSprint3!22, draw=black!15}, title label font=\scriptsize\bfseries\color{textoOscuro}]{26}{1}
+  \gantttitle[title/.style={fill=colSprint3!22, draw=black!15}, title label font=\scriptsize\bfseries\color{textoOscuro}]{27}{1}
+  \gantttitle[title/.style={fill=colSprint3!22, draw=black!15}, title label font=\scriptsize\bfseries\color{textoOscuro}]{28}{1}
+  \gantttitle[title/.style={fill=colSprint3!22, draw=black!15}, title label font=\scriptsize\bfseries\color{textoOscuro}]{29}{1}
+  \gantttitle[title/.style={fill=colSprint3!22, draw=black!15}, title label font=\scriptsize\bfseries\color{textoOscuro}]{30}{1}
+  \gantttitle[title/.style={fill=colSprint3!22, draw=black!15}, title label font=\scriptsize\bfseries\color{textoOscuro}]{1}{1}
+  \gantttitle[title/.style={fill=colSprint3!22, draw=black!15}, title label font=\scriptsize\bfseries\color{textoOscuro}]{2}{1} \\
+
+  % ================= ÁNGELA (FRONTEND) =================
+  \ganttgroup{Ángela (Front-End)}{1}{14} \\
+  \ganttbar[bar/.append style={fill=colAngela}]{F1.1 / A6.1: Diseño interfaces login familiar y asignación}{1}{1} \\
+  \ganttbar[bar/.append style={fill=colAngela}]{F1.2, F1.3, F1.5: Formulario, validación y errores login}{2}{7} \\
+  \ganttbar[bar/.append style={fill=colAngela}]{E7.1, E7.2: Interfaz y vista pasos (texto/pictogramas)}{8}{11} \\
+  \ganttbar[bar/.append style={fill=colAngela}]{E7.5, E7.6: Vista pasos pendientes y persistencia estado}{12}{14} \\
+
+  % ================= CRISTINA (FRONTEND) =================
+  \ganttgroup{Cristina (Front-End)}{2}{6} \\
+  \ganttbar[bar/.append style={fill=colCristina}]{A6.2: Listado familiares y estudiantes disponibles}{2}{2} \\
+  \ganttbar[bar/.append style={fill=colCristina}]{F2.1, F2.3: Diseño e interacción selección de hijos}{4}{6} \\
+
+  % ================= KIRSTEN (FRONTEND) =================
+  \ganttgroup{Kirsten (Front-End)}{6}{7} \\
+  \ganttbar[bar/.append style={fill=colKirsten}]{F5.1, F5.3, F5.4: Interfaz agenda, días y mensaje vacío}{6}{7} \\
+  \ganttbar[bar/.append style={fill=colKirsten}]{A6.3: Selector de familiar y estudiante en asignación}{7}{7} \\
+
+  % ================= MINERVA (BACKEND / INTEGRACIÓN) =================
+  \ganttgroup{Minerva (Back-End e Integración)}{3}{12} \\
+  \ganttbar[bar/.append style={fill=colMinerva}]{F1.4, F1.6: Verificación credenciales y acceso familiar}{3}{5} \\
+  \ganttbar[bar/.append style={fill=colMinerva}]{F2.2, F2.4: Consulta hijos asociados y acceso perfil}{6}{7} \\
+  \ganttbar[bar/.append style={fill=colMinerva}]{F1.7, F2.5: Integración Front--Back Login y Selección hijos}{8}{10} \\
+  \ganttbar[bar/.append style={fill=colMinerva}]{F5.2, F5.5, F5.6: API agenda hijo e integración final}{10}{12} \\
+
+  % ================= DANIEL (BACKEND / INTEGRACIÓN) =================
+  \ganttgroup{Daniel (Back-End e Integración)}{3}{21} \\
+  \ganttbar[bar/.append style={fill=colDaniel}]{A6.4--A6.6: Validación, no duplicidad y guardado relación}{3}{7} \\
+  \ganttbar[bar/.append style={fill=colDaniel}]{E7.3, E7.4: API marcar y actualizar pasos completados}{8}{11} \\
+  \ganttbar[bar/.append style={fill=colDaniel}]{E7.7, A6.7: Integración Front--Back Pasos y Asignación}{12}{21} \\
+
+  \ganttmilestone[milestone/.append style={fill=rojoFallo, draw=rojoFallo!70!black}]{Cierre Iteración 2}{21}
+\end{ganttchart}%
+}
+\caption{Iteración 2: cronograma real desglosado por integrante y sprints semanales (jueves a jueves).}
+\label{fig:gantt-it2-integrantes}
+\end{figure}
+
+\vspace{0.2cm}
+\begin{table}[H]
+\centering
+\small
+\rowcolors{2}{azulclaro!25}{white}
+\begin{tabularx}{\textwidth}{l l X}
+\rowcolor{azulPastelApagado}
+\textbf{\color{white}Integrante} & \textbf{\color{white}Rol / Historias} & \textbf{\color{white}Análisis de ejecución y desviaciones} \\
+\textbf{Ángela} & Front-End (\texttt{HU-F1, E7, A6}) & Carga sostenida durante los Sprints 1 y 2. Completó los diseños iniciales el día 1 y cerró las vistas de pasos de actividad el 25/11, dejando el bloque de frontend listo antes del Sprint 3. \\
+\textbf{Cristina} & Front-End (\texttt{HU-F2, A6}) & Ejecución puntual y en plazo durante el Sprint 1 (13/11 al 17/11), desbloqueando la selección de hijos para su integración temprana. \\
+\textbf{Kirsten} & Front-End (\texttt{HU-F5, A6}) & Concentró el diseño de la agenda del estudiante y el selector de asignación entre el 17/11 y el 18/11, adelantando la entrega prevista de \texttt{HU-F5}. \\
+\textbf{Minerva} & Back-End (\texttt{HU-F1, F2, F5}) & Absorbió toda la lógica e integración del perfil \textit{Familia} entre los Sprints 1 y 2, cerrando las tres historias el 23/11 sin arrastrar trabajo al Sprint 3. \\
+\textbf{Daniel} & Back-End (\texttt{HU-E7, A6}) & Desarrolló la lógica backend en los Sprints 1--2, pero las tareas de integración (\texttt{E7.7} y \texttt{A6.7}) se extendieron durante todo el Sprint 3 hasta el 02/12 debido a dependencias con las vistas de pasos y validación cruzada. \\
+\end{tabularx}
+\caption{Reparto real de carga y análisis por integrante en la Iteración 2.}
+\label{tab:carga-integrantes-it2}
+\end{table}
+
+% =====================================================================
+% 2. PLANIFICADO FRENTE A REALIDAD (MISMO ESTILO QUE ITERACIÓN 1)
+% =====================================================================
+\subsection{Iteración 2: Planificado frente a Realidad}
+
+En cada fila, la \textbf{barra gris ancha} muestra lo previsto en el plan inicial de la Iteración 2 y la \textbf{barra fina de color} refleja la ejecución real registrada por el equipo entre el 12 de noviembre y el 2 de diciembre de 2026.
+
+\begin{center}
+\small
+\cajita{grisPlan}~Planificado \quad
+\cajita{verdeOk}~Completado en plazo / adelantado \quad
+\cajita{ambarParcial}~Completado con retraso \quad
+\cajita{rojoFallo}~No completado (pasa a Iteración 3)
+\end{center}
+
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{ganttchart}[
+    hgrid, vgrid,
+    x unit=0.6cm,
+    y unit title=0.65cm,
+    y unit chart=0.62cm,
+    title height=1,
+    title/.style={fill=azulPastelApagado, draw=azulPastelApagado!70!black},
+    title label font=\bfseries\small\color{white},
+    title label node/.append style={text=white},
+    bar label font=\footnotesize\color{textoOscuro},
+    group label font=\footnotesize\bfseries\color{textoOscuro},
+    group/.append style={fill=grupoSuave, draw=grupoSuave!85!black},
+    group right peak width=0.2,
+    group left peak width=0.2,
+    milestone/.append style={fill=rojoFallo, draw=rojoFallo!70!black}
+]{1}{21}
+  \gantttitle{Noviembre 2026}{19}
+  \gantttitle{Dic.}{2} \\
+  \gantttitlelist{12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,1,2}{1} \\
+
+  % ================= FRONT-END =================
+  \ganttgroup{Front-End}{1}{21} \\
+  \planreal{Inicios de sesión (profesor, estudiante) + Familia (HU-F1)}{1}{5}{1}{7}{ambarParcial}
+  \planreal{Interfaz de crear actividad y asignar}{6}{8}{6}{21}{ambarParcial}
+  \planreal{Vista de actividad y pasos (HU-E7)}{9}{10}{8}{14}{ambarParcial}
+  \planreal{Interfaz de agenda y selección hijos (HU-F2, HU-F5)}{11}{14}{4}{7}{verdeOk}
+  \planreal{Creación de usuarios y grupos}{15}{15}{15}{21}{ambarParcial}
+  \planreal{Asignación estudiante-profesor y grupos}{16}{16}{16}{21}{ambarParcial}
+  \planreal{Asignación estudiante-familiar (HU-A6)}{17}{17}{1}{7}{verdeOk}
+  \planreal{Integración Front--Back}{18}{21}{7}{21}{ambarParcial}
+
+  % ================= BACK-END =================
+  \ganttgroup{Back-End}{1}{21} \\
+  \planreal{API de login familiar (HU-F1)}{1}{2}{3}{5}{ambarParcial}
+  \planreal{API de estudiantes asociados y agenda (HU-F2, HU-F5)}{3}{4}{6}{11}{ambarParcial}
+  \planreal{API de completación de actividad y pasos (HU-E7)}{5}{8}{8}{11}{ambarParcial}
+  \planreal{Apoyo al Frontend / API asignación familiar (HU-A6)}{9}{11}{3}{7}{verdeOk}
+  \planreal{Testeo de funcionalidades}{12}{13}{10}{14}{verdeOk}
+  \planreal{Integración Front--Back (bloque Familia)}{14}{15}{7}{12}{verdeOk}
+  \planreal{Apoyo al Frontend (vistas pendientes)}{16}{17}{16}{21}{ambarParcial}
+  \planreal{Integración Front--Back (Pasos y Asignación)}{18}{19}{12}{21}{ambarParcial}
+  \planreal{Testeo de funcionalidades (cierre)}{20}{21}{20}{21}{ambarParcial}
+
+  \ganttmilestone[milestone/.append style={fill=rojoFallo}]{Entrega Iteración 2}{21}
+\end{ganttchart}%
+}
+\caption{Iteración 2: planificado (gris) frente a realidad (color).}
+\label{fig:gantt-it2-real}
+\end{figure}
+
+\vspace{0.2cm}
+\begin{table}[H]
+\centering
+\small
+\rowcolors{2}{azulclaro!25}{white}
+\begin{tabularx}{\textwidth}{l X X}
+\rowcolor{azulPastelApagado}
+\textbf{\color{white}Área} & \textbf{\color{white}Qué ocurrió respecto al plan} & \textbf{\color{white}Causa principal} \\
+Frontend & Se completaron las vistas de Familia (\texttt{HU-F1, F2, F5}), pasos (\texttt{HU-E7}) y asignación familiar (\texttt{HU-A6}), pero quedaron sin cerrar las interfaces heredadas de creación de actividades, usuarios y grupos. & Priorización de las nuevas historias de usuario de la Iteración 2 frente a la deuda técnica arrastrada de la Iteración 1. \\
+Backend & Las APIs del perfil Familia y la asignación familiar se cerraron antes o en plazo, pero las integraciones finales de pasos y asignaciones (\texttt{E7.7, A6.7}) se alargaron hasta el cierre. & Dependencia secuencial con las vistas de pasos y acumulación de las integraciones finales en los últimos días de la iteración. \\
+Transversal & La integración Front--Back se ejecutó de forma escalonada (del 18/11 al 02/12) en lugar de concentrarse solo en dos bloques fijos. & Entrega asíncrona de pantallas entre los miembros de frontend y backend durante los tres sprints semanales. \\
+\end{tabularx}
+\caption{Resumen de desviaciones de la Iteración 2.}
+\label{tab:desviaciones-it2}
+\end{table}

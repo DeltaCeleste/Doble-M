@@ -1,0 +1,51 @@
+\section{Auditoría del Plan de Accesibilidad (Iteración 2)}
+
+\subsection{Contexto y Evolución del Plan de Accesibilidad}
+Al inicio del desarrollo se definió un plan de accesibilidad tomando como referencia las directrices \textbf{WCAG 2.1 (nivel AA)}, las pautas de \textbf{Lectura Fácil} y los pictogramas de \textbf{ARASAAC}, con el objetivo de garantizar una interfaz sencilla y comprensible para el alumnado con discapacidad intelectual y personas con baja visión.
+
+Durante la ejecución de la \textbf{Iteración 2}, la aplicación de estas pautas sobre las interfaces reales ha puesto de manifiesto la necesidad de adaptar determinados criterios técnicos al contexto de uso de cada perfil (alumnado, familias y profesorado/administración), entendiendo la accesibilidad como un proceso iterativo de mejora continua y no como una mera comprobación final.
+
+\subsection{Medidas y Decisiones Aplicadas en el Desarrollo}
+A lo largo de los sprints de esta iteración se han implementado y verificado las siguientes medidas de diseño y desarrollo accesible:
+
+\begin{itemize}
+    \item \textbf{Estructura y simplicidad cognitiva:} Se ha reducido el número de elementos interactivos por pantalla, eliminando componentes innecesarios y organizando la información en bloques visuales claramente diferenciados con acciones directas e identificables.
+    \item \textbf{Tipografía y jerarquía visual:} Se ha adoptado la fuente \textbf{Atkinson Hyperlegible}, diseñada específicamente para maximizar la legibilidad en personas con baja visión, combinada con una jerarquía clara entre encabezados, instrucciones y botones. \textit{Observación detectada:} algunos tamaños definidos mediante unidades adaptativas no garantizan siempre alcanzar el umbral mínimo de $18\text{px}$ fijado inicialmente, por lo que requieren revisión.
+    \item \textbf{Contraste y uso no exclusivo del color:} Se ha empleado una paleta de tonos suaves verificada mediante herramientas de contraste para asegurar el ratio mínimo de $4{,}5:1$ (WCAG AA). Asimismo, los estados críticos (como confirmaciones y errores en formularios) combinan siempre el código cromático con iconografía y texto descriptivo.
+    \item \textbf{Adaptación del criterio iconográfico (ARASAAC y emojis):} Frente al planteamiento inicial de usar pictogramas de ARASAAC en todos los controles, se comprobó que determinados conceptos de navegación no cuentan con un pictograma cuya relación visual sea evidente para el alumno, generando confusión cognitiva. Por ello, se ha optado por emplear \textbf{emojis o iconos sencillos de alta reconocibilidad} como apoyo visual complementario, acompañados siempre de texto en Lectura Fácil y sin sustituir nunca la información textual.
+    \item \textbf{Semántica HTML y áreas táctiles (\textit{Touch Targets}):} Se ha respetado la estructura semántica mediante etiquetas nativas (\texttt{<label>} asociado a cada \texttt{<input>}, \texttt{<button>} para acciones, \texttt{<a>} para navegación y jerarquía de encabezados), incorporando indicadores visibles de foco (\texttt{:focus}). En cuanto a dimensiones táctiles, los selectores y botones de los formularios alcanzan una altura mínima de $52\text{px}$, superando el requisito inicial de $44 \times 44\text{px}$.
+\end{itemize}
+
+\subsection{Herramientas, Pruebas Ejecutadas y Hallazgos Detectados}
+La auditoría realizada por la Gestora de Accesibilidad combinó el análisis automatizado de código DOM (mediante las extensiones \textbf{WAVE} y \textbf{axe DevTools} para detectar errores de etiquetas, atributos \texttt{alt} y contraste) con pruebas manuales de experiencia de usuario:
+
+\begin{table}[H]
+\centering
+\small
+\rowcolors{2}{white}{azulclaro!30}
+\begin{tabularx}{\textwidth}{l X c X}
+\toprule
+\rowcolor{azulPastelApagado}
+\textbf{\color{white}Dimensión Auditada} & \textbf{\color{white}Método / Herramienta} & \textbf{\color{white}Estado} & \textbf{\color{white}Hallazgos y Observaciones Detectadas} \\
+\midrule
+\textbf{Semántica y Etiquetado} & WAVE / axe DevTools (Full Page Scan) & \textcolor{verdeOk}{\faCheckCircle\ Conforme} & Formularios correctamente asociados con \texttt{<label>}, jerarquía de encabezados válida y atributos \texttt{alt} revisados. \\
+\textbf{Contraste Cromático} & WebAIM Contrast Checker / WAVE & \textcolor{verdeOk}{\faCheckCircle\ Conforme} & Las combinaciones de texto y fondo superan el ratio $4{,}5:1$ (WCAG AA); estados acompañados de texto e icono. \\
+\textbf{Áreas Táctiles} & Inspección CSS (DevTools) & \textcolor{verdeOk}{\faCheckCircle\ Superado} & Botones y desplegables implementados con altura mínima de $52\text{px}$ (superior al umbral de $44\text{px}$). \\
+\textbf{Tamaño Tipográfico} & Inspección CSS / Revisión visual & \textcolor{ambarParcial}{\faExclamationTriangle\ Parcial} & Uso correcto de \textit{Atkinson Hyperlegible}, pero algunos valores adaptativos quedan por debajo de $18\text{px}$. \\
+\textbf{Navegación por Teclado} & Prueba manual (\texttt{Tab} / \texttt{Enter}) & \textcolor{ambarParcial}{\faExclamationTriangle\ Parcial} & Existen indicadores \texttt{:focus} visibles, pero falta auditar el recorrido secuencial completo sin ratón en todas las vistas. \\
+\textbf{Ampliación (Zoom 200\%)} & Prueba manual en navegador & \textcolor{rojoFallo}{\faTimesCircle\ Incidencia} & En las vistas de \textit{Agenda} y \textit{Detalle de actividad}, parte del texto queda cortado u oculto al ampliar al $200\%$. \\
+\bottomrule
+\end{tabularx}
+\caption{Resumen de resultados de la auditoría de accesibilidad en la Iteración 2.}
+\label{tab:auditoria-accesibilidad-it2}
+\end{table}
+
+\subsection{Aspectos Pendientes y Plan de Mejora para la Iteración 3}
+A partir de las incidencias detectadas en las revisiones manuales y automatizadas, se establecen las siguientes acciones correctivas y evolutivas para la \textbf{Iteración 3}:
+
+\begin{enumerate}
+    \item \textbf{Corrección del comportamiento ante Zoom al 200\%:} Revisar las alturas fijas, los espaciados, las unidades adaptativas y el comportamiento del contenedor en las pantallas de agenda y detalle de actividad para evitar el recorte o solapamiento de textos al ampliar la vista.
+    \item \textbf{Verificación integral de navegación por teclado y estados activos:} Auditar el orden de tabulación completo en todas las interfaces y comprobar que los elementos seleccionados se distinguen mediante indicadores visuales explícitos (bordes, iconos o cambios de forma) y no únicamente por color.
+    \item \textbf{Auditoría de claridad iconográfica:} Revisar que todos los emojis e iconos incorporados aporten significado inequívoco como refuerzo visual y nunca actúen como único canal de información.
+    \item \textbf{Segmentación de criterios por perfil de usuario:} Aplicar el \textit{Manual de Accesibilidad} reestructurado diferenciando las reglas estrictas del perfil \textbf{Estudiante} (como la ausencia de \textit{scroll} vertical/horizontal y el apoyo visual intensivo) frente a las vistas de \textbf{Profesorado y Administración}, donde formularios y listados extensos requieren criterios adaptados a su contexto de gestión.
+\end{enumerate}

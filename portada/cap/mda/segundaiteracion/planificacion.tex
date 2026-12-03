@@ -1,0 +1,140 @@
+\section{Planificación de la Iteración 2}
+
+\subsection{Objetivos de la Iteración}
+El objetivo de esta segunda iteración es ampliar las funcionalidades de la aplicación, incorporando el acceso del perfil \textit{Familia}, la selección de sus hijos asociados y la consulta de sus agendas diarias, así como la posibilidad de que los estudiantes marquen los pasos completados de sus actividades y que el administrador vincule familiares a los estudiantes.
+
+De forma paralela, se incorporan las historias de usuario pendientes de la primera iteración (relacionadas con el inicio de sesión de profesorado y alumnado, la creación y asignación de actividades y la gestión de usuarios y grupos), con el propósito de consolidar un producto funcional completo.
+
+\subsection{Listado Inicial de Historias de Usuario (Iteración 2)}
+A continuación se detallan las nuevas Historias de Usuario (\textsf{HU}) planificadas para la Iteración 2, junto con el ajuste de su estimación tras el análisis técnico inicial:
+
+\begin{table}[H]
+\centering
+\small
+\rowcolors{2}{white}{azulclaro!30}
+\begin{tabularx}{\textwidth}{l X c}
+\toprule
+\rowcolor{azulPastelApagado}
+\textbf{\color{white}Identificador} & \textbf{\color{white}Título de la Historia de Usuario} & \textbf{\color{white}Estimación (PH)} \\
+\midrule
+\textbf{HU-F1} & Inicio de sesión del perfil Familia. & $3 \rightarrow 4$ \\
+\textbf{HU-F2} & Seleccionar un hijo para acceder a su perfil (Familia). & $1 \rightarrow 2$ \\
+\textbf{HU-F5} & Consultar la agenda de un hijo (Familia). & $2 \rightarrow 3$ \\
+\textbf{HU-E7} & Marcar los pasos completados de una actividad (Estudiante). & $2 \rightarrow 3$ \\
+\textbf{HU-A6} & Asignar un familiar a un estudiante (Administrador). & $2 \rightarrow 3$ \\
+\bottomrule
+\end{tabularx}
+\caption{Nuevas Historias de Usuario incorporadas en la Iteración 2.}
+\label{tab:hu-nuevas-it2}
+\end{table}
+
+Asimismo, se arrastran desde la Iteración 1 las siguientes historias pendientes de cierre:
+
+\begin{table}[H]
+\centering
+\small
+\rowcolors{2}{white}{azulclaro!30}
+\begin{tabularx}{\textwidth}{l X c | l X c}
+\toprule
+\rowcolor{azulPastelApagado}
+\textbf{\color{white}ID} & \textbf{\color{white}Historia de Usuario} & \textbf{\color{white}PH} & \textbf{\color{white}ID} & \textbf{\color{white}Historia de Usuario} & \textbf{\color{white}PH} \\
+\midrule
+\textbf{HU-P1} & Inicio de sesión del Profesor & 3 & \textbf{HU-E3} & Consultar información de actividad & 3 \\
+\textbf{HU-P2} & Consultar actividades y detalles & 2 & \textbf{HU-E4} & Consultar agenda semanal (Estudiante) & 3 \\
+\textbf{HU-P3} & Crear actividades (Profesor) & 5 & \textbf{HU-A1} & Crear usuario estudiante (Admin) & 2 \\
+\textbf{HU-P6} & Asignar actividad (Profesor) & 3 & \textbf{HU-A2} & Crear profesor y familiares (Admin) & 1 \\
+\textbf{HU-E1} & Inicio de sesión Estudiante & 3 & \textbf{HU-A4} & Asignar usuarios a grupos (Admin) & 1 \\
+\textbf{HU-E2} & Consultar agenda diaria Estudiante & 3 & \textbf{HU-A5} & Asignar profesor a alumno (Admin) & 2 \\
+\bottomrule
+\end{tabularx}
+\caption{Historias de Usuario heredadas de la Iteración 1.}
+\label{tab:hu-heredadas-it2}
+\end{table}
+
+\subsection{Descomposición en Tareas de Desarrollo y Estimaciones}
+La unidad de estimación representa la fracción de día ideal dedicada a cada subtarea (por ejemplo, $1/4$ equivale a un cuarto de jornada ideal):
+
+% --- HU-F1 ---
+\begin{table}[H]
+\centering
+\small
+\rowcolors{2}{white}{azulclaro!30}
+\begin{tabularx}{\textwidth}{l X c l c c l}
+\toprule
+\rowcolor{verdeApagado}
+\multicolumn{7}{l}{\textbf{\color{textoOscuro}HU-F1: Inicio de sesión Familia }} \\
+\midrule
+\textbf{ID} & \textbf{Título de la tarea} & \textbf{Est.} & \textbf{Resp.} & \textbf{Inicio} & \textbf{Fin} & \textbf{Dep.} \\
+\midrule
+F1.1 & Diseñar interfaz de inicio de sesión para familiares. & 1/2 & Ángela & 12/11 & 12/11 & -- \\
+F1.2 & Crear formulario con usuario y contraseña. & 1/2 & Ángela & 13/11 & 14/11 & F1.1 \\
+F1.3 & Implementar validación de campos obligatorios. & 1/2 & Ángela & 16/11 & 17/11 & F1.2 \\
+F1.4 & Comprobar credenciales del familiar en servidor. & 3/4 & Minerva & 14/11 & 15/11 & -- \\
+F1.5 & Mostrar mensaje de error ante credenciales incorrectas. & 1/4 & Ángela & 18/11 & 18/11 & F1.4 \\
+F1.6 & Permitir acceso cuando las credenciales sean válidas. & 1/2 & Minerva & 15/11 & 16/11 & -- \\
+F1.7 & Integrar Front-End y Back-End. & 1 & Minerva & 19/11 & 21/11 & F1.2--F1.6 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% --- HU-F2 y HU-F5 ---
+\begin{table}[H]
+\centering
+\small
+\rowcolors{2}{white}{azulclaro!30}
+\begin{tabularx}{\textwidth}{l X c l c c l}
+\toprule
+\rowcolor{verdeApagado}
+\multicolumn{7}{l}{\textbf{\color{textoOscuro}HU-F2: Selección de hijo  \quad y \quad HU-F5: Agenda de un hijo}} \\
+\midrule
+\textbf{ID} & \textbf{Título de la tarea} & \textbf{Est.} & \textbf{Resp.} & \textbf{Inicio} & \textbf{Fin} & \textbf{Dep.} \\
+\midrule
+F2.1 & Diseñar interfaz de selección de hijos. & 1/4 & Cristina & 15/11 & 15/11 & -- \\
+F2.2 & Consultar hijos asociados al familiar autenticado. & 1/4 & Minerva & 17/11 & 17/11 & -- \\
+F2.3 & Permitir seleccionar uno de los hijos disponibles. & 1/4 & Cristina & 17/11 & 17/11 & F2.1, F2.2 \\
+F2.4 & Acceder al perfil del hijo seleccionado. & 1/4 & Minerva & 17/11 & 18/11 & -- \\
+F2.5 & Integrar Front-End y Back-End (HU-F2). & 1 & Minerva & 18/11 & 19/11 & F2.1--F2.4 \\
+\midrule
+F5.1 & Diseñar interfaz de consulta de agenda del estudiante. & 1/2 & Kirsten & 17/11 & 18/11 & -- \\
+F5.2 & Mostrar actividades programadas para el estudiante. & 1/2 & Minerva & 21/11 & 22/11 & -- \\
+F5.3 & Permitir navegar entre los distintos días. & 1/2 & Kirsten & 17/11 & 17/11 & -- \\
+F5.4 & Mostrar mensaje cuando no existan actividades. & 1/4 & Kirsten & 18/11 & 18/11 & -- \\
+F5.5 & Verificar correspondencia entre agenda y estudiante. & 1/4 & Minerva & 21/11 & 21/11 & -- \\
+F5.6 & Integrar Front-End y Back-End (HU-F5). & 1 & Minerva & 22/11 & 23/11 & F5.1--F5.5 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% --- HU-E7 y HU-A6 ---
+\begin{table}[H]
+\centering
+\small
+\rowcolors{2}{white}{azulclaro!30}
+\begin{tabularx}{\textwidth}{l X c l c c l}
+\toprule
+\rowcolor{verdeApagado}
+\multicolumn{7}{l}{\textbf{\color{textoOscuro}HU-E7: Completar pasos  \quad y \quad HU-A6: Asignar familiar }} \\
+\midrule
+\textbf{ID} & \textbf{Título de la tarea} & \textbf{Est.} & \textbf{Resp.} & \textbf{Inicio} & \textbf{Fin} & \textbf{Dep.} \\
+\midrule
+E7.1 & Diseñar interfaz para mostrar pasos de actividad. & 1/4 & Ángela & 19/11 & 19/11 & -- \\
+E7.2 & Mostrar pasos mediante texto o pictogramas. & 1/4 & Ángela & 20/11 & 22/11 & E7.1 \\
+E7.3 & API para marcar pasos conforme se realizan. & 1/2 & Daniel & 19/11 & 20/11 & -- \\
+E7.4 & Actualizar estado de los pasos completados en BD. & 1/2 & Daniel & 21/11 & 22/11 & -- \\
+E7.5 & Mostrar pasos pendientes de realizar. & 1/4 & Ángela & 23/11 & 24/11 & E7.4 \\
+E7.6 & Comprobar persistencia del estado de los pasos. & 1/4 & Ángela & 24/11 & 25/11 & E7.4, E7.5 \\
+E7.7 & Integrar Front-End y Back-End (HU-E7). & 1 & Daniel & 23/11 & 02/12 & E7.1--E7.6 \\
+\midrule
+A6.1 & Diseñar interfaz de asignación familiar--estudiante. & 1/4 & Ángela & 12/11 & 12/11 & -- \\
+A6.2 & Listar familiares y estudiantes disponibles. & 1/2 & Cristina & 13/11 & 13/11 & A6.1 \\
+A6.3 & Permitir seleccionar familiar y estudiante. & 1/4 & Kirsten & 18/11 & 18/11 & -- \\
+A6.4 & Validar existencia de familiar y estudiante en BD. & 1/4 & Daniel & 14/11 & 15/11 & -- \\
+A6.5 & Evitar duplicidad de asignaciones existentes. & 1/4 & Daniel & 15/11 & 16/11 & -- \\
+A6.6 & Guardar relación familiar--estudiante en BD. & 1/2 & Daniel & 17/11 & 18/11 & -- \\
+A6.7 & Integrar Front-End y Back-End (HU-A6). & 1 & Daniel & 23/11 & 02/12 & A6.1--A6.6 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Capacidad y Carga de Trabajo Inicial}
+Para esta iteración se estableció una dedicación estimada del $30\%$ del tiempo por integrante ($6\text{ días ideales}$ por desarrollador). El equipo de Back-End (Daniel y Minerva) asumió un número más acotado de tareas propias para reservar capacidad de supervisión, resolución de bloqueos e integración completa con el equipo de Front-End.

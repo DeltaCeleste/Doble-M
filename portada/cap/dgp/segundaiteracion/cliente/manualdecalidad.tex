@@ -1,0 +1,51 @@
+\section{Manual de Calidad (Versión Revisada)}
+
+\subsection{Control de Cambios y Reestructuración del Alcance}
+En la presente iteración se ha procedido a revisar y depurar el alcance del Manual de Calidad respecto a su versión anterior. Concretamente, \textbf{se han eliminado las métricas, criterios y procedimientos específicos de accesibilidad cognitiva y visual} (tales como el cumplimiento de niveles WCAG 2.1, ratios de contraste, iconografía ARASAAC, áreas táctiles mínimas y pruebas de emulación de accesibilidad).
+
+Esta modificación responde a una delimitación estricta de responsabilidades entre los planes del proyecto: dichos aspectos pertenecen al ámbito de actuación de la \textbf{Gestora de Accesibilidad} y se encuentran regulados de forma independiente en el \textit{Manual de Accesibilidad}. De este modo, el Manual de Calidad concentra exclusivamente los estándares técnicos del código fuente, la validación funcional del software, la trazabilidad documental en \LaTeX{} y el control del desempeño del equipo.
+
+\subsection{Objeto y Alcance del Manual de Calidad}
+El presente Manual de Calidad establece los principios, metodologías, métricas y controles que garantizan la calidad técnica del producto final y de la documentación generada durante el desarrollo de la aplicación web \textbf{Doble Agenda}. 
+
+Este plan se aplica de forma continua e integrada a lo largo del ciclo de vida del proyecto (desarrollado bajo la metodología Scrum) y abarca la verificación funcional de los requisitos, los estándares de programación, la trazabilidad documental en \LaTeX{} y el control del trabajo en equipo según las pautas fijadas en el Manual de Coordinación.
+
+\subsection{Criterios y Dimensiones Objetivas de Calidad}
+
+Para asegurar que las entregas cumplan con los estándares exigidos por el equipo y el cliente, se definen métricas objetivas de obligado cumplimiento evaluadas en cada iteración:
+
+\subsubsection{Dimensiones de Calidad para la Documentación (\LaTeX)}
+Siguiendo los estándares fijados en la Sección 3.6 del Manual de Coordinación, la documentación debe cumplir con los siguientes criterios:
+\begin{itemize}
+    \item \textbf{Compilación y Formato Corporativo (100\%):} Todos los documentos deben compilar sin errores ni advertencias graves en \LaTeX{}, incorporando la portada oficial, encabezados y pies de página corporativos con el logotipo de DobleM y la paleta de colores institucional (\texttt{verdeApagado} y \texttt{azulPastelApagado}).
+    \item \textbf{Trazabilidad de Requisitos (100\%):} Toda funcionalidad o boceto descrito debe estar explícitamente vinculado a sus códigos de requisitos funcionales (\textsf{RF}), no funcionales (\textsf{RNF}) o de información (\textsf{RI}).
+    \item \textbf{Calidad Ortográfica y Terminológica:} Ausencia total de errores ortográficos, garantizando una redacción técnica clara, coherente y precisa en español.
+\end{itemize}
+
+\subsubsection{Dimensiones de Calidad para el Código Fuente}
+Para el software desarrollado en la arquitectura MVC (PHP, Twig, JavaScript, HTML, CSS y MySQL) bajo Docker, se aplican los estándares definidos en la Sección 3.7:
+\begin{itemize}
+    \item \textbf{Estándares de Nomenclatura (100\%):} Cumplimiento estricto del formato \texttt{camelCase} para variables y funciones, \texttt{PascalCase} para clases y \texttt{UPPER\_SNAKE\_CASE} para constantes. Los identificadores deben escribirse en inglés y los comentarios explicativos en español.
+    \item \textbf{Modularidad y Tamaño de Funciones:} Ninguna función o método del backend o frontend superará las 50 líneas de código para garantizar su mantenibilidad.
+    \item \textbf{Reutilización y Duplicación ($<$5\%):} La duplicación del código fuente se mantendrá por debajo del 5\% mediante la modularización de componentes en Twig y funciones globales en PHP/JavaScript.
+    \item \textbf{Integridad de la Rama Principal (\texttt{main}):} El código subido a la rama principal del repositorio GitHub debe estar libre de errores sintácticos y permitir el flujo de usuario completo sin fallos en tiempo de ejecución.
+\end{itemize}
+
+\subsection{Procedimientos de Control de Calidad durante el Desarrollo}
+
+La supervisión de la calidad no es una etapa final aislada, sino una responsabilidad continua coordinada por la \textbf{Gestora de Calidad} (Minerva Cebrián Marín) y respaldada por todo el equipo mediante las siguientes acciones:
+
+\begin{enumerate}
+    \item \textbf{Seguimiento del Tablero Jira:} Verificación del estado real de las historias de usuario y tareas. Ninguna tarea se dará por ``Finalizada'' si no ha superado las comprobaciones de código y documentación correspondientes.
+    \item \textbf{Revisiones Cruzadas (\textit{Peer Review}):} Antes de fusionar solicitudes de extracción (\textit{pull requests}) en GitHub o dar por cerrado un capítulo del documento, se realizará la revisión previa del código o texto por parte de un integrante diferente al autor.
+    \item \textbf{Pruebas Funcionales y de Integración:} Validación sistemática de los flujos completos entre la interfaz (Front-End), los controladores de la API (Back-End) y la base de datos antes de cerrar cada historia de usuario.
+    \item \textbf{Gestión y Corrección de Incidencias:} Todo fallo técnico, inconsistencia documental o desviación en los requisitos detectada se registrará formalmente como una incidencia en Jira, asignándole una prioridad para su resolución inmediata dentro de la iteración en curso.
+\end{enumerate}
+
+\subsection{Medición del Desempeño y Control de Calidad Interno}
+Para asegurar la cohesión del equipo y el cumplimiento de los compromisos adquiridos en el Plan de Dirección, la calidad del trabajo colectivo se auditará bajo los siguientes indicadores:
+\begin{itemize}
+    \item \textbf{Tasa de Cumplimiento de Tareas ($\ge 85\%$):} Finalización dentro de los plazos estipulados en cada sprint de la planificación.
+    \item \textbf{Trazabilidad del Esfuerzo:} Registro individual de horas dedicadas en la herramienta común con un margen de desviación máximo del $15\%$ respecto a lo estimado.
+    \item \textbf{Gestión de Estados:} Modificación en tiempo real del estado, fecha de inicio y finalización de cada tarea asignada en Jira.
+\end{itemize}

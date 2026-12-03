@@ -1,0 +1,62 @@
+\section{Informes de Reuniones}
+
+\subsection{Reunión de Revisión del Sprint (Sprint Review — Iteración 2)}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\rowcolors{2}{white}{azulclaro!30}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.6cm} X}
+\toprule
+\rowcolor{azulPastelApagado}
+\textbf{\color{white}Campo} & \textbf{\color{white}Detalle de la Sesión} \\
+\midrule
+\textbf{Fecha y participantes} & 17/11/2026 (Revisión intermedia con el cliente) y 02/12/2026 (Cierre de Iteración 2). Asistencia del equipo completo y validación con el cliente. \\
+\textbf{Demostración del incremento} & Se presentó el estado actual del desarrollo y el funcionamiento integrado de los nuevos módulos: acceso e inicio de sesión del perfil \textit{Familia} (\textsf{HU-F1}), selección de hijos asociados (\textsf{HU-F2}), consulta de agenda diaria del hijo (\textsf{HU-F5}), vinculación familiar--estudiante en administración (\textsf{HU-A6}) y ejecución paso a paso de actividades del estudiante (\textsf{HU-E7}). \\
+\textbf{Decisiones sobre el alcance (Rechazo de \textsf{HU-E4})} & Tras evaluar la usabilidad y la carga cognitiva en el perfil de estudiante, \textbf{se acordó rechazar y descartar la historia \textsf{HU-E4} (Agenda semanal del estudiante)}. El formato de cuadrícula semanal introduce demasiadas columnas y densidad visual, contraviniendo las pautas de Lectura Fácil y simplicidad espacial establecidas para el alumnado PTVAL, por lo que se mantiene únicamente la vista de agenda diaria. \\
+\textbf{Reajuste de bocetos y textos} & A raíz del \textit{feedback} recibido, se rehicieron los bocetos de navegación del estudiante (incorporando la selección previa de clase y el acceso por pictogramas) y del panel de administración, reajustando los textos de error y etiquetas de interfaz para garantizar su claridad. \\
+\textbf{Feedback y mejoras de interfaz} & Se valoró positivamente la gestión de errores al introducir la contraseña por parte del estudiante. Además se propuso mantener el botón de inicio en la pantalla de tareas que inicialmente iba a eliminarse y utilizar pictogramas comunes para indicar el inicio y fin de las tareas. También se revisará la paleta de colores y se permitirá una personalización de la agenda para ir a días anteriores o posteriores dependiendo de la configuración del estudiante. \\
+\bottomrule
+\end{tabularx}
+\caption{Acta resumen de la Reunión de Revisión de la Iteración 2.}
+\label{tab:reunion-revision-it2}
+\end{table}
+
+\subsection{Reunión de Retrospectiva del Sprint (Sprint Retrospective — Iteración 2)}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.1}
+\rowcolors{2}{white}{azulclaro!30}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.4cm} X}
+\toprule
+\rowcolor{verdeApagado}
+\textbf{\color{textoOscuro}Dimensión Analizada} & \textbf{\color{textoOscuro}Conclusiones y Acuerdos del Equipo} \\
+\midrule
+\textbf{Qué ha funcionado bien} &
+\begin{itemize}[leftmargin=1.1em, itemsep=1pt, topsep=0pt, after=\vspace{-\baselineskip}]
+    \item La organización del equipo de Back-End y la centralización de las tareas de integración Front--Back han evitado bloqueos técnicos graves.
+    \item La separación entre el \textit{Manual de Calidad} y el \textit{Manual de Accesibilidad}, junto con el uso de \textit{checklists} en Jira, ha mejorado el control de los entregables.
+    \item La adaptación del criterio iconográfico (combinando ARASAAC con iconos/emojis claros y texto) ha resuelto ambigüedades detectadas en las pantallas.
+\end{itemize} \\
+\midrule
+\textbf{Qué debemos mejorar} &
+\begin{itemize}[leftmargin=1.1em, itemsep=1pt, topsep=0pt, after=\vspace{-\baselineskip}]
+    \item La comunicación interna y la proactividad en parte del equipo de Front-End, evitando retrasos en las entregas parciales y la dependencia de explicaciones repetitivas.
+    \item La estimación de tiempos en tareas de integración y sincronización de estados (\textsf{E7.5--E7.7}, \textsf{A6.7}), donde se superó el umbral del $15\%$ de desviación.
+    \item El comportamiento de algunas vistas al aplicar un zoom del $200\%$, donde ciertos textos quedaban recortados.
+\end{itemize} \\
+\midrule
+\textbf{Plan de acción (Iteración 3)} &
+\begin{itemize}[leftmargin=1.1em, itemsep=1pt, topsep=0pt, after=\vspace{-\baselineskip}]
+    \item \textbf{Seguimiento estricto:} Control periódico más frecuente sobre el avance del tablero Jira y revisión temprana de los documentos de planificación por parte de todos los miembros.
+    \item \textbf{Velocidad realista:} Reducción de la velocidad comprometida a $19\text{ PH}$ para garantizar el cierre completo de todas las historias seleccionadas.
+    \item \textbf{Bloque dedicado de integración y pruebas:} Reserva explícita de los últimos días de la Iteración 3 para integración continua y corrección del zoom al $200\%$.
+\end{itemize} \\
+\bottomrule
+\end{tabularx}
+\caption{Acta resumen de la Reunión de Retrospectiva de la Iteración 2.}
+\label{tab:reunion-retrospectiva-it2}
+\end{table}
