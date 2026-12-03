@@ -875,7 +875,8 @@
         
         $stmt = "SELECT id_actividad, hora_inicio, hora_fin, completada
                 FROM agenda.asignacion_actividad 
-                WHERE id_usuario = ? AND fecha=? AND principal=1;";
+                WHERE id_usuario = ? AND fecha=? AND principal=1
+                ORDER BY hora_inicio ASC;";
         $prepare = $conn->prepare($stmt);
         $prepare->bind_param("is", $userId, $date);
         $prepare->execute();

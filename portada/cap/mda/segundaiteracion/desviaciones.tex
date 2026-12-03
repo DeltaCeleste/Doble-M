@@ -22,7 +22,7 @@ De cara a la \textbf{Iteración 3} (3 semanas de duración, equivalente a $75\te
 Bajo el nuevo techo realista de $19\text{ PH}$, la planificación de la Tercera Iteración se rige por dos criterios:
 \begin{enumerate}
     \item \textbf{Priorización de historias bloqueantes y compromiso funcional:} Se incorporan aquellas historias no cerradas previamente que resultan esenciales para completar el ciclo de uso entre familia, profesorado y alumnado, dejando fuera de alcance la \textsf{HU-P4} para futuras evoluciones.
-    \item \textbf{Nuevos objetivos funcionales (Personalización de preferencias):} El eje central de la Iteración 3 es dotar al estudiante de capacidad para configurar sus preferencias visuales y de accesibilidad (\textsf{HU-E14}), permitiendo además que el profesorado consulte dicha configuración (\textsf{HU-P10}) y los participantes de cada actividad (\textsf{HU-P7}), y que la familia pueda crear actividades para sus hijos (\textsf{HU-F7}).
+    \item \textbf{Nuevos objetivos funcionales (Personalización de preferencias):} El eje central de la Iteración 3 es dotar al profesor y al familiar de capacidad para configurar sus preferencias visuales y de accesibilidad (\textsf{HU-F4 y HU-F10}). Además el profesorado podrá consultar los participantes de cada actividad (\textsf{HU-P7}) y  la familia pueda crear actividades para sus hijos (\textsf{HU-F7}).
 \end{enumerate}
 
 \subsection{Tarjetas de la HU (Tercera Iteración)}
@@ -84,15 +84,17 @@ Bajo el nuevo techo realista de $19\text{ PH}$, la planificación de la Tercera 
 \hline
 \rowcolor{azulclaro}
 \multicolumn{1}{|l|}{\textbf{Identificador:} HU-P10} & \multicolumn{2}{l|}{\textbf{Consultar preferencias (Profesor)}} \\ \hline
-\multicolumn{3}{|p{\dimexpr\textwidth-2\tabcolsep-2\arrayrulewidth}|}{\textbf{Descripción:} Como profesor/a, quiero consultar la información relevante de un estudiante para adaptar las actividades a sus necesidades y facilitar su participación y aprendizaje.} \\ \hline
+\multicolumn{3}{|p{\dimexpr\textwidth-2\tabcolsep-2\arrayrulewidth}|}{\textbf{Descripción:} Como profesor/a, quiero cambiar la configuración relevante de un estudiante para adaptar la agenda a  sus necesidades y facilitar su participación y aprendizaje. } \\ \hline
 \rowcolor{white}
 \textbf{Estimación: 3} & \textbf{Prioridad: 2} & \textbf{Entrega: 1} \\ \hline
 \multicolumn{3}{|p{\dimexpr\textwidth-2\tabcolsep-2\arrayrulewidth}|}{%
 \textbf{Pruebas de aceptación:}
 \begin{itemize}[leftmargin=1.5em, itemsep=2pt, topsep=3pt]
-    \item En caso de que exista el estudiante y esté relacionado con el profesor, el sistema muestra su configuración de preferencias.
-    \item En caso de que exista el estudiante pero no esté relacionado con el profesor, el sistema previene la acción y muestra el error correspondiente.
-    \item En caso de que no exista el estudiante, el sistema previene la acción y muestra un mensaje de error.
+    \item En caso de que exista el estudiante y esté relacionado con el profesor, el sistema muestra su configuración y permite su edición.
+    \item En caso de que exista el estudiante pero no esté relacionado con el profesor, el sistema previene la acción y muestra el error.
+    \item En caso de que no exista el estudiante, el sistema previene la acción y muestra el error.
+    \item En caso de que los datos nuevos de configuración sean correctos, el sistema registra la nueva configuración.
+    \item En caso de que los datos nuevos de configuración sean incorrectos, el sistema previene la acción.
 \end{itemize}
 } \\ \hline
 \multicolumn{3}{|p{\dimexpr\textwidth-2\tabcolsep-2\arrayrulewidth}|}{\textbf{Observaciones:} Conecta directamente con las opciones de accesibilidad configuradas en la \textsf{HU-E14}.} \\ \hline
@@ -109,14 +111,17 @@ Bajo el nuevo techo realista de $19\text{ PH}$, la planificación de la Tercera 
 \hline
 \rowcolor{azulclaro}
 \multicolumn{1}{|l|}{\textbf{Identificador:} HU-E14} & \multicolumn{2}{l|}{\textbf{Cambiar configuración de preferencias (Estudiante)}} \\ \hline
-\multicolumn{3}{|p{\dimexpr\textwidth-2\tabcolsep-2\arrayrulewidth}|}{\textbf{Descripción:} Como estudiante, quiero adaptar las preferencias de visualización de mi agenda a mis necesidades, para consultar las actividades de una forma que me resulte cómoda y comprensible.} \\ \hline
+\multicolumn{3}{|p{\dimexpr\textwidth-2\tabcolsep-2\arrayrulewidth}|}{\textbf{Descripción:} Como familia, quiero cambiar la configuración relevante de un hijo para adaptar la agenda a  sus necesidades y facilitar su participación y aprendizaje.} \\ \hline
 \rowcolor{white}
 \textbf{Estimación: 8} & \textbf{Prioridad: 2} & \textbf{Entrega: 1} \\ \hline
 \multicolumn{3}{|p{\dimexpr\textwidth-2\tabcolsep-2\arrayrulewidth}|}{%
 \textbf{Pruebas de aceptación:}
 \begin{itemize}[leftmargin=1.5em, itemsep=2pt, topsep=3pt]
-    \item En caso de que los datos introducidos sean correctos, el sistema asocia la nueva configuración al usuario y adapta la visualización de su interfaz.
-    \item En caso de que los datos introducidos no sean correctos, el sistema previene la acción y muestra un mensaje de error.
+    \item En caso de que exista el estudiante y esté relacionado con la familia profesor, el sistema previene la acción y muestra el error.
+    \item En caso de que exista el estudiante pero no esté relacionado con la familia, el sistema previene la acción y muestra el error.
+    \item En caso de que no exista el estudiante, el sistema previene la acción y muestra el error.
+    \item En caso de que los datos nuevos de configuración sean correctos, el sistema registra la nueva configuración.
+    \item En caso de que los datos nuevos de configuración sean incorrectos, el sistema previene la acción.
 \end{itemize}
 } \\ \hline
 \multicolumn{3}{|p{\dimexpr\textwidth-2\tabcolsep-2\arrayrulewidth}|}{\textbf{Observaciones:} Historia principal de la Iteración 3 (suma total comprometida: \textbf{18 PH} dentro de la velocidad ajustada de $19\text{ PH}$).} \\ \hline
