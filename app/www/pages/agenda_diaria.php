@@ -108,6 +108,7 @@ if ($currentUser['id'] != 0 && ($currentUser['rol'] == 'estudiante' || $currentU
         'previousDateUrl' => 'agenda_diaria.php?date=' . urlencode($previousDate) . $studentQueryParam,
         'nextDateUrl' => 'agenda_diaria.php?date=' . urlencode($nextDate) . $studentQueryParam,
         'studentId' => $studentId,
+        'url_inicio' => 'elige_clase.php'
     ];
 
     require_once dirname(__DIR__) . '/vendor/autoload.php';

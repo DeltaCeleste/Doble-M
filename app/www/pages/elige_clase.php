@@ -12,4 +12,5 @@ echo $twig->render('elige_clase.twig', [
     'currentUser'  => $currentUser,
     'groups'       => $groups,
     'textLoginUrl' => 'login_adultos.php',
+    'url_inicio' => 'elige_clase.php'
 ]);
