@@ -104,8 +104,7 @@ try {
     $pdo->exec("
         INSERT INTO formato_visual (tipo) VALUES
         ('pictograma'),
-        ('texto'),
-        ('mixto');
+        ('texto');
     ");
 
     echo "3. Descargando e insertando pictogramas de inicio de sesión (IDs 1 al 6)...\n";
@@ -208,8 +207,7 @@ try {
     $pdo->exec("
         INSERT INTO preferencia (id_preferencia, formato_visual, permite_vista_semanal, permitir_tiempo, paleta_color) VALUES
         (1, 'pictograma', 0, 0, 1),
-        (2, 'mixto',      1, 1, 2),
-        (3, 'texto',      1, 1, 1);
+        (2, 'texto',      1, 1, 1);
     ");
 
     $pdo->exec("
@@ -217,7 +215,7 @@ try {
         (5, 1),
         (6, 2),
         (7, 2),
-        (8, 3);
+        (8, 1);
     ");
 
     echo "6. Descargando pictogramas y creando las 22 actividades/pasos en Lectura Fácil...\n";

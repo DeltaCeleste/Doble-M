@@ -838,6 +838,7 @@
             $row['id_actividad'] = (int)$row['id_actividad'];
             $activities[] = $row;
         }
+        
 
         $prepare->close();
         disconnect($conn);
