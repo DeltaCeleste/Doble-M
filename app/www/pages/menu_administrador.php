@@ -18,5 +18,6 @@ $twigEnvironment = new \Twig\Environment($twigLoader);
 
 // Renderizar la plantilla principal del menú de administración
 echo $twigEnvironment->render('menu_administrador.twig', [
-    'currentUser' => $currentUser
+    'currentUser' => $currentUser,
+    'url_inicio' => 'elegir_calse.php'
 ]);
