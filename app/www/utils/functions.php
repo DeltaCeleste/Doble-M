@@ -1253,7 +1253,7 @@ function getStudentPasswordLength($studentId) {
     // Actividades ----------------------------------------------------------------------------------
     // HU-P3: Crear actividad (Profesor)
     // Crea una nueva actividad y devuelve su id_actividad (o false si falla)
-    function createActivity($activityName, $description, $image) {
+    function createActivity($activityName, $description, $image = null) {
         $conn = connect();
 
         $stmt = "INSERT INTO agenda.actividad (nombre_actividad, descripcion, img) VALUES (?, ?, ?);";
