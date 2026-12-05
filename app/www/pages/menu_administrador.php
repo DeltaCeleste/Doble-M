@@ -8,7 +8,7 @@ $currentUser = cargarSesion();
 
 // Verificar que el usuario tenga el rol de administrador antes de mostrar la vista
 if (!isset($currentUser['rol']) || $currentUser['rol'] !== 'administrador') {
-    header('Location: ../test.php');
+    header('Location: elige_clase.php');
     exit();
 }
 
@@ -19,5 +19,4 @@ $twigEnvironment = new \Twig\Environment($twigLoader);
 // Renderizar la plantilla principal del menú de administración
 echo $twigEnvironment->render('menu_administrador.twig', [
     'currentUser' => $currentUser,
-    'url_inicio' => 'elegir_calse.php'
 ]);
