@@ -793,7 +793,8 @@
         $stmt = "SELECT DISTINCT u.id_usuario, u.nombre_usuario 
                 FROM agenda.usuario u 
                 INNER JOIN agenda.asignacion_actividad aa ON u.id_usuario = aa.id_usuario 
-                WHERE aa.id_actividad = ? AND u.categoria_usuario = 'estudiante';";
+                WHERE aa.id_actividad = ? AND u.categoria_usuario = 'estudiante'
+                ORDER BY u.nombre_usuario ASC;";
         $prepare = $conn->prepare($stmt);
         $prepare->bind_param("i", $activityId);
         $prepare->execute();
@@ -810,7 +811,7 @@
 
         return $students;
     }
-
+    
     // Consulta las actividades asignadas a un estudiante en un intervalo de fechas (diario o semanal)
     function getStudentActivitiesByDateRange($userId, $startDate, $endDate) {
         $conn = connect();
