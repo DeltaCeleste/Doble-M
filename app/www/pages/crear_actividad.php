@@ -25,6 +25,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         ob_start();
         require dirname(__DIR__) . '/api/crear_actividad_profesor.php';
         $apiResponse = json_decode(ob_get_clean(), true);
+        header('Content-Type: text/html; charset=UTF-8');
 
         if (!empty($apiResponse['success']) && !empty($apiResponse['id_actividad'])) {
             $nuevoId = (int) $apiResponse['id_actividad'];
@@ -62,3 +63,5 @@ echo $twig->render('crear_actividad.twig', [
     'startTime'       => $hasError ? ($_POST['hora_inicio'] ?? '') : '',
     'endTime'         => $hasError ? ($_POST['hora_fin'] ?? '') : '',
 ]);
+
+?>
