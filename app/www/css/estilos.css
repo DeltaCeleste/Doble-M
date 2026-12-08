@@ -2420,3 +2420,240 @@ button:focus-visible,
 
 
 
+/* ==========================================================================
+   HU-P7 - CONSULTA DE ESTUDIANTES PARTICIPANTES
+   ========================================================================== */
+
+/* Contenedor principal de la pantalla */
+.participants-main {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: clamp(16px, 2.5dvh, 28px) clamp(18px, 4vw, 56px);
+}
+
+/* Contenido central */
+.participants-container {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Cabecera */
+.participants-header {
+    text-align: center;
+}
+
+.participants-header h1 {
+    font-size: clamp(1.7rem, 3.5dvh, 2.5rem);
+    color: var(--texto-oscuro);
+    line-height: 1.2;
+}
+
+/* Formulario de consulta */
+.activity-search-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    padding: 22px;
+    background-color: var(--azul-claro);
+    border: 2px solid var(--borde-suave);
+    border-radius: 18px;
+}
+
+/* El selector de actividad ocupa una fila completa */
+.form-field:has(#activity-id) {
+    grid-column: 1 / -1;
+}
+
+/* Campos del formulario */
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.form-field label {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--texto-oscuro);
+}
+
+.form-field input,
+.form-field select {
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    padding: 10px 12px;
+    border: 2px solid var(--borde-suave);
+    border-radius: 10px;
+    background-color: var(--blanco);
+    color: var(--texto-oscuro);
+    font-family: 'Atkinson Hyperlegible', sans-serif;
+    font-size: 1.125rem;
+    transition: border-width 0.15s ease;
+}
+
+/* Borde más grueso al seleccionar o entrar en un campo */
+.form-field input:focus,
+.form-field select:focus {
+    border-width: 4px;
+    outline: none;
+}
+
+/* Botón de consulta */
+#search-activity-button {
+    grid-column: 1 / -1;
+    min-height: 50px;
+    padding: 10px 20px;
+    background-color: var(--verde-apagado);
+    color: var(--texto-oscuro);
+    border: 2px solid var(--texto-oscuro);
+    border-radius: 12px;
+    font-family: 'Atkinson Hyperlegible', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* Borde más grueso al seleccionar el botón */
+#search-activity-button:focus {
+    border-width: 4px;
+}
+
+/* Secciones de estudiantes */
+.participants-results > section {
+    padding: 18px;
+    background-color: var(--azul-claro);
+    border: 2px solid var(--borde-suave);
+    border-radius: 18px;
+}
+
+.participants-results > section h2 {
+    margin-bottom: 14px;
+    font-size: 1.25rem;
+    line-height: 1.3;
+    color: var(--texto-oscuro);
+}
+
+/* Desplegables de estudiantes */
+.participants-container details {
+    background-color: var(--blanco);
+    border: 2px solid var(--borde-suave);
+    border-radius: 10px;
+    transition: border-width 0.15s ease;
+}
+
+/* Borde más grueso cuando el desplegable está abierto */
+.participants-container details[open] {
+    border-width: 4px;
+}
+
+.participants-container summary {
+    min-height: 48px;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: var(--texto-oscuro);
+    cursor: pointer;
+}
+
+.participants-container details ul {
+    padding: 12px 20px 12px 40px;
+}
+
+.participants-container details li {
+    padding: 6px 0;
+    font-size: 1.125rem;
+    line-height: 1.4;
+    color: var(--texto-oscuro);
+}
+
+/* Foco visible para todos los controles */
+.participants-container input:focus-visible,
+.participants-container select:focus-visible,
+.participants-container button:focus-visible,
+.participants-container summary:focus-visible {
+    outline: 4px solid var(--foco-accesible);
+    outline-offset: 3px;
+}
+
+/* Campos de hora en una misma fila */
+.time-fields-row {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+/* Mensajes informativos de la consulta de estudiantes */
+.mensaje-informativo {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    width: 100%;
+    padding: 14px 16px;
+    background-color: var(--azul-claro);
+    border: 2px solid var(--borde-suave);
+    border-radius: 12px;
+    color: var(--texto-oscuro);
+    font-size: 1.05rem;
+    line-height: 1.5;
+}
+
+.mensaje-informativo strong {
+    display: block;
+    margin-bottom: 4px;
+}
+
+.mensaje-informativo p {
+    margin: 0;
+}
+
+/* Aviso general amarillo pastel */
+.mensaje-aviso {
+    background-color: #FFF4CC;
+    border-color: #D6B66B;
+    color: #59451D;
+}
+
+.mensaje-informativo[hidden] {
+    display: none;
+}
+
+/* Ocultar únicamente el botón de la flecha inferior en HU-P7 */
+.app-pantalla:has(.pantalla-consultar-estudiantes) .barra-inferior .caja-icono {
+    display: none;
+}
+
+/* Adaptación a pantallas estrechas */
+@media (max-width: 600px) {
+    .participants-main {
+        padding: 14px;
+    }
+
+    .activity-search-form {
+        grid-template-columns: 1fr;
+        padding: 16px;
+    }
+
+    #search-activity-button {
+        grid-column: 1;
+    }
+
+    .participants-results > section {
+        padding: 14px;
+    }
+
+    .time-fields-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
