@@ -1,0 +1,134 @@
+
+{% extends "base.twig" %}
+
+{# Configurar la navegación superior #}
+{% set url_inicio = 'agenda_profesor.php' %}
+{% set aria_inicio = 'Volver al panel del profesor' %}
+
+{% block titulo %}Consultar actividad - Doble Agenda{% endblock %}
+
+{% block opciones_menu %}
+    <a href="agenda_profesor.php" class="enlace-menu">Inicio</a>
+    <a href="crear_actividad.php" class="enlace-menu">Crear actividad</a>
+    <a href="agenda_diaria.php" class="enlace-menu">Consultar actividad</a>
+    <a href="asignar.php" class="enlace-menu">Asignar actividad</a>
+{% endblock %}
+
+{% block contenido %}
+    <main id="contenido-principal" class="main-body participants-main pantalla-consultar-estudiantes" tabindex="-1">        
+        <section class="participants-container" aria-labelledby="page-title">
+
+            <header class="participants-header">
+                <h1 id="page-title">Estudiantes participantes</h1>
+            </header>
+
+            <form id="activity-search-form" class="activity-search-form">
+
+                <div class="form-field">
+                    <label for="activity-id">Selecciona una actividad</label>
+                    <select id="activity-id" name="activityId" required>
+                        <option value="">Selecciona una actividad</option>
+
+                        {% for activity in activities %}
+                            <option value="{{ activity.id_actividad }}">
+                                {{ activity.nombre_actividad }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-field">
+                    <label for="activity-date">Fecha</label>
+                    <input
+                        type="date"
+                        id="activity-date"
+                        name="activityDate"
+                        required
+                    >
+                </div>
+
+                <div class="time-fields-row">
+                    <div class="form-field">
+                        <label for="start-time">Hora de inicio</label>
+                        <input
+                            type="time"
+                            id="start-time"
+                            name="startTime"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-field">
+                        <label for="end-time">Hora de fin</label>
+                        <input
+                            type="time"
+                            id="end-time"
+                            name="endTime"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <button type="submit" id="search-activity-button">
+                    Consultar estudiantes
+                </button>
+
+            </form>
+
+            <!-- Resultados de la consulta -->
+            <section id="results-section" class="participants-results" hidden>
+
+                <!-- Aviso general cuando ningún estudiante tiene asignada la actividad -->
+                <div
+                    id="no-assigned-general-message"
+                    class="mensaje-informativo mensaje-aviso"
+                    role="status"
+                    aria-live="polite"
+                    hidden
+                >
+                    <span aria-hidden="true">ℹ️</span>
+                    <div>
+                        <strong>Ningún estudiante tiene asignada esta actividad.</strong>
+                        <p>Ningún estudiante tiene asignada esta actividad en la fecha y horario seleccionados.</p>
+                    </div>
+                </div>
+
+                <!-- Estudiantes asignados -->
+                <section aria-labelledby="assigned-students-title">
+                    <h2 id="assigned-students-title">
+                        Estudiantes asignados
+                    </h2>
+
+                    <details>
+                        <summary>Ver estudiantes asignados</summary>
+
+                        <ul id="assigned-students-list">
+                            <li>Selecciona una actividad para consultar.</li>
+                        </ul>
+                    </details>
+                </section>
+
+                <!-- Estudiantes no asignados -->
+                <section aria-labelledby="unassigned-students-title">
+                    <h2 id="unassigned-students-title">
+                        Estudiantes no asignados
+                    </h2>
+
+                    <details>
+                        <summary>Ver estudiantes no asignados</summary>
+
+                        <ul id="unassigned-students-list">
+                            <li>Selecciona una actividad para consultar.</li>
+                        </ul>
+                    </details>
+                </section>
+
+            </section>
+
+        </section>
+    </main>
+{% endblock %}
+
+{% block scripts %}
+    <script src="../js/consultar_estudiantes_actividad.js" defer></script>
+{% endblock %}
