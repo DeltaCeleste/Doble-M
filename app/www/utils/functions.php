@@ -786,32 +786,48 @@
     }
 
     // Asignación actividad -------------------------------------------------------------------------------
-    // Consulta los estudiantes asignados a una actividad
-    function getActivityStudents($activityId) {
+   
+    
+    
+     // Obtiene los estudiantes asignados a una actividad (filtros opcionales de fecha y rango horario).
+    
+    function getActivityStudents(int $activityId, ?string $date = null, ?string $startTime = null, ?string $endTime = null): array {
         $conn = connect();
+        $sql = "SELECT DISTINCT u.id_usuario, u.nombre_usuario
+                FROM agenda.usuario u
+                INNER JOIN agenda.asignacion_actividad aa ON u.id_usuario = aa.id_usuario
+                WHERE aa.id_actividad = ? AND u.categoria_usuario = 'estudiante'";
+        $types = "i";
+        $params = [$activityId];
 
-        $stmt = "SELECT DISTINCT u.id_usuario, u.nombre_usuario 
-                FROM agenda.usuario u 
-                INNER JOIN agenda.asignacion_actividad aa ON u.id_usuario = aa.id_usuario 
-                WHERE aa.id_actividad = ? AND u.categoria_usuario = 'estudiante'
-                ORDER BY u.nombre_usuario ASC;";
-        $prepare = $conn->prepare($stmt);
-        $prepare->bind_param("i", $activityId);
+        if ($date) {
+            $sql .= " AND aa.fecha = ?";
+            $types .= "s";
+            $params[] = $date;
+        }
+        if ($startTime && $endTime) {
+            $sql .= " AND aa.hora_inicio >= ? AND aa.hora_fin <= ?";
+            $types .= "ss";
+            $params[] = $startTime;
+            $params[] = $endTime;
+        }
+
+        $prepare = $conn->prepare($sql . " ORDER BY u.nombre_usuario ASC;");
+        $prepare->bind_param($types, ...$params);
         $prepare->execute();
         $result = $prepare->get_result();
 
-        $students = array();
+        $students = [];
         while ($row = $result->fetch_assoc()) {
-            $row['id_usuario'] = (int)$row['id_usuario'];
+            $row['id_usuario'] = (int) $row['id_usuario'];
             $students[] = $row;
         }
 
         $prepare->close();
         disconnect($conn);
-
         return $students;
     }
-    
+
     // Consulta las actividades asignadas a un estudiante en un intervalo de fechas (diario o semanal)
     function getStudentActivitiesByDateRange($userId, $startDate, $endDate) {
         $conn = connect();
