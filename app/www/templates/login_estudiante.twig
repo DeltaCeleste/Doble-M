@@ -1,7 +1,7 @@
 {% extends "base.twig" %}
 
-{% set url_inicio = homeUrl|default('elige_clase.php') %}
-{% set aria_inicio = 'Volver a elegir clase' %}
+{# Eliminar el icono de inicio en el acceso de estudiante (SCRUM-224) #}
+{% block boton_inicio %}<div aria-hidden="true"></div>{% endblock %}
 
 {% block titulo %}Iniciar sesión · {{ studentName|default('Estudiante') }}{% endblock %}
 

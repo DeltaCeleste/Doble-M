@@ -1,4 +1,6 @@
 {% extends "base.twig" %}
+{# Eliminar el icono de inicio en la pantalla de inicio de sesión (SCRUM-224) #}
+{% block boton_inicio %}<div aria-hidden="true"></div>{% endblock %}
 
 {% block titulo %}Inicio de Sesión - Doble Agenda{% endblock %}
 

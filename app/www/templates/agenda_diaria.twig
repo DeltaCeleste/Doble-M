@@ -1,6 +1,23 @@
 {% extends "base.twig" %}
 
+{# Configurar navegación del botón de inicio según el rol activo (SCRUM-223) #}
+{% if userRole == 'profesor' %}
+    {% set url_inicio = 'agenda_profesor.php' %}
+    {% set aria_inicio = 'Volver al menú del profesorado' %}
+{% elseif userRole == 'familia' %}
+    {% set url_inicio = 'menu_familia.php' %}
+    {% set aria_inicio = 'Volver al menú de familia' %}
+{% else %}
+    {% set url_inicio = '../services/logout.php' %}
+    {% set aria_inicio = 'Cerrar sesión y volver a elegir clase' %}
+{% endif %}
+
 {% block titulo %}Agenda{% endblock %}
+
+{% block opciones_menu %}
+    <a href="agenda_diaria.php" class="enlace-menu">Agenda diaria</a>
+    <a href="../services/logout.php" class="enlace-menu">Cerrar sesión</a>
+{% endblock %}
 
 {% block contenido %}
     {# Cabecera principal con foto, título, fecha y selector de estudiante para Familia/Profesor #}

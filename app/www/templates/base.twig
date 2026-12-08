@@ -18,17 +18,19 @@
 
     <div class="app-pantalla">
         <header class="barra-superior" role="banner">
-            <nav aria-label="Navegación superior">
-                <a href="{{ url_inicio|default('elige_clase.php') }}"
-                   class="caja-icono"
-                   aria-label="{{ aria_inicio|default('Ir al inicio') }}">
-                    {% if logo_url is defined and logo_url %}
-                        <img src="{{ logo_url }}" alt="">
-                    {% else %}
-                        <span class="emoji-barra" aria-hidden="true">🏠</span>
-                    {% endif %}
-                </a>
-            </nav>
+            {% block boton_inicio %}
+                <nav aria-label="Navegación superior">
+                    <a href="{{ url_inicio|default('elige_clase.php') }}"
+                       class="caja-icono"
+                       aria-label="{{ aria_inicio|default('Ir al inicio') }}">
+                        {% if logo_url is defined and logo_url %}
+                            <img src="{{ logo_url }}" alt="">
+                        {% else %}
+                            <span class="emoji-barra" aria-hidden="true">🏠</span>
+                        {% endif %}
+                    </a>
+                </nav>
+            {% endblock %}
 
             <button type="button"
                     id="btn-menu"
