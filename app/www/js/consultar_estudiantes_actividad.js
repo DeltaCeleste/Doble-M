@@ -1,8 +1,9 @@
-
 document.addEventListener('DOMContentLoaded', () => {
-
     // Formulario de consulta
     const searchForm = document.getElementById('activity-search-form');
+    if (!searchForm) {
+        return;
+    }
 
     // Campos del formulario
     const activitySelect = document.getElementById('activity-id');
@@ -10,79 +11,89 @@ document.addEventListener('DOMContentLoaded', () => {
     const startTime = document.getElementById('start-time');
     const endTime = document.getElementById('end-time');
 
-    // Contenedor de resultados
+    // Contenedor y listas de resultados
     const resultsSection = document.getElementById('results-section');
-
-    // Listas de estudiantes
     const assignedStudentsList = document.getElementById('assigned-students-list');
     const unassignedStudentsList = document.getElementById('unassigned-students-list');
 
-    // Mensajes informativos
+    // Aviso informativo cuando no hay estudiantes asignados
     const noAssignedGeneralMessage = document.getElementById('no-assigned-general-message');
 
-    // Mostrar estudiantes en una lista
+    // Pintar una lista de estudiantes en el elemento HTML indicado
     function displayStudents(listElement, students, emptyMessage) {
         listElement.innerHTML = '';
 
-        if (!students || students.length === 0) {
-            const item = document.createElement('li');
-            item.textContent = emptyMessage;
-            listElement.appendChild(item);
+        if (!Array.isArray(students) || students.length === 0) {
+            const emptyItem = document.createElement('li');
+            emptyItem.textContent = emptyMessage;
+            listElement.appendChild(emptyItem);
             return;
         }
 
         students.forEach((student) => {
-            const item = document.createElement('li');
-            item.textContent = student.nombre_usuario;
-            listElement.appendChild(item);
+            const studentItem = document.createElement('li');
+            studentItem.textContent = student.nombre_usuario ?? '';
+            listElement.appendChild(studentItem);
         });
     }
 
-    // Mostrar los resultados recibidos
+    // Mostrar los resultados de asignados y no asignados en pantalla
     function displayResults(assignedStudents, unassignedStudents) {
+        const safeAssigned = Array.isArray(assignedStudents) ? assignedStudents : [];
+        const safeUnassigned = Array.isArray(unassignedStudents) ? unassignedStudents : [];
+        const hasNoAssignedStudents = safeAssigned.length === 0;
 
-        const noAssignedStudents = assignedStudents.length === 0;
-
-        // Mostrar los resultados
         resultsSection.hidden = false;
+        noAssignedGeneralMessage.hidden = !hasNoAssignedStudents;
 
-        // Mostrar el aviso general si nadie tiene asignada la actividad
-        noAssignedGeneralMessage.hidden = !noAssignedStudents;
-
-        // Mostrar las listas correspondientes
         displayStudents(
             assignedStudentsList,
-            assignedStudents,
+            safeAssigned,
             'No hay estudiantes asignados.'
         );
 
         displayStudents(
             unassignedStudentsList,
-            unassignedStudents,
+            safeUnassigned,
             'No hay estudiantes que tengan esta actividad sin asignar.'
         );
     }
 
-    // Gestionar el envío del formulario
-    searchForm.addEventListener('submit', (event) => {
+    // Gestionar el envío del formulario y consultar el API
+    searchForm.addEventListener('submit', async (event) => {
         event.preventDefault();
 
-        // Recoger los valores seleccionados
         const activityId = activitySelect.value;
         const date = activityDate.value;
         const start = startTime.value;
         const end = endTime.value;
 
-        // Comprobar que la hora de fin sea posterior a la de inicio
+        // Validar que la hora de fin sea posterior a la hora de inicio
         if (end <= start) {
             alert('La hora de fin debe ser posterior a la hora de inicio.');
             endTime.focus();
             return;
         }
 
-        // La consulta real se conectará cuando el endpoint
-        // devuelva las listas de estudiantes asignados y no asignados.
+        const params = new URLSearchParams({
+            activityId,
+            date,
+            startTime: start,
+            endTime: end
+        });
 
+        try {
+            const response = await fetch(`../api/consultar_estudiantes_actividad.php?${params.toString()}`);
+            const data = await response.json();
+
+            if (!response.ok || !data.success) {
+                alert(data.message || 'Error al consultar los estudiantes.');
+                return;
+            }
+
+            displayResults(data.assignedStudents, data.unassignedStudents);
+        } catch (error) {
+            alert('No se pudo conectar con el servidor para consultar los estudiantes.');
+        }
     });
-
 });

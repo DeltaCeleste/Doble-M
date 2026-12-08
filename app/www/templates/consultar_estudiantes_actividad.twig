@@ -1,4 +1,3 @@
-
 {% extends "base.twig" %}
 
 {# Configurar la navegación superior #}
@@ -15,7 +14,7 @@
 {% endblock %}
 
 {% block contenido %}
-    <main id="contenido-principal" class="main-body participants-main pantalla-consultar-estudiantes" tabindex="-1">        
+    <main id="contenido-principal" class="main-body participants-main pantalla-consultar-estudiantes" tabindex="-1">
         <section class="participants-container" aria-labelledby="page-title">
 
             <header class="participants-header">
@@ -23,7 +22,6 @@
             </header>
 
             <form id="activity-search-form" class="activity-search-form">
-
                 <div class="form-field">
                     <label for="activity-id">Selecciona una actividad</label>
                     <select id="activity-id" name="activityId" required>
@@ -42,7 +40,7 @@
                     <input
                         type="date"
                         id="activity-date"
-                        name="activityDate"
+                        name="date"
                         required
                     >
                 </div>
@@ -72,7 +70,6 @@
                 <button type="submit" id="search-activity-button">
                     Consultar estudiantes
                 </button>
-
             </form>
 
             <!-- Resultados de la consulta -->
@@ -101,10 +98,7 @@
 
                     <details>
                         <summary>Ver estudiantes asignados</summary>
-
-                        <ul id="assigned-students-list">
-                            <li>Selecciona una actividad para consultar.</li>
-                        </ul>
+                        <ul id="assigned-students-list"></ul>
                     </details>
                 </section>
 
@@ -116,10 +110,7 @@
 
                     <details>
                         <summary>Ver estudiantes no asignados</summary>
-
-                        <ul id="unassigned-students-list">
-                            <li>Selecciona una actividad para consultar.</li>
-                        </ul>
+                        <ul id="unassigned-students-list"></ul>
                     </details>
                 </section>
 
