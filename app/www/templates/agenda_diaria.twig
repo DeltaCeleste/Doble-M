@@ -15,7 +15,7 @@
 {% block titulo %}Agenda{% endblock %}
 
 {% block opciones_menu %}
-    <a href="agenda_diaria.php" class="enlace-menu">Agenda diaria</a>
+    <a href="{{ url_agenda|default('agenda_diaria.php') }}" class="enlace-menu">Agenda diaria</a>
     <a href="../services/logout.php" class="enlace-menu">Cerrar sesión</a>
 {% endblock %}
 
@@ -94,11 +94,12 @@
         {% if activitiesList is not empty %}
             <ul class="lista-actividades-ul">
                 {% for activityItem in activitiesList %}
+                    {% set estaCompletada = activityItem.isCompleted|default(activityItem.completada|default(false)) %}
                     <li class="item-actividad">
                         <a href="{{ activityItem.url|default('#tarea-' ~ activityItem.id) }}"
-                           class="franja-actividad {{ activityItem.isActive ? 'es-activa' : '' }}"
+                           class="franja-actividad {{ activityItem.isActive ? 'es-activa' : '' }} {{ estaCompletada ? 'es-completada' : '' }}"
                            data-activity-id="{{ activityItem.id }}"
-                           aria-label="Hora {{ activityItem.time }}, actividad {{ activityItem.name }}{{ activityItem.isActive ? ', actividad actual' : '' }}">
+                           aria-label="Hora {{ activityItem.time }}, actividad {{ activityItem.name }}{{ estaCompletada ? ', completada' : '' }}{{ activityItem.isActive ? ', actividad actual' : '' }}">
 
                             <span class="circulo-hora" aria-hidden="true">
                                 <time datetime="{{ activityItem.time }}">{{ activityItem.time }}</time>
@@ -110,6 +111,10 @@
                                 {% endif %}
                                 <span class="texto-actividad">{{ activityItem.name }}</span>
                             </span>
+
+                            {% if estaCompletada %}
+                                <span class="badge-completada" aria-hidden="true">✓ Completada</span>
+                            {% endif %}
                         </a>
                     </li>
                 {% endfor %}

@@ -47,7 +47,7 @@
         <div id="panel-menu" class="panel-menu" role="region" aria-label="Opciones de navegación" hidden>
             {% block opciones_menu %}
                 <a href="{{ url_agenda|default('agenda_diaria.php') }}" class="enlace-menu">Agenda diaria</a>
-                <a href="{{ url_siguiente|default('siguiente.php') }}" class="enlace-menu">Siguiente</a>
+                <a href="{{ url_siguiente|default(nextDateUrl|default('agenda_diaria.php')) }}" class="enlace-menu">Siguiente</a>
             {% endblock %}
         </div>
 
@@ -55,7 +55,7 @@
 
         <footer class="barra-inferior" role="contentinfo">
             <nav aria-label="Navegación inferior">
-                <a href="{{ url_siguiente|default('siguiente.php') }}"
+                <a href="{{ url_siguiente|default(nextDateUrl|default('agenda_diaria.php')) }}"
                    class="caja-icono"
                    aria-label="{{ aria_siguiente|default('Ir a la siguiente sección') }}">
                     {% if icono_inferior_url is defined and icono_inferior_url %}

@@ -2657,3 +2657,55 @@ button:focus-visible,
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
+
+/* T1.3: Indicazione visiva attività completata */
+.franja-actividad.es-completada {
+    background-color: #eafaf1;
+    border-left: 6px solid #2e7d32;
+    opacity: 0.92;
+}
+
+.franja-actividad.es-completada .texto-actividad {
+    text-decoration: line-through;
+    color: #2e5a36;
+}
+
+.badge-completada {
+    margin-left: auto;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background-color: #2e7d32;
+    color: #ffffff;
+    font-size: 0.85rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* Forza riempimento foto aula e stile card (T1.4) */
+.tarjeta-clase .opcion-clase {
+    padding: 0 !important;
+    overflow: hidden !important;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1) !important;
+    border-radius: 22px !important;
+    transition: transform 0.18s ease, box-shadow 0.18s ease !important;
+}
+
+.tarjeta-clase .opcion-clase:hover {
+    transform: translateY(-3px) !important;
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15) !important;
+}
+
+.tarjeta-clase .opcion-clase img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    border-radius: 20px !important;
+    display: block !important;
+}
+
+.tarjeta-clase .nombre-clase {
+    margin-top: 8px !important;
+    font-size: clamp(1.25rem, 2.2vw, 1.6rem) !important;
+    font-weight: 800 !important;
+    color: var(--texto-oscuro) !important;
+}

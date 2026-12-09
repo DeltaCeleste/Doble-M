@@ -22,11 +22,7 @@
                                 aria-pressed="false"
                                 aria-label="Seleccionar clase {{ group.nombre_grupo }}"
                             >
-                                {% if group.imagen is defined and group.imagen is not empty %}
-                                    <img src="data:image/jpeg;base64,{{ group.imagen }}" alt="">
-                                {% else %}
-                                    <span class="icono-clase-placeholder" aria-hidden="true">🏫</span>
-                                {% endif %}
+                                <img src="../img/clases/aula.jpeg" alt="Foto de {{ group.nombre_grupo }}">
                             </button>
 
                             <span class="nombre-clase">
@@ -37,18 +33,6 @@
                 </div>
 
                 <input type="hidden" id="grupo-seleccionado" name="id_grupo">
-
-                <div class="acciones-eleccion-clase">
-                    <button
-                        type="button"
-                        id="btn-siguiente-clase"
-                        class="boton-siguiente-clase"
-                        disabled
-                        aria-label="Continuar a la siguiente pantalla"
-                    >
-                        <span aria-hidden="true">➡️</span>
-                    </button>
-                </div>
             {% else %}
                 <p class="mensaje-sin-clases">No hay clases disponibles.</p>
             {% endif %}

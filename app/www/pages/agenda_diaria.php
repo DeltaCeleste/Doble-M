@@ -66,12 +66,15 @@ if ($currentUser['id'] != 0 && ($currentUser['rol'] == 'estudiante' || $currentU
         $activityRows = getStudentActivitiesDetailsByDate($studentId, $selectedDate);
         if (is_array($activityRows)) {
             foreach ($activityRows as $index => $rowItem) {
+                $isCompleted = !empty($rowItem['completada']) && (int) $rowItem['completada'] === 1;
                 $activitiesList[] = [
                     'id' => (int) $rowItem['id'],
                     'time' => substr((string) $rowItem['hora_inicio'], 0, 5),
                     'name' => (string) $rowItem['nombre_actividad'],
                     'image' => $rowItem['img'],
                     'isActive' => ($index === 0),
+                    'isCompleted' => $isCompleted,
+                    'completada' => $isCompleted,
                     'url' => 'detalles_tarea.php?id_padre=' . (int) $rowItem['id']
                         . '&paso=1&fecha=' . urlencode((string) $rowItem['fecha'])
                         . ($currentUser['rol'] !== 'estudiante' ? '&id_estudiante=' . $studentId : ''),
@@ -85,6 +88,11 @@ if ($currentUser['id'] != 0 && ($currentUser['rol'] == 'estudiante' || $currentU
     $previousDate = date('Y-m-d', strtotime('-1 day', $currentTimestamp));
     $nextDate = date('Y-m-d', strtotime('+1 day', $currentTimestamp));
     $studentQueryParam = ($currentUser['rol'] !== 'estudiante' && $studentId > 0) ? '&studentId=' . $studentId : '';
+
+    $previousDateUrl = 'agenda_diaria.php?date=' . urlencode($previousDate) . $studentQueryParam;
+    $nextDateUrl = 'agenda_diaria.php?date=' . urlencode($nextDate) . $studentQueryParam;
+    $nextActionUrl = !empty($activitiesList[0]['url']) ? $activitiesList[0]['url'] : $nextDateUrl;
+    $nextActionAria = !empty($activitiesList[0]['url']) ? 'Ir a la primera actividad del día' : 'Ir al día siguiente';
 
     $dayNames = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
     $monthNames = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
@@ -105,10 +113,13 @@ if ($currentUser['id'] != 0 && ($currentUser['rol'] == 'estudiante' || $currentU
         'associatedStudents' => $associatedStudents,
         'userRole' => $currentUser['rol'],
         'selectedDate' => $selectedDate,
-        'previousDateUrl' => 'agenda_diaria.php?date=' . urlencode($previousDate) . $studentQueryParam,
-        'nextDateUrl' => 'agenda_diaria.php?date=' . urlencode($nextDate) . $studentQueryParam,
+        'previousDateUrl' => $previousDateUrl,
+        'nextDateUrl' => $nextDateUrl,
+        'url_siguiente' => $nextActionUrl,
+        'aria_siguiente' => $nextActionAria,
         'studentId' => $studentId,
-        'url_inicio' => 'elige_clase.php'
+        'url_inicio' => 'elige_clase.php',
+        'url_agenda' => 'agenda_diaria.php' . ($studentId > 0 ? '?id_estudiante=' . $studentId : '')
     ];
 
     require_once dirname(__DIR__) . '/vendor/autoload.php';
