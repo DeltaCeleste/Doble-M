@@ -2892,3 +2892,207 @@ button:focus-visible,
 }
 
 
+/* ==========================================================================
+   HU - ASIGNAR ACTIVIDAD
+   ========================================================================== */
+
+/* Contenedor de la pantalla */
+.pantalla-asignar {
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(12px, 2dvh, 24px) clamp(16px, 4vw, 56px);
+    overflow-y: auto;
+}
+
+/* Panel principal */
+.pantalla-asignar .panel-formulario-gestion {
+    width: 100%;
+    max-width: 720px;
+    box-sizing: border-box;
+    background-color: var(--azul-claro);
+    border: 2px solid var(--borde-suave);
+    border-radius: 24px;
+    padding: clamp(20px, 3dvh, 32px) clamp(18px, 3.5vw, 38px);
+    display: flex;
+    flex-direction: column;
+    gap: clamp(16px, 2.5dvh, 24px);
+}
+
+/* Cabecera */
+.pantalla-asignar .cabecera-formulario-gestion {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 6px;
+}
+
+.pantalla-asignar .titulo-formulario-gestion {
+    font-size: clamp(1.5rem, 3.4dvh, 2.25rem);
+    font-weight: 700;
+    color: var(--texto-oscuro);
+    line-height: 1.2;
+}
+
+.pantalla-asignar .subtitulo-formulario-gestion {
+    font-size: clamp(1rem, 2dvh, 1.18rem);
+    color: var(--borde-suave);
+    line-height: 1.4;
+}
+
+/* Formulario */
+#assignment-form {
+    width: 100%;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(14px, 2dvh, 20px);
+}
+
+/* Campos */
+#assignment-form .form-campo {
+    width: 100%;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+#assignment-form .etiqueta-campo {
+    font-size: clamp(1.05rem, 2dvh, 1.2rem);
+    font-weight: 700;
+    color: var(--texto-oscuro);
+}
+
+/* Selectores y campos de fecha y hora */
+#assignment-form .campo-select {
+    width: 100%;
+    min-width: 0;
+    min-height: 52px;
+    box-sizing: border-box;
+    padding: 10px 14px;
+    background-color: var(--blanco);
+    color: var(--texto-oscuro);
+    border: 2px solid var(--borde-suave);
+    border-radius: 12px;
+    font-family: 'Atkinson Hyperlegible', sans-serif;
+    font-size: clamp(1.05rem, 2.1dvh, 1.2rem);
+}
+
+/* Foco visible */
+#assignment-form .campo-select:focus-visible {
+    outline: 4px solid var(--foco-accesible);
+    outline-offset: 2px;
+}
+
+/* Grupo de horario */
+#assignment-form .grupo-horario-asignacion {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 14px 16px 16px;
+    box-sizing: border-box;
+    background-color: var(--blanco);
+    border: 2px solid var(--borde-suave);
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#assignment-form .grupo-horario-asignacion legend {
+    padding: 0 8px;
+}
+
+#assignment-form .campos-horario-asignacion {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+/* Botón */
+#assignment-form .acciones-asignacion {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-top: 6px;
+}
+
+#assignment-form .btn-primario-accion {
+    min-width: 180px;
+    min-height: 52px;
+    padding: 10px 26px;
+    box-sizing: border-box;
+    background-color: var(--verde-apagado);
+    color: var(--texto-oscuro);
+    border: 2px solid var(--texto-oscuro);
+    border-radius: 14px;
+    font-family: 'Atkinson Hyperlegible', sans-serif;
+    font-size: clamp(1.1rem, 2.2dvh, 1.3rem);
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 3px 0 var(--borde-suave);
+    transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+#assignment-form .btn-primario-accion:hover {
+    background-color: var(--azul-pastel-apagado);
+    transform: translateY(-2px);
+}
+
+#assignment-form .btn-primario-accion:focus-visible {
+    outline: 4px solid var(--foco-accesible);
+    outline-offset: 4px;
+}
+
+/* Mensajes de retroalimentación */
+.pantalla-asignar .box-feedback {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Ocultar únicamente el botón de la flecha inferior en HU-P7 */
+.app-pantalla:has(.pantalla-asignar) .barra-inferior .caja-icono {
+    display: none;
+}
+
+/* Adaptación a ventanas estrechas y zoom */
+@media (max-width: 600px) {
+    .pantalla-asignar {
+        justify-content: flex-start;
+        padding: 12px;
+    }
+
+    .pantalla-asignar .panel-formulario-gestion {
+        padding: 18px 16px;
+        border-radius: 18px;
+    }
+
+    #assignment-form .campos-horario-asignacion {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    #assignment-form .btn-primario-accion {
+        width: 100%;
+    }
+}
+
+/* Movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+    #assignment-form .btn-primario-accion {
+        transition: none;
+    }
+
+    #assignment-form .btn-primario-accion:hover {
+        transform: none;
+    }
+}
+
+
