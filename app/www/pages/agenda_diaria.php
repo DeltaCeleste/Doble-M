@@ -74,7 +74,6 @@ if ($currentUser['id'] != 0 && ($currentUser['rol'] == 'estudiante' || $currentU
                     'image' => $rowItem['img'],
                     'isActive' => ($index === 0),
                     'isCompleted' => $isCompleted,
-                    'completada' => $isCompleted,
                     'url' => 'detalles_tarea.php?id_padre=' . (int) $rowItem['id']
                         . '&paso=1&fecha=' . urlencode((string) $rowItem['fecha'])
                         . ($currentUser['rol'] !== 'estudiante' ? '&id_estudiante=' . $studentId : ''),

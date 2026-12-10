@@ -94,7 +94,7 @@
         {% if activitiesList is not empty %}
             <ul class="lista-actividades-ul">
                 {% for activityItem in activitiesList %}
-                    {% set estaCompletada = activityItem.isCompleted|default(activityItem.completada|default(false)) %}
+                    {% set estaCompletada = activityItem.isCompleted|default(false) %}
                     <li class="item-actividad">
                         <a href="{{ activityItem.url|default('#tarea-' ~ activityItem.id) }}"
                            class="franja-actividad {{ activityItem.isActive ? 'es-activa' : '' }} {{ estaCompletada ? 'es-completada' : '' }}"

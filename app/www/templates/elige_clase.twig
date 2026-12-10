@@ -22,7 +22,11 @@
                                 aria-pressed="false"
                                 aria-label="Seleccionar clase {{ group.nombre_grupo }}"
                             >
-                                <img src="../img/clases/aula.jpeg" alt="Foto de {{ group.nombre_grupo }}">
+                                {% if group.imagen is defined and group.imagen is not empty %}
+                                    <img src="data:image/jpeg;base64,{{ group.imagen }}" alt="">
+                                {% else %}
+                                    <span class="icono-clase-placeholder" aria-hidden="true">🏫</span>
+                                {% endif %}
                             </button>
 
                             <span class="nombre-clase">
