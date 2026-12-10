@@ -63,13 +63,14 @@ if (!activityExistsById($activityId)) {
     exit();
 }
 
-// Obtener los estudiantes asignados y calcular los estudiantes activos no asignados
+// Obtener los estudiantes asignados (filtrando automáticamente principal = 1 desde functions.php)
 $allStudents = getStudents();
 $assignedStudents = getActivityStudents(
     $activityId,
     $date !== '' ? $date : null,
     $startTime !== '' ? $startTime : null,
-    $endTime !== '' ? $endTime : null
+    $endTime !== '' ? $endTime : null,
+    true
 );
 
 $assignedIds = array_map(

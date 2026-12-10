@@ -737,12 +737,22 @@
     }
     
    // Consulta todas las actividades para el desplegable del profesor
-    function getAllActivities() {
+
+    function getAllActivities(bool $soloConPrincipal = false): array {
         $conn = connect();
 
-        $stmt = "SELECT id_actividad, nombre_actividad, descripcion 
-                FROM agenda.actividad 
-                ORDER BY nombre_actividad ASC;";
+        if ($soloConPrincipal) {
+            $stmt = "SELECT DISTINCT a.id_actividad, a.nombre_actividad, a.descripcion 
+                    FROM agenda.actividad a
+                    INNER JOIN agenda.asignacion_actividad aa ON a.id_actividad = aa.id_actividad
+                    WHERE aa.principal = 1 
+                    ORDER BY a.nombre_actividad ASC;";
+        } else {
+            $stmt = "SELECT id_actividad, nombre_actividad, descripcion 
+                    FROM agenda.actividad 
+                    ORDER BY nombre_actividad ASC;";
+        }
+
         $result = $conn->query($stmt);
 
         $activities = array();
@@ -759,7 +769,7 @@
 
         return $activities;
     }
-  
+    
 
     // Comprueba si existe una actividad por su ID
     function activityExistsById($activityId) {
@@ -789,16 +799,21 @@
    
     
     
-     // Obtiene los estudiantes asignados a una actividad (filtros opcionales de fecha y rango horario).
-    
-    function getActivityStudents(int $activityId, ?string $date = null, ?string $startTime = null, ?string $endTime = null): array {
+    // Obtiene los estudiantes asignados a una actividad (filtros opcionales de fecha y rango horario).
+    function getActivityStudents(int $activityId, ?string $date = null, ?string $startTime = null, ?string $endTime = null, bool $soloPrincipales = true): array {
         $conn = connect();
-        $sql = "SELECT DISTINCT u.id_usuario, u.nombre_usuario
+        $sql = "SELECT DISTINCT u.id_usuario, u.nombre_usuario, aa.principal
                 FROM agenda.usuario u
                 INNER JOIN agenda.asignacion_actividad aa ON u.id_usuario = aa.id_usuario
-                WHERE aa.id_actividad = ? AND u.categoria_usuario = 'estudiante'";
+                WHERE aa.id_actividad = ? 
+                AND u.categoria_usuario = 'estudiante'";
         $types = "i";
         $params = [$activityId];
+
+        // Si $soloPrincipales es true, añade la condición para traer solo las principales
+        if ($soloPrincipales) {
+            $sql .= " AND aa.principal = 1";
+        }
 
         if ($date) {
             $sql .= " AND aa.fecha = ?";
@@ -820,6 +835,9 @@
         $students = [];
         while ($row = $result->fetch_assoc()) {
             $row['id_usuario'] = (int) $row['id_usuario'];
+            if (isset($row['principal'])) {
+                $row['principal'] = (int) $row['principal'];
+            }
             $students[] = $row;
         }
 
@@ -827,7 +845,6 @@
         disconnect($conn);
         return $students;
     }
-
     // Consulta las actividades asignadas a un estudiante en un intervalo de fechas (diario o semanal)
     function getStudentActivitiesByDateRange($userId, $startDate, $endDate) {
         $conn = connect();
