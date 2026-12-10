@@ -2709,3 +2709,411 @@ button:focus-visible,
     font-weight: 800 !important;
     color: var(--texto-oscuro) !important;
 }
+
+
+
+/* ==========================================================================
+   HU - CAMBIAR CONFIGURACIÓN DE HIJO / ESTUDIANTE
+   ========================================================================== */
+
+/* Contenedor principal */
+.contenedor-formulario-gestion {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(12px, 2dvh, 24px) clamp(16px, 4vw, 56px);
+    overflow-y: auto;
+}
+
+/* Panel azul central */
+.panel-formulario-gestion {
+    width: 100%;
+    max-width: 720px;
+    background-color: var(--azul-claro);
+    border: 2px solid var(--borde-suave);
+    border-radius: 24px;
+    padding: clamp(20px, 3dvh, 32px) clamp(18px, 3.5vw, 38px);
+    display: flex;
+    flex-direction: column;
+    gap: clamp(18px, 2.5dvh, 24px);
+}
+
+/* Cabecera del panel */
+.cabecera-formulario-gestion {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 4px;
+}
+
+/* Título */
+.titulo-formulario-gestion {
+    font-size: clamp(1.5rem, 3.4dvh, 2.25rem);
+    font-weight: 700;
+    color: var(--texto-oscuro);
+    line-height: 1.15;
+}
+
+/* Formulario */
+#configuration-form {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(16px, 2.2dvh, 22px);
+}
+
+/* Cada campo del formulario */
+#configuration-form .form-campo {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* Etiquetas */
+#configuration-form .etiqueta-campo {
+    font-size: clamp(1.05rem, 2dvh, 1.2rem);
+    font-weight: 700;
+    color: var(--texto-oscuro);
+}
+
+/* Desplegables */
+#configuration-form .campo-select {
+    width: 100%;
+    min-height: 52px;
+    padding: 10px 14px;
+    box-sizing: border-box;
+    background-color: var(--blanco);
+    color: var(--texto-oscuro);
+    border: 2px solid var(--borde-suave);
+    border-radius: 12px;
+    font-family: 'Atkinson Hyperlegible', sans-serif;
+    font-size: clamp(1.05rem, 2.1dvh, 1.2rem);
+    cursor: pointer;
+}
+
+/* Foco visible de los desplegables */
+#configuration-form .campo-select:focus-visible {
+    outline: 4px solid var(--foco-accesible);
+    outline-offset: 2px;
+}
+
+/* Botón Aceptar */
+#configuration-form .acciones-configuracion {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 6px;
+}
+
+#configuration-form .btn-primario-accion {
+    min-width: 160px;
+    min-height: 52px;
+    padding: 10px 26px;
+    background-color: var(--verde-apagado);
+    color: var(--texto-oscuro);
+    border: 2px solid var(--texto-oscuro);
+    border-radius: 14px;
+    font-family: 'Atkinson Hyperlegible', sans-serif;
+    font-size: clamp(1.1rem, 2.2dvh, 1.3rem);
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 3px 0 var(--borde-suave);
+    transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+/* Interacción del botón */
+#configuration-form .btn-primario-accion:hover,
+#configuration-form .btn-primario-accion:focus-visible {
+    background-color: var(--azul-pastel-apagado);
+    transform: translateY(-2px);
+}
+
+/* Foco visible del botón */
+#configuration-form .btn-primario-accion:focus-visible {
+    outline: 4px solid var(--foco-accesible);
+    outline-offset: 3px;
+}
+
+/* Mensaje cuando no hay estudiantes asociados */
+.contenedor-formulario-gestion .box-feedback {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 14px 16px;
+    background-color: var(--blanco);
+    color: var(--texto-oscuro);
+    border: 2px solid var(--borde-suave);
+    border-radius: 14px;
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+
+/* Ocultar únicamente el botón de la flecha inferior en HU-P7 */
+.app-pantalla:has(.pantalla-cambiar-configuracion) .barra-inferior .caja-icono {
+    display: none;
+}
+
+/* Adaptación a pantallas pequeñas */
+@media (max-width: 600px) {
+    .contenedor-formulario-gestion {
+        padding: 12px;
+    }
+
+    .panel-formulario-gestion {
+        padding: 18px 16px;
+        border-radius: 18px;
+    }
+
+    #configuration-form {
+        gap: 16px;
+    }
+
+    #configuration-form .btn-primario-accion {
+        width: 100%;
+    }
+}
+
+/* Accesibilidad: movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+    #configuration-form .btn-primario-accion {
+        transition: none;
+    }
+
+    #configuration-form .btn-primario-accion:hover,
+    #configuration-form .btn-primario-accion:focus-visible {
+        transform: none;
+    }
+}
+
+
+
+/* ==========================================================================
+   ACCESIBILIDAD GLOBAL - ZOOM 200 % Y REFLUJO
+   ========================================================================== */
+
+/* La página debe poder crecer más allá del alto de la ventana */
+html,
+body {
+    width: 100%;
+    max-width: 100%;
+    min-height: 100%;
+    height: auto;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+/* La aplicación deja de tener una altura fija */
+.app-pantalla {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 100%;
+    min-height: 100dvh;
+    height: auto;
+    overflow: visible;
+}
+
+/* Las barras pueden crecer si sus elementos necesitan más espacio */
+.barra-superior,
+.barra-inferior {
+    width: 100%;
+    height: auto;
+    min-height: 50px;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+}
+
+/* El contenido principal determina la altura de la página */
+main.main-body,
+main#contenido-principal {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: auto;
+    height: auto;
+    max-height: none;
+    flex: 1 0 auto;
+    overflow: visible;
+}
+
+/* Evitar que imágenes y elementos multimedia ensanchen la página */
+img,
+svg,
+video,
+canvas {
+    max-width: 100%;
+}
+
+/* Permitir que los textos largos pasen a la línea siguiente */
+main.main-body p,
+main.main-body h1,
+main.main-body h2,
+main.main-body h3,
+main.main-body label,
+main.main-body a,
+main.main-body button {
+    overflow-wrap: anywhere;
+}
+
+/* Evitar que los elementos flexibles fuercen el ancho de la pantalla */
+main.main-body > *,
+main.main-body section,
+main.main-body article,
+main.main-body form {
+    min-width: 0;
+    max-width: 100%;
+}
+
+/* ==========================================================================
+   CORRECCIONES DE PANTALLAS CON CONTENIDO RECORTADO
+   ========================================================================== */
+
+/* Agenda diaria: permitir que aparezcan todas las actividades */
+.lista-actividades {
+    flex: 1 0 auto;
+    min-height: auto;
+    height: auto;
+    overflow: visible;
+    justify-content: flex-start;
+}
+
+.lista-actividades-ul {
+    height: auto;
+    min-height: auto;
+    justify-content: flex-start;
+}
+
+.item-actividad {
+    flex: 0 0 auto;
+    min-height: 64px;
+    max-height: none;
+}
+
+.franja-actividad {
+    height: auto;
+    min-height: 64px;
+    overflow: visible;
+}
+
+.caja-nombre-actividad {
+    height: auto;
+    max-height: none;
+    min-height: 52px;
+}
+
+.texto-actividad {
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    overflow-wrap: anywhere;
+}
+
+/* Detalle de tarea: no recortar la descripción ni los botones */
+.zona-detalle-tarea {
+    flex: 0 0 auto;
+    min-height: auto;
+    height: auto;
+    overflow: visible;
+    justify-content: flex-start;
+}
+
+.bloque-descripcion {
+    flex: 0 0 auto;
+    min-height: auto;
+}
+
+.caja-descripcion {
+    flex: 0 0 auto;
+    min-height: 120px;
+    max-height: none;
+    overflow: visible;
+}
+
+/* Login de estudiante: quitar el límite de altura */
+.zona-login-estudiante {
+    min-height: auto;
+    max-height: none;
+    height: auto;
+    overflow: visible;
+}
+
+/* ==========================================================================
+   REFLUJO PARA VENTANAS ESTRECHAS Y ZOOM ELEVADO
+   ========================================================================== */
+
+@media (max-width: 800px) {
+
+    /* Cabeceras y barras */
+    .barra-superior,
+    .barra-inferior {
+        justify-content: center;
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    /* Menús */
+    .panel-menu {
+        justify-content: center;
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    /* Tarjetas y paneles */
+    .panel-eleccion-clase,
+    .panel-eleccion-perfil {
+        flex: 0 0 auto;
+        min-height: auto;
+        height: auto;
+    }
+
+    .contenedor-clases,
+    .contenedor-perfiles {
+        flex: 0 0 auto;
+        min-height: auto;
+        height: auto;
+        flex-wrap: wrap;
+    }
+
+    /* Cabeceras de agenda y tarea */
+    .tarjeta-cabecera,
+    .tarjeta-cabecera-tarea {
+        width: 100%;
+        max-width: 100%;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .datos-cabecera,
+    .datos-cabecera-tarea {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    /* Botones y acciones */
+    .acciones-tarea {
+        flex-wrap: wrap;
+    }
+
+    .btn-accion {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    /* Formularios */
+    input,
+    select,
+    textarea {
+        max-width: 100%;
+    }
+}
+
+

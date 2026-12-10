@@ -1,3 +1,4 @@
+
 {% extends "agenda_profesor.twig" %}
 
 {# Configurar enlaces propios del menú de familia #}
@@ -11,4 +12,11 @@
     <a href="crear_actividad.php" class="enlace-menu">Crear actividad</a>
     <a href="agenda_diaria.php" class="enlace-menu">Consultar actividad</a>
     <a href="asignar.php" class="enlace-menu">Asignar actividad</a>
+    <a href="cambiar_configuracion.php" class="enlace-menu">
+        {% if userRole == 'familia' %}
+            Cambiar Configuración del Hijo
+        {% else %}
+            Cambiar Configuración del Estudiante
+        {% endif %}
+    </a>
 {% endblock %}

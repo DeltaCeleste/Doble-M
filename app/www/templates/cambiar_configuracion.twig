@@ -1,0 +1,128 @@
+
+{% extends "base.twig" %}
+
+{% block contenido %}
+<main class="main-body contenedor-formulario-gestion pantalla-cambiar-configuracion">
+
+    <section class="panel-formulario-gestion"
+             aria-labelledby="configuracion-titulo">
+
+        {# Título según el perfil que ha iniciado sesión #}
+        <header class="cabecera-formulario-gestion">
+            <h1 id="configuracion-titulo" class="titulo-formulario-gestion">
+                {% if userRole == 'familia' %}
+                    Cambiar configuración del Hijo
+                {% elseif userRole == 'profesor' %}
+                    Cambiar configuración del Estudiante
+                {% else %}
+                    Cambiar configuración
+                {% endif %}
+            </h1>
+        </header>
+
+        {% if associatedStudents is not empty %}
+
+            <form id="configuration-form"
+                  class="formulario-gestion"
+                  method="POST"
+                  action="">
+
+                {# Selección del hijo o estudiante #}
+                <div class="form-campo">
+                    <label for="student-id" class="etiqueta-campo">
+                        {% if userRole == 'familia' %}
+                            Hijo:
+                        {% else %}
+                            Estudiante:
+                        {% endif %}
+                    </label>
+
+                    <select id="student-id"
+                            name="studentId"
+                            class="campo-select"
+                            required>
+
+                        {% for student in associatedStudents %}
+                            <option value="{{ student.id }}"
+                                {% if student.id == studentId %}selected{% endif %}>
+                                {{ student.name }}
+                            </option>
+                        {% endfor %}
+
+                    </select>
+                </div>
+
+                {# Permitir navegar entre los días de la agenda #}
+                <div class="form-campo">
+                    <label for="allow-weekly-view" class="etiqueta-campo">
+                        Navegar entre días:
+                    </label>
+
+                    <select id="allow-weekly-view"
+                            name="allowWeeklyView"
+                            class="campo-select">
+
+                        <option value="1"
+                            {% if allowWeeklyView == 1 %}selected{% endif %}>
+                            Sí
+                        </option>
+
+                        <option value="0"
+                            {% if allowWeeklyView == 0 %}selected{% endif %}>
+                            No
+                        </option>
+
+                    </select>
+                </div>
+
+                {# Selección de la paleta de colores de la agenda #}
+                <div class="form-campo">
+                    <label for="color-palette" class="etiqueta-campo">
+                        Color Agenda:
+                    </label>
+
+                    <select id="color-palette"
+                            name="colorPalette"
+                            class="campo-select">
+
+                        <option value="1"
+                            {% if colorPalette == 1 %}selected{% endif %}>
+                            Verde
+                        </option>
+
+                        <option value="2"
+                            {% if colorPalette == 2 %}selected{% endif %}>
+                            Azul
+                        </option>
+
+                        <option value="3"
+                            {% if colorPalette == 3 %}selected{% endif %}>
+                            Cálido
+                        </option>
+
+                    </select>
+                </div>
+
+                {# Botón para aceptar los cambios #}
+                <div class="acciones-configuracion">
+                    <button type="submit"
+                            id="save-configuration-button"
+                            class="btn-primario-accion">
+                        Aceptar
+                    </button>
+                </div>
+
+            </form>
+
+        {% else %}
+
+            <p class="box-feedback" role="status">
+                No hay hijos o estudiantes asociados a tu cuenta.
+            </p>
+
+        {% endif %}
+
+    </section>
+
+</main>
+{% endblock %}
