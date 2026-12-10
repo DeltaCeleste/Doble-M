@@ -61,6 +61,19 @@
                     </span>
                     <span class="flecha-opcion-menu" aria-hidden="true">➔</span>
                 </a>
+
+                <a href="cambiar_configuracion.php" class="btn-menu-principal">
+                    <span class="icono-opcion-menu" aria-hidden="true">⚙️</span>
+                    <span class="texto-opcion-menu">
+                        <span class="titulo-opcion-menu">
+                            Cambiar Configuración del {% if currentUser.rol == 'familia' %}Hijo{% else %}Estudiante{% endif %}
+                        </span>
+                        <span class="desc-opcion-menu">
+                            Personalizar la agenda y las preferencias del estudiante
+                        </span>
+                    </span>
+                    <span class="flecha-opcion-menu" aria-hidden="true">➔</span>
+                </a>
             </nav>
         </section>
     </main>
