@@ -34,16 +34,6 @@
                 </div>
 
                 <input type="hidden" id="perfil-seleccionado" name="perfil">
-
-                <div class="acciones-eleccion-perfil">
-                    <button type="button"
-                            id="btn-siguiente-perfil"
-                            class="boton-siguiente-perfil"
-                            disabled
-                            aria-label="Continuar a la siguiente pantalla">
-                        <span aria-hidden="true">➡️</span>
-                    </button>
-                </div>
             {% else %}
                 <p>No hay alumnos registrados en esta clase.</p>
             {% endif %}
@@ -52,5 +42,5 @@
 {% endblock %}
 
 {% block scripts %}
-    <script src="../js/elige_perfil.js?v=2" defer></script>
+    <script src="../js/elige_perfil.js?v=3" defer></script>
 {% endblock %}
