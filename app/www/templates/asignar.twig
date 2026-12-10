@@ -1,3 +1,4 @@
+
 {% extends "base.twig" %}
 
 {% block titulo %}Asignar Actividad{% endblock %}
@@ -7,70 +8,156 @@
 {% endblock %}
 
 {% block contenido %}
-    <main id="contenido-principal" class="contenedor-principal">
-        <h1 class="titulo-pagina">Asignar Actividad</h1>
+    <main id="contenido-principal" class="main-body contenedor-formulario-gestion pantalla-asignar">
 
-        {% if success_message %}
-            <div class="alerta-exito" role="status">{{ success_message }}</div>
-        {% endif %}
+        <section class="panel-formulario-gestion" aria-labelledby="titulo-asignacion">
 
-        {% if error_message %}
-            <div class="alerta-error" role="alert">{{ error_message }}</div>
-        {% endif %}
+            <header class="cabecera-formulario-gestion">
+                <h1 id="titulo-asignacion" class="titulo-formulario-gestion">
+                    Asignar actividad
+                </h1>
+            </header>
 
-        <form action="{{ action_url|default('asignar.php') }}" method="POST" class="formulario-tarjeta">
-            <div class="campo-grupo">
-                <label for="id_usuario">Estudiante:</label>
-                <div class="select-wrapper">
-                    <select id="id_usuario" name="id_usuario" required>
-                        <option value="" disabled {{ previous.id_usuario is empty ? 'selected' : '' }}>
+            {% if success_message %}
+                <div class="box-feedback feedback-exito" role="status">
+                    <span class="icono-feedback" aria-hidden="true">✓</span>
+                    <span>{{ success_message }}</span>
+                </div>
+            {% endif %}
+
+            {% if error_message %}
+                <div class="box-feedback feedback-error" role="alert">
+                    <span class="icono-feedback" aria-hidden="true">!</span>
+                    <span>{{ error_message }}</span>
+                </div>
+            {% endif %}
+
+            <form
+                id="assignment-form"
+                class="formulario-gestion"
+                action="{{ action_url|default('asignar.php') }}"
+                method="POST"
+            >
+
+                <div class="form-campo">
+                    <label for="id_usuario" class="etiqueta-campo">
+                        Estudiante
+                    </label>
+
+                    <select
+                        id="id_usuario"
+                        name="id_usuario"
+                        class="campo-select"
+                        required
+                    >
+                        <option value="" disabled
+                            {{ previous.id_usuario is empty ? 'selected' : '' }}>
                             Selecciona un estudiante
                         </option>
+
                         {% for student in student_list %}
-                            <option value="{{ student.id }}" {{ previous.id_usuario == student.id ? 'selected' : '' }}>
+                            <option
+                                value="{{ student.id }}"
+                                {{ previous.id_usuario == student.id ? 'selected' : '' }}
+                            >
                                 {{ student.name }}
                             </option>
                         {% endfor %}
                     </select>
                 </div>
-            </div>
 
-            <div class="campo-grupo">
-                <label for="id_actividad">Actividad:</label>
-                <div class="select-wrapper">
-                    <select id="id_actividad" name="id_actividad" required>
-                        <option value="" disabled {{ previous.id_actividad is empty ? 'selected' : '' }}>
+                <div class="form-campo">
+                    <label for="id_actividad" class="etiqueta-campo">
+                        Actividad
+                    </label>
+
+                    <select
+                        id="id_actividad"
+                        name="id_actividad"
+                        class="campo-select"
+                        required
+                    >
+                        <option value="" disabled
+                            {{ previous.id_actividad is empty ? 'selected' : '' }}>
                             Selecciona una actividad
                         </option>
+
                         {% for activity in activity_list %}
-                            <option value="{{ activity.id_actividad }}" {{ previous.id_actividad == activity.id_actividad ? 'selected' : '' }}>
+                            <option
+                                value="{{ activity.id_actividad }}"
+                                {{ previous.id_actividad == activity.id_actividad ? 'selected' : '' }}
+                            >
                                 {{ activity.nombre_actividad }}
                             </option>
                         {% endfor %}
                     </select>
                 </div>
-            </div>
 
-            <div class="campo-grupo">
-                <label for="fecha">Fecha:</label>
-                <input type="date" id="fecha" name="fecha" min="{{ 'now'|date('Y-m-d') }}" value="{{ previous.fecha|default('now'|date('Y-m-d')) }}" required>
-            </div>
+                <div class="form-campo">
+                    <label for="fecha" class="etiqueta-campo">
+                        Fecha
+                    </label>
 
-            <div class="fila-horas">
-                <div class="campo-grupo">
-                    <label for="hora_inicio">Hora de inicio:</label>
-                    <input type="time" id="hora_inicio" name="hora_inicio" value="{{ previous.hora_inicio|default('') }}" required>
+                    <input
+                        type="date"
+                        id="fecha"
+                        name="fecha"
+                        class="campo-select"
+                        min="{{ 'now'|date('Y-m-d') }}"
+                        value="{{ previous.fecha|default('now'|date('Y-m-d')) }}"
+                        required
+                    >
                 </div>
 
-                <div class="campo-grupo">
-                    <label for="hora_fin">Hora de fin:</label>
-                    <input type="time" id="hora_fin" name="hora_fin" value="{{ previous.hora_fin|default('') }}" required>
-                </div>
-            </div>
+                <fieldset class="grupo-horario-asignacion">
+                    <legend class="etiqueta-campo">
+                        Horario de la actividad
+                    </legend>
 
-            <div class="campo-boton">
-                <button type="submit" class="boton-accion">Asignar</button>
-            </div>
-        </form>
+                    <div class="campos-horario-asignacion">
+
+                        <div class="form-campo">
+                            <label for="hora_inicio" class="etiqueta-campo">
+                                Hora de inicio
+                            </label>
+
+                            <input
+                                type="time"
+                                id="hora_inicio"
+                                name="hora_inicio"
+                                class="campo-select"
+                                value="{{ previous.hora_inicio|default('') }}"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-campo">
+                            <label for="hora_fin" class="etiqueta-campo">
+                                Hora de fin
+                            </label>
+
+                            <input
+                                type="time"
+                                id="hora_fin"
+                                name="hora_fin"
+                                class="campo-select"
+                                value="{{ previous.hora_fin|default('') }}"
+                                required
+                            >
+                        </div>
+
+                    </div>
+                </fieldset>
+
+                <div class="acciones-asignacion">
+                    <button type="submit" class="btn-primario-accion">
+                        Asignar actividad
+                    </button>
+                </div>
+
+            </form>
+
+        </section>
+
     </main>
 {% endblock %}
