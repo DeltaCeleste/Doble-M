@@ -125,6 +125,7 @@ if ($currentUser['id'] != 0 && ($currentUser['rol'] == 'estudiante' || $currentU
 
     $twigLoader = new \Twig\Loader\FilesystemLoader(dirname(__DIR__) . '/templates');
     $twigEnvironment = new \Twig\Environment($twigLoader);
+    $twigEnvironment->addGlobal('paletaSession', $currentUser['paleta_color'] ?? 'azul');
 
     echo $twigEnvironment->render('agenda_diaria.twig', $dailyAgendaData);
 } else {

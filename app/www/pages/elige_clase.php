@@ -2,6 +2,7 @@
 require_once dirname(__DIR__) . '/vendor/autoload.php';
 require_once dirname(__DIR__) . '/services/sesion_manager.php';
 require_once dirname(__DIR__) . '/utils/functions.php';
+cerrarSesion();
 
 $currentUser = cargarSesion();
 $groups      = getAllGroups() ?: [];

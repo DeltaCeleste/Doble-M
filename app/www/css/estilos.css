@@ -1,13 +1,41 @@
 :root {
-    --verde-apagado: #A4BEA7;       /* Destacados y acentos primarios */
-    --azul-pastel-apagado: #ABBBCB; /* Cabeceras de tablas y secciones */
-    --azul-claro: #D1DBE4;          /* Fondos de bloques e indicadores */
+    /* Paleta por defecto: azul */
+    --verde-apagado: #A4BEA7;       /* Destacados, botones activos y acentos primarios */
+    --azul-pastel-apagado: #ABBBCB; /* Barras superior/inferior y botones de acción */
+    --azul-claro: #D1DBE4;          /* Tarjetas, franjas de actividad y bloques */
     --blanco: #FFFFFF;
     --texto-oscuro: #111827;
     --borde-suave: #1E293B;
     --foco-accesible: #0F172A;
 }
 
+/* Tema Verde */
+body.tema-verde {
+    --azul-pastel-apagado: #9EBFA8;
+    --azul-claro: #D3E6D8;
+    --verde-apagado: #7DA88B;
+}
+
+/* Tema Rojo */
+body.tema-rojo {
+    --azul-pastel-apagado: #D9A7A7;
+    --azul-claro: #EED4D4;
+    --verde-apagado: #C78888;
+}
+
+/* Tema Amarillo */
+body.tema-amarillo {
+    --azul-pastel-apagado: #DFCFA0;
+    --azul-claro: #F3EAD0;
+    --verde-apagado: #CBB77C;
+}
+
+/* Tema Rosa */
+body.tema-rosa {
+    --azul-pastel-apagado: #D9AEC4;
+    --azul-claro: #EED8E4;
+    --verde-apagado: #C68EAB;
+}
 *,
 *::before,
 *::after {

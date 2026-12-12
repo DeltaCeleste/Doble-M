@@ -128,7 +128,7 @@ $descriptionText = trim((string) $currentStep['nombre_actividad']);
 if (!empty($currentStep['descripcion'])) {
     $descriptionText .= ': ' . trim((string) $currentStep['descripcion']);
 }
-
+$twig->addGlobal('paletaSession', $user['paleta_color'] ?? 'azul');
 // Renderizar plantilla Twig con variables normalizadas en inglés (camelCase)
 echo $twig->render('detalles_tarea.twig', [
     'topTitle'              => (string) $parentActivity['nombre_actividad'],

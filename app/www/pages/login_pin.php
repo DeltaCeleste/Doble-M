@@ -15,9 +15,8 @@ if (!$estudiante) {
     exit;
 }
 
-$pictogramas = getLoginPictograms();
-$secuenciaCorrecta = getStudentPasswordSequence($estudiante['id_usuario']);
-$longitudPass = !empty($secuenciaCorrecta) ? count($secuenciaCorrecta) : 3;
+$pictogramas  = getLoginPictograms();
+$longitudPass = getStudentPasswordLength($estudiante['id_usuario']);
 
 echo $twig->render('login_pin.twig', [
     'id_estudiante'        => $estudiante['id_usuario'],
@@ -25,7 +24,7 @@ echo $twig->render('login_pin.twig', [
     'foto_estudiante'      => !empty($estudiante['foto']) ? 'data:image/png;base64,' . $estudiante['foto'] : '',
     'pictogramas_opciones' => $pictogramas,
     'longitud_contrasena'  => $longitudPass,
-    'secuencia_esperada'   => implode('-', $secuenciaCorrecta),
+    'secuencia_esperada'   => '',
     'action_url'           => '../api/login_pictograma.php',
     'url_inicio'           => 'elige_clase.php'
 ]);

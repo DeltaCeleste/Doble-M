@@ -8,7 +8,7 @@ $currentUser = cargarSesion();
 
 // Solo pueden acceder Familia y Profesor.
 if (
-    $currentUser['id'] != 0 &&
+    (int) $currentUser['id'] !== 0 &&
     ($currentUser['rol'] === 'familia' || $currentUser['rol'] === 'profesor')
 ) {
     require_once dirname(__DIR__) . '/utils/functions.php';
@@ -27,7 +27,7 @@ if (
     }
 
     // Determinar el estudiante seleccionado.
-    $requestedStudentId = (int) ($_GET['studentId'] ?? $_GET['id_estudiante'] ?? 0);
+    $requestedStudentId = (int) ($_POST['studentId'] ?? $_GET['studentId'] ?? $_GET['id_estudiante'] ?? 0);
     $allowedStudentIds = array_column($associatedStudents, 'id');
 
     if (!empty($allowedStudentIds)) {
@@ -40,9 +40,49 @@ if (
         $studentId = 0;
     }
 
+    // Obtener paletas de color disponibles desde la base de datos.
+    $availableColorPalettes = getAllColorPalettes();
+
+    // Procesar el guardado al enviar el formulario.
+    $feedbackMessage = '';
+    $feedbackType = '';
+
+    if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && $studentId > 0) {
+        $allowWeeklyViewInput = filter_var($_POST['allowWeeklyView'] ?? null, FILTER_VALIDATE_INT);
+        $colorPaletteInput = trim((string) ($_POST['colorPalette'] ?? ''));
+
+        $isValidWeeklyView = $allowWeeklyViewInput !== false && in_array($allowWeeklyViewInput, [0, 1], true);
+        $isValidColorPalette = $colorPaletteInput !== '' && in_array($colorPaletteInput, $availableColorPalettes, true);
+
+        if (!in_array($requestedStudentId, $allowedStudentIds, true)) {
+            $feedbackMessage = 'No tienes permisos para modificar la configuración de este estudiante.';
+            $feedbackType = 'error';
+        } elseif (!$isValidWeeklyView || !$isValidColorPalette) {
+            $feedbackMessage = 'Los valores seleccionados no son válidos.';
+            $feedbackType = 'error';
+        } else {
+            $currentPreferences = getStudentPreferences($studentId);
+            $currentVisualFormat = (string) $currentPreferences['formato_visual'];
+            $currentAllowTime = (int) $currentPreferences['permitir_tiempo'];
+
+            $isSaved = saveStudentPreferences(
+                $studentId,
+                $currentVisualFormat,
+                $allowWeeklyViewInput,
+                $currentAllowTime,
+                $colorPaletteInput
+            );
+
+            $feedbackMessage = $isSaved
+                ? 'Configuración guardada correctamente.'
+                : 'No se pudo guardar la configuración en este momento.';
+            $feedbackType = $isSaved ? 'success' : 'error';
+        }
+    }
+
     // Valores predeterminados de la configuración.
     $allowWeeklyView = 1;
-    $colorPalette = null;
+    $colorPalette = $availableColorPalettes[0] ?? null;
 
     // Recuperar las preferencias del estudiante seleccionado.
     if ($studentId > 0) {
@@ -60,7 +100,10 @@ if (
         'associatedStudents' => $associatedStudents,
         'studentId' => $studentId,
         'allowWeeklyView' => $allowWeeklyView,
+        'feedbackMessage' => $feedbackMessage,
+        'feedbackType' => $feedbackType,
         'colorPalette' => $colorPalette,
+        'colorPalettes' => $availableColorPalettes,
         'url_inicio' => $currentUser['rol'] === 'familia'
             ? 'menu_familia.php'
             : 'agenda_profesor.php',
