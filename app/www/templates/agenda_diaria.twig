@@ -67,26 +67,28 @@
         {% endif %}
 
         {# Navegación accesible por días para consultar fechas anteriores, posteriores o elegir fecha (Tarea F5.3) #}
-        <nav class="navegacion-dias" aria-label="Seleccionar día de la agenda">
-            <a href="{{ previousDateUrl }}" class="btn-dia-nav" aria-label="Ver día anterior">
-                ⬅️ Día anterior
-            </a>
+        {% if semanal == 1 %}
+            <nav class="navegacion-dias" aria-label="Seleccionar día de la agenda">
+                <a href="{{ previousDateUrl }}" class="btn-dia-nav" aria-label="Ver día anterior">
+                    ⬅️ Día anterior
+                </a>
 
-            <form action="agenda_diaria.php" method="GET" class="date-picker-form">
-                {% if userRole != 'estudiante' and studentId > 0 %}
-                    <input type="hidden" name="studentId" value="{{ studentId }}">
-                {% endif %}
-                <label for="agenda-date-picker" class="sr-only">Elegir fecha</label>
-                <input type="date" id="agenda-date-picker" name="date" class="agenda-date-input" value="{{ selectedDate }}">
-                <button type="submit" class="agenda-date-submit">
-                    Ir
-                </button>
-            </form>
+                <form action="agenda_diaria.php" method="GET" class="date-picker-form">
+                    {% if userRole != 'estudiante' and studentId > 0 %}
+                        <input type="hidden" name="studentId" value="{{ studentId }}">
+                    {% endif %}
+                    <label for="agenda-date-picker" class="sr-only">Elegir fecha</label>
+                    <input type="date" id="agenda-date-picker" name="date" class="agenda-date-input" value="{{ selectedDate }}">
+                    <button type="submit" class="agenda-date-submit">
+                        Ir
+                    </button>
+                </form>
 
-            <a href="{{ nextDateUrl }}" class="btn-dia-nav" aria-label="Ver día siguiente">
-                Día siguiente ➡️
-            </a>
-        </nav>
+                <a href="{{ nextDateUrl }}" class="btn-dia-nav" aria-label="Ver día siguiente">
+                    Día siguiente ➡️
+                </a>
+            </nav>
+        {% endif %}
     </section>
 
     {# Listado principal de actividades programadas para el día seleccionado #}

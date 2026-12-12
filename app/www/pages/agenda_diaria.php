@@ -99,6 +99,9 @@ if ($currentUser['id'] != 0 && ($currentUser['rol'] == 'estudiante' || $currentU
         ? $dayNames[(int) date('w', $currentTimestamp)] . ', ' . date('j', $currentTimestamp) . ' de ' . $monthNames[(int) date('n', $currentTimestamp) - 1]
         : $selectedDate;
 
+    //Obtenemos su preferencia semanal
+    $studentPreferences = getStudentPreferences($studentId);
+
     // Preparar datos para la plantilla Twig
     $dailyAgendaData = [
         'logoUrl' => '',
@@ -117,6 +120,7 @@ if ($currentUser['id'] != 0 && ($currentUser['rol'] == 'estudiante' || $currentU
         'url_siguiente' => $nextActionUrl,
         'aria_siguiente' => $nextActionAria,
         'studentId' => $studentId,
+        'semanal' => $studentPreferences['permite_vista_semanal'],
         'url_inicio' => 'elige_clase.php',
         'url_agenda' => 'agenda_diaria.php' . ($studentId > 0 ? '?id_estudiante=' . $studentId : '')
     ];
@@ -129,6 +133,6 @@ if ($currentUser['id'] != 0 && ($currentUser['rol'] == 'estudiante' || $currentU
 
     echo $twigEnvironment->render('agenda_diaria.twig', $dailyAgendaData);
 } else {
-    header('Location: ../test.php');
+    header('Location: ../pages/elige_clase.php');
     exit();
 }

@@ -57,10 +57,10 @@
 
                         {% for student in student_list %}
                             <option
-                                value="{{ student.id }}"
-                                {{ previous.id_usuario == student.id ? 'selected' : '' }}
+                                value="{{ student.id_usuario }}"
+                                {{ previous.id_usuario == student.id_usuario ? 'selected' : '' }}
                             >
-                                {{ student.name }}
+                                {{ student.nombre_usuario }}
                             </option>
                         {% endfor %}
                     </select>

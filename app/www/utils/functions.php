@@ -799,6 +799,36 @@
 
         return $activities;
     }
+
+    function getActivitiesByCreator($creatorId){
+         $conn = connect();
+
+        $stmt = "SELECT a.id_actividad, a.nombre_actividad
+                    FROM agenda.actividad a
+                    INNER JOIN agenda.crea c ON a.id_actividad = c.id_actividad
+                    WHERE c.id_creador = ?
+                    ORDER BY a.nombre_actividad ASC;";
+
+
+        $prepare = $conn->prepare($stmt);
+        $prepare->bind_param("i", $creatorId);
+        $prepare->execute();
+        $result = $prepare->get_result();
+
+        $activities = array();
+        if ($result && $result->num_rows > 0) {
+            while ($row = $result->fetch_assoc()) {
+                $activities[] = $row;
+            }
+        }
+
+        if ($result) {
+            $result->close();
+        }
+        disconnect($conn);
+
+        return $activities;
+    }
     
 
     // Comprueba si existe una actividad por su ID
@@ -1416,7 +1446,8 @@ function getStudentPasswordSequence($studentId) {
 
     return $result;
 }
-    function insertActivityCreator($creatorId, $activityId) {
+
+function insertActivityCreator($creatorId, $activityId) {
     $conn = connect();
     $prepare = $conn->prepare("INSERT INTO agenda.crea (id_creador, id_actividad) VALUES (?, ?);");
     $prepare->bind_param("ii", $creatorId, $activityId);
@@ -1426,15 +1457,15 @@ function getStudentPasswordSequence($studentId) {
     return $ok;
 }
 
-    function insertActivityStep($parentId, $stepNum, $stepActivityId) {
-        $conn = connect();
-        $prepare = $conn->prepare("INSERT INTO agenda.paso_actividad (id_padre, num_paso, id_paso) VALUES (?, ?, ?);");
-        $prepare->bind_param("iii", $parentId, $stepNum, $stepActivityId);
-        $ok = $prepare->execute();
-        $prepare->close();
-        disconnect($conn);
-        return $ok;
-    }
+function insertActivityStep($parentId, $stepNum, $stepActivityId) {
+    $conn = connect();
+    $prepare = $conn->prepare("INSERT INTO agenda.paso_actividad (id_padre, num_paso, id_paso) VALUES (?, ?, ?);");
+    $prepare->bind_param("iii", $parentId, $stepNum, $stepActivityId);
+    $ok = $prepare->execute();
+    $prepare->close();
+    disconnect($conn);
+    return $ok;
+}
 
     // Marcar actividad identificada por un id, como completada para un estudiante, con una fecha y hora de inicio dadas
     function checkAssignment($userId, $activityId, $date, $startTime){
