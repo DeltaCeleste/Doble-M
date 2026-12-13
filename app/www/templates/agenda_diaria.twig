@@ -87,7 +87,21 @@
                 Día siguiente ➡️
             </a>
         </nav>
+
+        {% if userRole == 'estudiante' %}
+            <div class="acciones-agenda-estudiante">
+                <a href="crear_actividad.php"
+                class="btn-crear-actividad-estudiante">
+                    <span class="icono-crear-actividad" aria-hidden="true">
+                        <span>+</span>
+                    </span>
+                    <span>Crear actividad</span>
+                </a>
+            </div>
+        {% endif %}
     </section>
+
+    
 
     {# Listado principal de actividades programadas para el día seleccionado #}
     <main id="main-content" class="lista-actividades" tabindex="-1" aria-label="Actividades del día">

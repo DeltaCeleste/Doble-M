@@ -5,12 +5,19 @@ require_once dirname(__DIR__) . '/utils/functions.php';
 
 $currentUser = cargarSesion();
 
-if ($currentUser['id'] == 0 || !in_array($currentUser['rol'], ['profesor', 'familia'], true)) {
+if (
+    $currentUser['id'] == 0 ||
+    !in_array($currentUser['rol'], ['profesor', 'familia', 'estudiante'], true)
+    ) {
     header('Location: elige_clase.php');
     exit();
-}
+    } 
 
-$parentMenuUrl   = ($currentUser['rol'] === 'familia') ? 'menu_familia.php' : 'agenda_profesor.php';
+$parentMenuUrl = match ($currentUser['rol']) {
+    'familia' => 'menu_familia.php',
+    'estudiante' => 'agenda_diaria.php',
+    default => 'agenda_profesor.php',
+};
 $feedbackMessage = '';
 $hasError        = false;
 
