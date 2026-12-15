@@ -380,6 +380,70 @@ body {
     white-space: nowrap;
 }
 
+/* BOTÓN CREAR ACTIVIDAD (ESTUDIANTE) */
+
+.acciones-agenda-estudiante {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding: 18px 16px 24px;
+}
+
+.btn-crear-actividad-estudiante {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 56px;
+    min-width: 240px;
+    padding: 10px 24px;
+    background-color: var(--verde-apagado);
+    color: var(--texto-oscuro);
+    border: 2px solid var(--borde-suave);
+    border-radius: 18px;
+    font-family: 'Atkinson Hyperlegible', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 0.2s ease,
+                transform 0.2s ease;
+}
+
+.icono-crear-actividad {
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--blanco);
+    border: 2px solid var(--borde-suave);
+    border-radius: 50%;
+    font-size: 26px;
+    line-height: 1;
+}
+
+.btn-crear-actividad-estudiante:hover {
+    background-color: #91AE96;
+}
+
+.btn-crear-actividad-estudiante:focus-visible {
+    outline: 4px solid var(--foco-accesible);
+    outline-offset: 4px;
+}
+
+@media (max-width: 600px) {
+    .btn-crear-actividad-estudiante {
+        width: 100%;
+        max-width: 360px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .btn-crear-actividad-estudiante {
+        transition: none;
+    }
+}
+
 /* ==========================================================================
    DETALLE DE TAREA
    ========================================================================== */
@@ -1964,6 +2028,11 @@ button:focus-visible,
     background-color: var(--azul-pastel-apagado);
 }
 
+/* Ocultar la flecha inferior únicamente en Crear Actividad */
+.app-pantalla:has(.pantalla-crear-actividad) .barra-inferior .caja-icono {
+    display: none;
+}
+
 /* Pantalla 2: Añadir Tareas a una Actividad */
 .pantalla-anadir-tareas {
     flex: 1;
@@ -2073,7 +2142,6 @@ button:focus-visible,
     gap: 14px;
 }
 
-
 .campo-nombre-tarea {
     flex: 1;
 }
@@ -2098,6 +2166,7 @@ button:focus-visible,
 .campo-descripcion-tarea {
     min-height: 64px;
 }
+
 
 /* ==========================================================================
    REGISTRO DE USUARIO (ADMIN)
