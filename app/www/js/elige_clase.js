@@ -1,30 +1,42 @@
 document.addEventListener('DOMContentLoaded', () => {
-    const opcionesClase = document.querySelectorAll('.opcion-clase');
-    const grupoSeleccionado = document.getElementById('grupo-seleccionado');
+    const classOptions = document.querySelectorAll('.opcion-clase');
+    const selectedGroupInput = document.getElementById('grupo-seleccionado');
+    const nextButton = document.getElementById('btn-siguiente-clase');
 
-    if (!opcionesClase.length) {
+    if (!classOptions.length || !nextButton) {
         return;
     }
 
-    opcionesClase.forEach(opcion => {
-        opcion.addEventListener('click', () => {
-            // Desmarcar todas las opciones
-            opcionesClase.forEach(elemento => {
-                elemento.setAttribute('aria-pressed', 'false');
+    let selectedGroupId = '';
+
+    classOptions.forEach(option => {
+        option.addEventListener('click', () => {
+            // Desmarcar todas las opciones y quitar clase visual activa
+            classOptions.forEach(item => {
+                item.setAttribute('aria-pressed', 'false');
+                item.classList.remove('is-selected');
             });
 
-            // Marcar la clase seleccionada
-            opcion.setAttribute('aria-pressed', 'true');
+            // Marcar la clase seleccionada y habilitar el botón Continuar
+            option.setAttribute('aria-pressed', 'true');
+            option.classList.add('is-selected');
 
-            const idGrupo = opcion.dataset.idGrupo;
+            selectedGroupId = option.dataset.idGrupo || '';
 
-            if (grupoSeleccionado) {
-                grupoSeleccionado.value = idGrupo;
+            if (selectedGroupInput) {
+                selectedGroupInput.value = selectedGroupId;
             }
 
-            // Redirigir a la siguiente página enviando el ID del grupo
-            // Cambia 'siguiente_pagina.php' por la ruta real de tu destino
-            window.location.href = `elige_perfil.php?id_grupo=${encodeURIComponent(idGrupo)}`;
+            nextButton.disabled = !selectedGroupId;
         });
+    });
+
+    nextButton.addEventListener('click', () => {
+        if (!selectedGroupId) {
+            return;
+        }
+
+        // Redirigir a la selección de perfil enviando el ID del grupo elegido
+        window.location.href = `elige_perfil.php?id_grupo=${encodeURIComponent(selectedGroupId)}`;
     });
 });

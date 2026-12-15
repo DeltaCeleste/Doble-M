@@ -1,46 +1,49 @@
 document.addEventListener('DOMContentLoaded', () => {
-    const opcionesPerfil = document.querySelectorAll('.opcion-perfil');
-    const perfilSeleccionado = document.getElementById('perfil-seleccionado');
+    const profileOptions = document.querySelectorAll('.opcion-perfil');
+    const selectedProfileInput = document.getElementById('perfil-seleccionado');
 
-    if (!opcionesPerfil.length) {
+    if (!profileOptions.length) {
         return;
     }
 
-    opcionesPerfil.forEach(opcion => {
-        opcion.addEventListener('click', () => {
-            opcionesPerfil.forEach(elemento => {
-                elemento.setAttribute('aria-pressed', 'false');
+    profileOptions.forEach(option => {
+        option.addEventListener('click', () => {
+            // Desmarcar todas las opciones de perfil
+            profileOptions.forEach(item => {
+                item.setAttribute('aria-pressed', 'false');
             });
 
-            opcion.setAttribute('aria-pressed', 'true');
+            // Marcar el perfil seleccionado
+            option.setAttribute('aria-pressed', 'true');
 
-            const idUsuario = opcion.dataset.idUsuario || opcion.dataset.perfil || opcion.dataset.id || '';
-            const formatoSeleccionado = (opcion.dataset.formatoVisual || 'picto').toLowerCase().trim();
+            const selectedUserId = option.dataset.idUsuario || option.dataset.perfil || option.dataset.id || '';
+            const selectedFormat = (option.dataset.formatoVisual || 'picto').toLowerCase().trim();
 
-            if (!idUsuario) {
+            if (!selectedUserId) {
                 return;
             }
 
-            if (perfilSeleccionado) {
-                perfilSeleccionado.value = idUsuario;
+            if (selectedProfileInput) {
+                selectedProfileInput.value = selectedUserId;
             }
 
-            const parametros = new URLSearchParams(window.location.search);
-            const idGrupo = parametros.get('id_grupo');
+            const searchParams = new URLSearchParams(window.location.search);
+            const groupId = searchParams.get('id_grupo');
 
-            const paginaDestino = (formatoSeleccionado === 'texto')
+            // Elegir pantalla de acceso según el formato visual del estudiante
+            const targetPage = (selectedFormat === 'texto')
                 ? 'login_estudiante.php'
                 : 'login_pin.php';
 
-            const destino = new URL(paginaDestino, window.location.href);
+            const destinationUrl = new URL(targetPage, window.location.href);
 
-            if (idGrupo) {
-                destino.searchParams.set('id_grupo', idGrupo);
+            if (groupId) {
+                destinationUrl.searchParams.set('id_grupo', groupId);
             }
 
-            destino.searchParams.set('id_usuario', idUsuario);
+            destinationUrl.searchParams.set('id_usuario', selectedUserId);
 
-            window.location.href = destino.href;
+            window.location.href = destinationUrl.href;
         });
     });
 });

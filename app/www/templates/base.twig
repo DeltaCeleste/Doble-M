@@ -10,8 +10,9 @@
     <link rel="stylesheet" href="../css/estilos.css">
     {% block estilos_extra %}{% endblock %}
 </head>
-{% set temaActual = (
-    paletaColor
+{% set activeTheme = (
+    themePalette
+    ?? paletaColor
     ?? paleta_color
     ?? preferences.paleta_color
     ?? studentPreferences.paleta_color
@@ -19,7 +20,7 @@
     ?? paletaSession
     ?? 'azul'
 )|lower|trim %}
-<body class="tema-{{ temaActual ?: 'azul' }}">
+<body class="tema-{{ activeTheme ?: 'azul' }}">
 
     <a href="{% block enlace_salto %}#contenido-principal{% endblock %}" class="salto-contenido">
         {% block texto_salto %}Saltar al contenido principal{% endblock %}
@@ -28,11 +29,15 @@
     <div class="app-pantalla">
         <header class="barra-superior" role="banner">
             {% block boton_inicio %}
+                {% set resolvedHomeUrl = homeUrl|default(url_inicio|default('elige_clase.php')) %}
+                {% set resolvedHomeAria = homeAriaLabel|default(aria_inicio|default('Ir al inicio')) %}
                 <nav aria-label="Navegación superior">
-                    <a href="{{ url_inicio|default('elige_clase.php') }}"
+                    <a href="{{ resolvedHomeUrl }}"
                        class="caja-icono"
-                       aria-label="{{ aria_inicio|default('Ir al inicio') }}">
-                        {% if logo_url is defined and logo_url %}
+                       aria-label="{{ resolvedHomeAria }}">
+                        {% if logoUrl is defined and logoUrl %}
+                            <img src="{{ logoUrl }}" alt="">
+                        {% elseif logo_url is defined and logo_url %}
                             <img src="{{ logo_url }}" alt="">
                         {% else %}
                             <span class="emoji-barra" aria-hidden="true">🏠</span>
@@ -55,20 +60,25 @@
 
         <div id="panel-menu" class="panel-menu" role="region" aria-label="Opciones de navegación" hidden>
             {% block opciones_menu %}
-                <a href="{{ url_agenda|default('agenda_diaria.php') }}" class="enlace-menu">Agenda diaria</a>
-                <a href="{{ url_siguiente|default(nextDateUrl|default('agenda_diaria.php')) }}" class="enlace-menu">Siguiente</a>
+                {% set resolvedAgendaUrl = agendaUrl|default(url_agenda|default('agenda_diaria.php')) %}
+                {% set resolvedNextUrl = nextUrl|default(url_siguiente|default(nextDateUrl|default('agenda_diaria.php'))) %}
+                <a href="{{ resolvedAgendaUrl }}" class="enlace-menu">Agenda diaria</a>
+                <a href="{{ resolvedNextUrl }}" class="enlace-menu">Siguiente</a>
             {% endblock %}
         </div>
 
         {% block contenido %}{% endblock %}
 
         <footer class="barra-inferior" role="contentinfo">
+            {% set resolvedNextUrl = nextUrl|default(url_siguiente|default(nextDateUrl|default('agenda_diaria.php'))) %}
+            {% set resolvedNextAria = nextAriaLabel|default(aria_siguiente|default('Ir a la siguiente sección')) %}
+            {% set resolvedBottomIcon = bottomIconUrl|default(icono_inferior_url|default('')) %}
             <nav aria-label="Navegación inferior">
-                <a href="{{ url_siguiente|default(nextDateUrl|default('agenda_diaria.php')) }}"
+                <a href="{{ resolvedNextUrl }}"
                    class="caja-icono"
-                   aria-label="{{ aria_siguiente|default('Ir a la siguiente sección') }}">
-                    {% if icono_inferior_url is defined and icono_inferior_url %}
-                        <img src="{{ icono_inferior_url }}" alt="">
+                   aria-label="{{ resolvedNextAria }}">
+                    {% if resolvedBottomIcon %}
+                        <img src="{{ resolvedBottomIcon }}" alt="">
                     {% else %}
                         <span class="emoji-barra" aria-hidden="true">➡️</span>
                     {% endif %}

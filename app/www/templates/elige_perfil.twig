@@ -1,7 +1,6 @@
 {% extends "base.twig" %}
-
-{% set url_inicio = 'elige_clase.php' %}
-{% set aria_inicio = 'Volver a elegir clase' %}
+{# Eliminar el icono de inicio en la selección de perfil (SCRUM-224) #}
+{% block boton_inicio %}<div aria-hidden="true"></div>{% endblock %}
 
 {% block titulo %}Inicio de Sesión - Doble Agenda{% endblock %}
 

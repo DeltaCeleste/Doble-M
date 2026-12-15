@@ -2,20 +2,20 @@
 
 {# Configurar navegación del botón de inicio según el rol activo (SCRUM-223) #}
 {% if userRole == 'profesor' %}
-    {% set url_inicio = 'agenda_profesor.php' %}
-    {% set aria_inicio = 'Volver al menú del profesorado' %}
+    {% set homeUrl = 'agenda_profesor.php' %}
+    {% set homeAriaLabel = 'Volver al menú del profesorado' %}
 {% elseif userRole == 'familia' %}
-    {% set url_inicio = 'menu_familia.php' %}
-    {% set aria_inicio = 'Volver al menú de familia' %}
+    {% set homeUrl = 'menu_familia.php' %}
+    {% set homeAriaLabel = 'Volver al menú de familia' %}
 {% else %}
-    {% set url_inicio = '../services/logout.php' %}
-    {% set aria_inicio = 'Cerrar sesión y volver a elegir clase' %}
+    {% set homeUrl = '../services/logout.php' %}
+    {% set homeAriaLabel = 'Cerrar sesión y volver a elegir clase' %}
 {% endif %}
 
 {% block titulo %}Agenda{% endblock %}
 
 {% block opciones_menu %}
-    <a href="{{ url_agenda|default('agenda_diaria.php') }}" class="enlace-menu">Agenda diaria</a>
+    <a href="{{ agendaUrl|default('agenda_diaria.php') }}" class="enlace-menu">Agenda diaria</a>
     <a href="../services/logout.php" class="enlace-menu">Cerrar sesión</a>
 {% endblock %}
 
@@ -67,7 +67,7 @@
         {% endif %}
 
         {# Navegación accesible por días para consultar fechas anteriores, posteriores o elegir fecha (Tarea F5.3) #}
-        {% if semanal == 1 %}
+        {% if weeklyEnabled == 1 %}
             <nav class="navegacion-dias" aria-label="Seleccionar día de la agenda">
                 <a href="{{ previousDateUrl }}" class="btn-dia-nav" aria-label="Ver día anterior">
                     ⬅️ Día anterior
@@ -90,7 +90,7 @@
             </nav>
         {% endif %}
 
-        {% if userRole in ['profesor', 'familia'] or (userRole == 'estudiante' and visualFormat == 'texto' and semanal == 1) %}
+        {% if userRole in ['profesor', 'familia'] or (userRole == 'estudiante' and visualFormat == 'texto' and weeklyEnabled == 1) %}
             <div class="acciones-agenda-estudiante">
                 <a href="crear_actividad.php"
                    class="btn-crear-actividad-estudiante">
@@ -108,12 +108,12 @@
         {% if activitiesList is not empty %}
             <ul class="lista-actividades-ul">
                 {% for activityItem in activitiesList %}
-                    {% set estaCompletada = activityItem.isCompleted|default(false) %}
+                    {% set isCompleted = activityItem.isCompleted|default(false) %}
                     <li class="item-actividad">
                         <a href="{{ activityItem.url|default('#tarea-' ~ activityItem.id) }}"
-                           class="franja-actividad {{ activityItem.isActive ? 'es-activa' : '' }} {{ estaCompletada ? 'es-completada' : '' }}"
+                           class="franja-actividad {{ activityItem.isActive ? 'es-activa' : '' }} {{ isCompleted ? 'es-completada' : '' }}"
                            data-activity-id="{{ activityItem.id }}"
-                           aria-label="Hora {{ activityItem.time }}, actividad {{ activityItem.name }}{{ estaCompletada ? ', completada' : '' }}{{ activityItem.isActive ? ', actividad actual' : '' }}">
+                           aria-label="Hora {{ activityItem.time }}, actividad {{ activityItem.name }}{{ isCompleted ? ', completada' : '' }}{{ activityItem.isActive ? ', actividad actual' : '' }}">
 
                             <span class="circulo-hora" aria-hidden="true">
                                 <time datetime="{{ activityItem.time }}">{{ activityItem.time }}</time>
@@ -126,7 +126,7 @@
                                 <span class="texto-actividad">{{ activityItem.name }}</span>
                             </span>
 
-                            {% if estaCompletada %}
+                            {% if isCompleted %}
                                 <span class="badge-completada" aria-hidden="true">✓ Completada</span>
                             {% endif %}
                         </a>

@@ -99,8 +99,9 @@ if ($currentUser['id'] != 0 && ($currentUser['rol'] == 'estudiante' || $currentU
         ? $dayNames[(int) date('w', $currentTimestamp)] . ', ' . date('j', $currentTimestamp) . ' de ' . $monthNames[(int) date('n', $currentTimestamp) - 1]
         : $selectedDate;
 
-    //Obtenemos su preferencia semanal
-    $studentPreferences = getStudentPreferences($studentId);
+    // Obtener preferencia de vista semanal de forma segura
+    $studentPreferences = $studentId > 0 ? getStudentPreferences($studentId) : null;
+    $weeklyEnabled = (int) ($studentPreferences['permite_vista_semanal'] ?? 0);
 
     // Preparar datos para la plantilla Twig
     $dailyAgendaData = [
@@ -117,12 +118,12 @@ if ($currentUser['id'] != 0 && ($currentUser['rol'] == 'estudiante' || $currentU
         'selectedDate' => $selectedDate,
         'previousDateUrl' => $previousDateUrl,
         'nextDateUrl' => $nextDateUrl,
-        'url_siguiente' => $nextActionUrl,
-        'aria_siguiente' => $nextActionAria,
+        'nextUrl' => $nextActionUrl,
+        'nextAriaLabel' => $nextActionAria,
         'studentId' => $studentId,
-        'semanal' => $studentPreferences['permite_vista_semanal'],
-        'url_inicio' => 'elige_clase.php',
-        'url_agenda' => 'agenda_diaria.php' . ($studentId > 0 ? '?id_estudiante=' . $studentId : '')
+        'weeklyEnabled' => $weeklyEnabled,
+        'homeUrl' => 'elige_clase.php',
+        'agendaUrl' => 'agenda_diaria.php' . ($studentId > 0 ? '?id_estudiante=' . $studentId : '')
     ];
 
     require_once dirname(__DIR__) . '/vendor/autoload.php';

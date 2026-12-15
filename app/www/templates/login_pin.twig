@@ -1,5 +1,6 @@
 {% extends "base.twig" %}
-
+{# Eliminar el icono de inicio en el inicio de sesión con pictogramas (SCRUM-224) #}
+{% block boton_inicio %}<div aria-hidden="true"></div>{% endblock %}
 
 {% block estilos %}
     <link rel="stylesheet" href="../css/login_pin.css">

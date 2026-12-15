@@ -915,16 +915,21 @@ button:focus-visible,
     flex-shrink: 0;
 }
 
+/* SCRUM-226: pulsante Continuar dimensionato per il testo senza sbordare */
 .boton-siguiente-clase {
-    width: clamp(64px, 9vw, 96px);
+    width: auto;
+    min-width: 120px;
     min-height: 52px;
-    display: flex;
+    padding: 10px 24px;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
     background-color: var(--blanco);
     border: 2px solid var(--texto-oscuro);
     border-radius: 10px;
-    font-size: clamp(1.5rem, 3dvh, 2rem);
+    font-size: clamp(1.15rem, 2vw, 1.5rem);
+    font-weight: 600;
+    white-space: nowrap;
     cursor: pointer;
 }
 
@@ -2755,16 +2760,18 @@ button:focus-visible,
     }
 }
 
-/* T1.3: Indicazione visiva attività completata */
+/* SCRUM-225 / SCRUM-226: mantener visible el estado completado y el texto sin recortes */
 .franja-actividad.es-completada {
     background-color: #eafaf1;
     border-left: 6px solid #2e7d32;
-    opacity: 0.92;
+    opacity: 0.95;
 }
 
 .franja-actividad.es-completada .texto-actividad {
     text-decoration: line-through;
-    color: #2e5a36;
+    color: #1f4d26;
+    white-space: normal;
+    overflow-wrap: anywhere;
 }
 
 .badge-completada {
@@ -2773,9 +2780,10 @@ button:focus-visible,
     border-radius: 999px;
     background-color: #2e7d32;
     color: #ffffff;
-    font-size: 0.85rem;
+    font-size: 0.9rem;
     font-weight: 700;
     white-space: nowrap;
+    flex-shrink: 0;
 }
 
 /* Forza riempimento foto aula e stile card (T1.4) */

@@ -1417,55 +1417,55 @@ function getStudentPasswordSequence($studentId) {
     // Asignación actividades --------------------------------------------------------------------------
     // Inserta la asignación de la actividad al alumno en una fecha y tramo horario
     function insertActivityAssignment($userId, $activityId, $date, $startTime, $endTime, $main = 0) {
-    if (assignmentExists($userId, $activityId, $date, $startTime)) {
-        return false;
-    }
-
-    // Comprueba solapamiento solo en la actividad principal ($main === 1)
-    if ((int) $main === 1 && !validTime($userId, $activityId, $date, $startTime, $endTime)) {
-        return false;
-    }
-
-    $conn = connect();
-
-    $stmt = "INSERT INTO agenda.asignacion_actividad (id_usuario, id_actividad, fecha, hora_inicio, hora_fin, principal) 
-             VALUES (?, ?, ?, ?, ?, ?);";
-    $prepare = $conn->prepare($stmt);
-    $prepare->bind_param("iisssi", $userId, $activityId, $date, $startTime, $endTime, $main);
-    $result = $prepare->execute();
-
-    $prepare->close();
-    disconnect($conn);
-
-    if ($result && (int) $main === 1) {
-        $steps = getActivitySteps($activityId);
-        foreach ($steps as $step) {
-            insertActivityAssignment($userId, $step['id_paso'], $date, $startTime, $endTime, 0);
+        if (assignmentExists($userId, $activityId, $date, $startTime)) {
+            return false;
         }
+
+        // Comprueba solapamiento solo en la actividad principal ($main === 1)
+        if ((int) $main === 1 && !validTime($userId, $date, $startTime, $endTime)) {
+            return false;
+        }
+
+        $conn = connect();
+
+        $stmt = "INSERT INTO agenda.asignacion_actividad (id_usuario, id_actividad, fecha, hora_inicio, hora_fin, principal) 
+                 VALUES (?, ?, ?, ?, ?, ?);";
+        $prepare = $conn->prepare($stmt);
+        $prepare->bind_param("iisssi", $userId, $activityId, $date, $startTime, $endTime, $main);
+        $result = $prepare->execute();
+
+        $prepare->close();
+        disconnect($conn);
+
+        if ($result && (int) $main === 1) {
+            $steps = getActivitySteps($activityId);
+            foreach ($steps as $step) {
+                insertActivityAssignment($userId, $step['id_paso'], $date, $startTime, $endTime, 0);
+            }
+        }
+
+        return $result;
     }
 
-    return $result;
-}
+    function insertActivityCreator($creatorId, $activityId) {
+        $conn = connect();
+        $prepare = $conn->prepare("INSERT INTO agenda.crea (id_creador, id_actividad) VALUES (?, ?);");
+        $prepare->bind_param("ii", $creatorId, $activityId);
+        $ok = $prepare->execute();
+        $prepare->close();
+        disconnect($conn);
+        return $ok;
+    }
 
-function insertActivityCreator($creatorId, $activityId) {
-    $conn = connect();
-    $prepare = $conn->prepare("INSERT INTO agenda.crea (id_creador, id_actividad) VALUES (?, ?);");
-    $prepare->bind_param("ii", $creatorId, $activityId);
-    $ok = $prepare->execute();
-    $prepare->close();
-    disconnect($conn);
-    return $ok;
-}
-
-function insertActivityStep($parentId, $stepNum, $stepActivityId) {
-    $conn = connect();
-    $prepare = $conn->prepare("INSERT INTO agenda.paso_actividad (id_padre, num_paso, id_paso) VALUES (?, ?, ?);");
-    $prepare->bind_param("iii", $parentId, $stepNum, $stepActivityId);
-    $ok = $prepare->execute();
-    $prepare->close();
-    disconnect($conn);
-    return $ok;
-}
+    function insertActivityStep($parentId, $stepNum, $stepActivityId) {
+        $conn = connect();
+        $prepare = $conn->prepare("INSERT INTO agenda.paso_actividad (id_padre, num_paso, id_paso) VALUES (?, ?, ?);");
+        $prepare->bind_param("iii", $parentId, $stepNum, $stepActivityId);
+        $ok = $prepare->execute();
+        $prepare->close();
+        disconnect($conn);
+        return $ok;
+    }
 
     // Marcar actividad identificada por un id, como completada para un estudiante, con una fecha y hora de inicio dadas
     function checkAssignment($userId, $activityId, $date, $startTime){
