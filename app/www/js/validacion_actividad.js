@@ -9,8 +9,8 @@ document.addEventListener('DOMContentLoaded', () => {
     activityForm.addEventListener('submit', (event) => {
         let hasErrors = false;
 
-        // Captura de los campos definidos en el wireframe iPad — Crear Actividad
         const nameInput = document.getElementById('nombre-actividad');
+        const studentSelect = document.getElementById('id_usuario');
         const dateInput = document.getElementById('fecha-actividad');
         const startTimeInput = document.getElementById('hora-inicio');
         const endTimeInput = document.getElementById('hora-fin');
@@ -21,38 +21,55 @@ document.addEventListener('DOMContentLoaded', () => {
             errorContainer.innerHTML = '';
             errorContainer.style.display = 'none';
         }
-        limpiarResaltados([nameInput, dateInput, startTimeInput, endTimeInput]);
+        limpiarResaltados([nameInput, studentSelect, dateInput, startTimeInput, endTimeInput]);
 
         const errors = [];
+        const hasDate = Boolean(dateInput && dateInput.value);
+        const hasStudent = Boolean(studentSelect && studentSelect.value);
 
-        // 1. Nombre de actividad obligatorio (RF12)
+        // 1. Nombre de actividad siempre obligatorio
         if (!nameInput || !nameInput.value.trim()) {
             errors.push('El nombre de la actividad es un campo obligatorio.');
             resaltarCampo(nameInput);
             hasErrors = true;
         }
 
-        // 2. Fecha de realización obligatoria (RF12)
-        if (!dateInput || !dateInput.value) {
-            errors.push('Debe indicar la fecha de realización de la actividad.');
+        // 2. Si selecciona estudiante (profesor/familia), también debe poner fecha
+        if (hasStudent && !hasDate) {
+            errors.push('Si selecciona un estudiante para asignar la actividad, debe indicar la fecha.');
             resaltarCampo(dateInput);
             hasErrors = true;
         }
 
-        // 3. Horarios obligatorios
-        if (!startTimeInput || !startTimeInput.value) {
-            errors.push('Debe especificar la hora de inicio.');
-            resaltarCampo(startTimeInput);
-            hasErrors = true;
+        // 3. Si pone fecha, entonces sí se exigen estudiante (en profe/familia) y horas (igual que en asignar.php)
+        if (hasDate) {
+            const today = new Date().toISOString().split('T')[0];
+            if (dateInput.value < today) {
+                errors.push('La fecha no puede ser anterior a hoy.');
+                resaltarCampo(dateInput);
+                hasErrors = true;
+            }
+
+            if (studentSelect && !hasStudent) {
+                errors.push('Si indica una fecha, seleccione también el estudiante al que asignarla.');
+                resaltarCampo(studentSelect);
+                hasErrors = true;
+            }
+
+            if (!startTimeInput || !startTimeInput.value) {
+                errors.push('Si indica una fecha, debe especificar la hora de inicio.');
+                resaltarCampo(startTimeInput);
+                hasErrors = true;
+            }
+
+            if (!endTimeInput || !endTimeInput.value) {
+                errors.push('Si indica una fecha, debe especificar la hora de finalización.');
+                resaltarCampo(endTimeInput);
+                hasErrors = true;
+            }
         }
 
-        if (!endTimeInput || !endTimeInput.value) {
-            errors.push('Debe especificar la hora de finalización.');
-            resaltarCampo(endTimeInput);
-            hasErrors = true;
-        }
-
-        // 4. Validación temporal lógica: fin posterior a inicio
+        // 4. Si se rellenan ambas horas, comprobar que fin sea posterior a inicio
         if (startTimeInput && endTimeInput && startTimeInput.value && endTimeInput.value) {
             if (startTimeInput.value >= endTimeInput.value) {
                 errors.push('La hora de fin debe ser posterior a la hora de inicio.');
@@ -61,7 +78,6 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         }
 
-        // Si se detectan fallos, detener envío HTTP y mostrar contenedor accesible
         if (hasErrors) {
             event.preventDefault();
             if (errorContainer) {

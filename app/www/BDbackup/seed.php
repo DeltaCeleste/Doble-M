@@ -171,9 +171,11 @@ try {
         ['id' => 11, 'nombre' => 'sofia',              'pass' => '4-6-2',    'tipo_pass' => 'pictograma', 'cat' => 'estudiante',    'estado' => 1, 'pictograma' => 'alumna'],
         ['id' => 12, 'nombre' => 'mateo',              'pass' => '7-8-3-5',  'tipo_pass' => 'pictograma', 'cat' => 'estudiante',    'estado' => 1, 'pictograma' => 'estudiante'],
         ['id' => 13, 'nombre' => 'valeria',            'pass' => '8-1-4-6',  'tipo_pass' => 'pictograma', 'cat' => 'estudiante',    'estado' => 1, 'pictograma' => 'joven'],
+        ['id' => 14, 'nombre' => 'clara',            'pass' => '1234',  'tipo_pass' => 'texto', 'cat' => 'estudiante',    'estado' => 1, 'pictograma' => 'alumna'],
+
 
         // --- CUENTA INACTIVA (para verificar bloqueo de acceso de alumnos dados de baja) ---
-        ['id' => 14, 'nombre' => 'alumno_egresado',    'pass' => '1-1',      'tipo_pass' => 'pictograma', 'cat' => 'estudiante',    'estado' => 0, 'pictograma' => 'chico'],
+        ['id' => 15, 'nombre' => 'alumno_egresado',    'pass' => '1-1',      'tipo_pass' => 'pictograma', 'cat' => 'estudiante',    'estado' => 0, 'pictograma' => 'chico'],
     ];
 
     foreach ($usuarios as $u) {
@@ -230,7 +232,7 @@ try {
     // Asignación de tutores y jóvenes a cada aula/taller
     $pdo->exec("
         INSERT INTO pertenece (id_usuario, id_grupo) VALUES
-        (2, 1), (8, 1), (9, 1),
+        (2, 1), (8, 1), (9, 1),(14,1),
         (3, 2), (10, 2), (11, 2),
         (4, 3), (12, 3), (13, 3);
     ");

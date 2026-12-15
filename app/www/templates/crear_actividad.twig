@@ -9,7 +9,9 @@
     <a href="{{ parentMenuUrl }}" class="enlace-menu">Inicio</a>
     <a href="crear_actividad.php" class="enlace-menu">Crear actividad</a>
     <a href="agenda_diaria.php" class="enlace-menu">Consultar actividad</a>
-    <a href="asignar.php" class="enlace-menu">Asignar actividad</a>
+    {% if currentUser.rol != 'estudiante' %}
+        <a href="asignar.php" class="enlace-menu">Asignar actividad</a>
+    {% endif %}
 {% endblock %}
 
 {% block contenido %}
@@ -70,17 +72,38 @@
                                 rows="3"
                                 placeholder="La descripción de la actividad podrá verse con pictogramas o audio según las necesidades del alumno.">{{ description }}</textarea>
                     </div>
+
+                    <div class="form-campo">
+                        <label for="id_usuario" class="etiqueta-campo">
+                            Estudiante (opcional, para asignar al crear):
+                        </label>
+                        <select id="id_usuario"
+                                name="id_usuario"
+                                class="campo-select">
+                            <option value="" {{ selectedStudent is empty ? 'selected' : '' }}>
+                                Sin asignar (solo crear actividad)
+                            </option>
+                            {% for student in student_list %}
+                                <option value="{{ student.id_usuario }}"
+                                        {{ selectedStudent == student.id_usuario ? 'selected' : '' }}>
+                                    {{ student.nombre_usuario }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
                 {% endif %}
 
                 <div class="form-campo">
                     <label for="fecha-actividad" class="etiqueta-campo">
-                        Fecha de la actividad:
+                        Fecha de la actividad (opcional):
                     </label>
 
                     <input type="date"
-                        id="fecha-actividad"
-                        name="fecha_actividad"
-                        class="campo-input">
+                           id="fecha-actividad"
+                           name="fecha_actividad"
+                           class="campo-input"
+                           min="{{ 'now'|date('Y-m-d') }}"
+                           value="{{ activityDate }}">
                 </div>
 
                 <div class="franja-horas-actividad">
@@ -112,20 +135,21 @@
                         </button>
                     </div>
                 {% endif %}
-                </section>
+            </section>
 
-                <div class="contenedor-btn-crear-inferior">
-                    <button type="submit"
-                            name="accion"
-                            value="crear"
-                            class="btn-anadir-tareas">
-                        Crear
-                    </button>
-                </div>
+            <div class="contenedor-btn-crear-inferior">
+                <button type="submit"
+                        name="accion"
+                        value="crear"
+                        class="btn-anadir-tareas">
+                    Crear
+                </button>
+            </div>
         </form>
     </main>
 {% endblock %}
 
 {% block scripts %}
+    <script src="../js/validacion_actividad.js" defer></script>
     <script src="../js/agenda_diaria.js" defer></script>
 {% endblock %}
