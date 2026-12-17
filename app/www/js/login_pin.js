@@ -14,11 +14,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     const longitudObjetivo = parseInt(contenedorHuecos.dataset.longitud, 10) || huecos.length;
-    const secuenciaEsperada = (contenedorHuecos.dataset.esperada || '')
-        .split('-')
-        .filter(Boolean);
 
-    // Cada posición guarda: { id, nombre, imagen, estado: 'neutro' | 'correcto' | 'revisar' }
+    // Cada posición guarda: { id, nombre, imagen, estado: 'neutro' | 'correcto' | 'mal_colocado' | 'incorrecto' }
     const seleccion = new Array(longitudObjetivo).fill(null);
 
     function actualizarVistaHuecos() {
@@ -26,7 +23,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const item = seleccion[index];
             const posHumana = index + 1;
 
-            hueco.classList.remove('hueco-ocupado', 'hueco-correcto', 'hueco-revisar');
+            hueco.classList.remove('hueco-ocupado', 'hueco-correcto', 'hueco-mal-colocado', 'hueco-incorrecto');
 
             if (item) {
                 hueco.innerHTML = `<img src="${item.imagen}" alt="${item.nombre}">`;
@@ -36,9 +33,12 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (item.estado === 'correcto') {
                     hueco.classList.add('hueco-correcto');
                     hueco.setAttribute('aria-label', `Posición ${posHumana}: ${item.nombre}, correcto`);
-                } else if (item.estado === 'revisar') {
-                    hueco.classList.add('hueco-revisar');
-                    hueco.setAttribute('aria-label', `Posición ${posHumana}: ${item.nombre}, cambia este pictograma`);
+                } else if (item.estado === 'mal_colocado') {
+                    hueco.classList.add('hueco-mal-colocado');
+                    hueco.setAttribute('aria-label', `Posición ${posHumana}: ${item.nombre}, está en otro sitio`);
+                } else if (item.estado === 'incorrecto') {
+                    hueco.classList.add('hueco-incorrecto');
+                    hueco.setAttribute('aria-label', `Posición ${posHumana}: ${item.nombre}, incorrecto`);
                 } else {
                     hueco.setAttribute('aria-label', `Posición ${posHumana}: ${item.nombre}. Pulsar para quitar`);
                 }
@@ -60,7 +60,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // Al pulsar un pictograma arriba:
-    // 1º busca un hueco vacío; si no hay vacíos, sustituye el primer hueco marcado como 'revisar'
+    // 1º busca un hueco vacío; si no hay vacíos, sustituye el primer hueco 'incorrecto' o 'mal_colocado'
     botonesOpciones.forEach(boton => {
         boton.addEventListener('click', () => {
             if (mensajeError) {
@@ -69,7 +69,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             let indiceDestino = seleccion.findIndex(item => item === null);
             if (indiceDestino === -1) {
-                indiceDestino = seleccion.findIndex(item => item && item.estado === 'revisar');
+                indiceDestino = seleccion.findIndex(item => item && (item.estado === 'incorrecto' || item.estado === 'mal_colocado'));
             }
             if (indiceDestino === -1) {
                 return;
@@ -138,7 +138,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 || (resultado && (resultado.success === true || resultado.ok === true || resultado.id_usuario));
 
             if (loginOk) {
-                // Marcamos todos en verde un instante antes de entrar
                 seleccion.forEach(item => { if (item) item.estado = 'correcto'; });
                 actualizarVistaHuecos();
 
@@ -153,22 +152,19 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 window.location.href = destino.href;
             } else {
-                // Resaltamos cuáles están bien y cuáles hay que cambiar sin borrar los aciertos
-                if (secuenciaEsperada.length === seleccion.length) {
+                if (Array.isArray(resultado.estados) && resultado.estados.length === seleccion.length) {
                     seleccion.forEach((item, idx) => {
                         if (!item) return;
-                        item.estado = (String(item.id) === String(secuenciaEsperada[idx]))
-                            ? 'correcto'
-                            : 'revisar';
+                        item.estado = resultado.estados[idx];
                     });
                 } else {
                     seleccion.forEach(item => {
-                        if (item) item.estado = 'revisar';
+                        if (item) item.estado = 'incorrecto';
                     });
                 }
 
                 if (mensajeError) {
-                    mensajeError.textContent = 'Cambia los pictogramas marcados en naranja.';
+                    mensajeError.textContent = 'Verde: bien. Naranja: cambia de sitio. Rojo: no está.';
                 }
 
                 actualizarVistaHuecos();

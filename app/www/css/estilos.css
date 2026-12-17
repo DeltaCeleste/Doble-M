@@ -1310,9 +1310,24 @@ button:focus-visible,
     cursor: pointer;
 }
 
+.hueco-picto.hueco-ocupado.hueco-correcto {
+    border-color: #16a34a;
+    background-color: #dcfce7;
+}
+/* Naranja: está en otro hueco */
+.hueco-picto.hueco-ocupado.hueco-mal-colocado {
+    border-color: #ed910f;
+    background-color: #ffedd5;
+}
+
+/* Rojo: no está en la contraseña */
+.hueco-picto.hueco-ocupado.hueco-incorrecto {
+    border-color: #dc2626;
+    background-color: #fee2e2;
+}
 .hueco-picto.hueco-ocupado:hover,
 .hueco-picto.hueco-ocupado:focus-visible {
-    border-color: #dc2626;
+    border-color: #090505;
     box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.2);
 }
 
@@ -1321,6 +1336,8 @@ button:focus-visible,
     height: 100%;
     object-fit: contain;
 }
+
+
 
 /* Botón flecha abajo a la derecha */
 .acciones-login-picto {

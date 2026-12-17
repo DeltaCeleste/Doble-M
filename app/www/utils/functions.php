@@ -257,6 +257,7 @@
 
         $storedPassword = (string)($user['contraseña'] ?? '');
         $passwordValida = false;
+        $estadoPicto = []; // Solo se rellena si es contraseña de pictogramas
 
         if (str_starts_with($storedPassword, '[')) {
             // 1. Contraseña de pictogramas: array JSON de hashes individuales ["$2y$...", "$2y$..."]
@@ -265,10 +266,29 @@
 
             if (is_array($hashes) && !empty($hashes) && count($hashes) === count($intento)) {
                 $passwordValida = true;
+                $usados = array_fill(0, count($hashes), false);
+                $estadoPicto = array_fill(0, count($intento), 'incorrecto');
+
+                // Primera pasada: exactos (VERDE)
                 foreach ($hashes as $i => $hash) {
-                    if (!password_verify($intento[$i], $hash)) {
+                    if (password_verify($intento[$i], $hash)) {
+                        $estadoPicto[$i] = 'correcto';
+                        $usados[$i] = true;
+                    } else {
                         $passwordValida = false;
-                        break;
+                    }
+                }
+
+                // Segunda pasada: existen en otra posición (NARANJA)
+                foreach ($intento as $i => $valor) {
+                    if ($estadoPicto[$i] === 'correcto') continue;
+
+                    foreach ($hashes as $j => $hash) {
+                        if (!$usados[$j] && password_verify($valor, $hash)) {
+                            $estadoPicto[$i] = 'mal_colocado';
+                            $usados[$j] = true;
+                            break;
+                        }
                     }
                 }
             }
@@ -286,7 +306,11 @@
         }
 
         if (!$passwordValida) {
-            return ["success" => false, "code" => 203, "message" => "Contraseña incorrecta."];
+            $errorResp = ["success" => false, "code" => 203, "message" => "Contraseña incorrecta."];
+            if (!empty($estadoPicto) && $user['categoria_usuario'] === 'estudiante') {
+                $errorResp["estados"] = $estadoPicto;
+            }
+            return $errorResp;
         }
 
         iniciarSesionUsuario($user);
