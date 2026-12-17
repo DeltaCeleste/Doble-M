@@ -63,17 +63,7 @@
         {% block contenido %}{% endblock %}
 
         <footer class="barra-inferior" role="contentinfo">
-            <nav aria-label="Navegación inferior">
-                <a href="{{ url_siguiente|default(nextDateUrl|default('agenda_diaria.php')) }}"
-                   class="caja-icono"
-                   aria-label="{{ aria_siguiente|default('Ir a la siguiente sección') }}">
-                    {% if icono_inferior_url is defined and icono_inferior_url %}
-                        <img src="{{ icono_inferior_url }}" alt="">
-                    {% else %}
-                        <span class="emoji-barra" aria-hidden="true">➡️</span>
-                    {% endif %}
-                </a>
-            </nav>
+            
         </footer>
     </div>
 
