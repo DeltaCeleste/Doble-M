@@ -410,6 +410,15 @@ body {
                 transform 0.2s ease;
 }
 
+.icono-clase-placeholder {
+    font-size: clamp(3.5rem, 14dvh, 7.5rem);
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+}
 .icono-crear-actividad {
     width: 34px;
     height: 34px;
@@ -713,8 +722,10 @@ button:focus-visible,
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: clamp(12px, 2dvh, 22px) clamp(18px, 4vw, 56px);
-    gap: clamp(12px, 2dvh, 20px);
+    justify-content: space-between;
+    padding: clamp(8px, 1.5dvh, 18px) clamp(12px, 2.5vw, 28px);
+    box-sizing: border-box;
+    overflow: hidden;
 }
 
 .titulo-inicio-sesion {
@@ -728,18 +739,21 @@ button:focus-visible,
 
 /* Panel principal */
 .panel-eleccion-clase {
-    flex: 1;
-    min-height: 0;
     width: 100%;
     max-width: 1100px;
-    padding: clamp(16px, 2.5dvh, 28px) clamp(18px, 3vw, 32px);
+    flex: 1;
+    min-height: 0;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: clamp(16px, 3dvh, 28px);
-    background-color: var(--azul-claro);
-    border: 2px solid var(--borde-suave);
-    border-radius: 22px;
+    justify-content: center;
+    gap: clamp(10px, 2dvh, 20px);
+    padding: clamp(12px, 2dvh, 24px) clamp(12px, 2vw, 24px);
+    box-sizing: border-box;
+    overflow: hidden;
+    background-color: #dbe4ee; /* O tu variable / color azul grisáceo original */
+    border: 2px solid #1e293b;
+    border-radius: 20px;
 }
 
 .panel-eleccion-clase h2 {
@@ -752,39 +766,39 @@ button:focus-visible,
 /* Contenedor de las clases */
 .contenedor-clases {
     flex: 1;
-    min-height: 0;
-    width: 100%;
+    min-width: 0;
     display: flex;
-    justify-content: center;
-    align-items: flex-start; /* Antes era center: esto alinea los 3 cuadros */
-    flex-wrap: wrap;
-    gap: clamp(16px, 3vw, 36px);
+    flex-wrap: nowrap;
+    gap: clamp(12px, 2vw, 24px);
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+    padding: 4px 2px;
 }
 /* Tarjeta completa: imagen + nombre */
 .tarjeta-clase {
-    width: clamp(140px, 21vw, 230px);
+    flex: 0 0 calc((100% - (clamp(12px, 2vw, 24px) * 3)) / 4);
+    min-width: 0;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 10px;
+    gap: clamp(6px, 1.2dvh, 12px);
 }
 
 /* Cuadro blanco que contendrá la imagen */
 .opcion-clase {
     width: 100%;
     aspect-ratio: 1 / 1;
-    padding: 12px;
+    max-height: 36dvh;
+    padding: 8px;
+    box-sizing: border-box;
+    border-radius: 16px;
+    background-color: #fff;
+    border: 2px solid var(--borde-suave);
     display: flex;
     align-items: center;
     justify-content: center;
-    background-color: var(--blanco);
-    border: 2px solid var(--borde-suave);
-    border-radius: 20px;
-    color: var(--texto-oscuro);
-    font-family: 'Atkinson Hyperlegible', sans-serif;
-    font-size: clamp(1.1rem, 2.2dvh, 1.5rem);
-    font-weight: 700;
     cursor: pointer;
+    overflow: hidden;
 }
 
 /* Imagen que se cargue desde la base de datos */
@@ -842,7 +856,11 @@ button:focus-visible,
     flex-shrink: 0;
 }
 .emoji-avatar {
-    font-size: clamp(2.5rem, 6dvh, 4rem);
+    font-size: clamp(2rem, 5.5dvh, 3.2rem);
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .titulo-login-estudiante {
@@ -2148,6 +2166,7 @@ button:focus-visible,
     font-size: 2.4rem;
 }
 
+
 .titulo-actividad-padre {
     font-size: clamp(1.6rem, 3.6dvh, 2.4rem);
     font-weight: 700;
@@ -3266,3 +3285,30 @@ button:focus-visible,
 }
 
 
+
+.carrusel-clases {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: clamp(8px, 1.5vw, 18px);
+    min-height: 0;
+}
+
+.btn-flecha-carrusel {
+    flex-shrink: 0;
+    width: clamp(44px, 6.2dvh, 62px);
+    height: clamp(44px, 6.2dvh, 62px);
+    border-radius: 50%;
+    border: 2px solid #1e293b;
+    background-color: #fff;
+    font-size: clamp(1.1rem, 2.4dvh, 1.5rem);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.btn-flecha-carrusel:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}

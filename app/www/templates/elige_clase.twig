@@ -12,28 +12,45 @@
             <h2 id="titulo-clases" class="subtitulo-eleccion-clase">ELIGE TU CLASE</h2>
 
             {% if groups is not empty %}
-                <div class="contenedor-clases" id="contenedor-clases" role="group" aria-label="Clases disponibles">
-                    {% for group in groups %}
-                        <div class="tarjeta-clase">
-                            <button
-                                type="button"
-                                class="opcion-clase"
-                                data-id-grupo="{{ group.id_grupo }}"
-                                aria-pressed="false"
-                                aria-label="Seleccionar clase {{ group.nombre_grupo }}"
-                            >
-                                {% if group.imagen is defined and group.imagen is not empty %}
-                                    <img src="data:image/jpeg;base64,{{ group.imagen }}" alt="">
-                                {% else %}
-                                    <span class="icono-clase-placeholder" aria-hidden="true">🏫</span>
-                                {% endif %}
-                            </button>
+                <div class="carrusel-clases">
+                    <button type="button"
+                            class="btn-flecha-carrusel"
+                            id="btn-clases-izq"
+                            aria-label="Ver clases anteriores"
+                            disabled>
+                        <span aria-hidden="true">⬅️</span>
+                    </button>
 
-                            <span class="nombre-clase">
-                                {{ group.nombre_grupo }}
-                            </span>
-                        </div>
-                    {% endfor %}
+                    <div class="contenedor-clases" id="contenedor-clases" role="group" aria-label="Clases disponibles">
+                        {% for group in groups %}
+                            <div class="tarjeta-clase">
+                                <button
+                                    type="button"
+                                    class="opcion-clase"
+                                    data-id-grupo="{{ group.id_grupo }}"
+                                    aria-pressed="false"
+                                    aria-label="Seleccionar clase {{ group.nombre_grupo }}"
+                                >
+                                    {% if group.imagen is defined and group.imagen is not empty %}
+                                        <img src="data:image/jpeg;base64,{{ group.imagen }}" alt="">
+                                    {% else %}
+                                        <span class="icono-clase-placeholder" aria-hidden="true">🏫</span>
+                                    {% endif %}
+                                </button>
+
+                                <span class="nombre-clase">
+                                    {{ group.nombre_grupo }}
+                                </span>
+                            </div>
+                        {% endfor %}
+                    </div>
+
+                    <button type="button"
+                            class="btn-flecha-carrusel"
+                            id="btn-clases-der"
+                            aria-label="Ver siguientes clases">
+                        <span aria-hidden="true">➡️</span>
+                    </button>
                 </div>
 
                 <input type="hidden" id="grupo-seleccionado" name="id_grupo">
