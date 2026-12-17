@@ -9,6 +9,9 @@
     --foco-accesible: #0F172A;
 }
 
+html {
+    font-size: 140%; /* Prueba con 115% o 120% (por defecto es 100% = 16px) */
+}
 /* Tema Verde */
 body.tema-verde {
     --azul-pastel-apagado: #9EBFA8;
@@ -49,7 +52,7 @@ body {
     height: 100dvh;
     width: 100%;
     max-width: 100vw;
-    overflow: hidden;
+    overflow: auto;
     background-color: var(--blanco);
     color: var(--texto-oscuro);
     font-family: 'Atkinson Hyperlegible', sans-serif;
@@ -62,7 +65,7 @@ body {
     height: 1px;
     padding: 0;
     margin: -1px;
-    overflow: hidden;
+    overflow: auto;
     clip: rect(0, 0, 0, 0);
     white-space: nowrap;
     border: 0;
@@ -96,7 +99,7 @@ body {
     height: 100dvh;
     width: 100%;
     margin: 0 auto;
-    overflow: hidden;
+    overflow: auto;
     background-color: var(--blanco);
 }
 
@@ -231,7 +234,7 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    overflow: hidden;
+    overflow: auto;
     flex-shrink: 0;
 }
 
@@ -270,19 +273,18 @@ body {
     font-weight: 400;
     color: var(--borde-suave);
     line-height: 1.2;
-    overflow: hidden;
+    overflow: auto;
     text-overflow: ellipsis;
     white-space: nowrap;
 }
-
 .lista-actividades {
     flex: 1;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding: clamp(10px, 1.6dvh, 20px) clamp(18px, 4vw, 56px);
+    padding: clamp(6px, 1.2dvh, 18px) clamp(18px, 4vw, 56px);
     min-height: 0;
-    overflow: hidden;
+    overflow: hidden; /* Adiós scroll */
 }
 
 .lista-actividades:focus {
@@ -291,28 +293,29 @@ body {
 
 .lista-actividades-ul {
     list-style: none;
-    height: 100%;
+    margin: 0;
+    padding: 0;
+    flex: 1;           /* Mejor flex: 1 que height: 100% dentro de un flex container */
     width: 100%;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    gap: clamp(10px, 1.8dvh, 18px);
+    gap: clamp(6px, 1.4dvh, 16px);
     min-height: 0;
 }
 
 .item-actividad {
     flex: 1;
-    min-height: 0;
+    min-height: 54px;  /* Evita que las franjas se aplasten demasiado */
     max-height: 148px;
     width: 100%;
     display: flex;
 }
-
 .franja-actividad {
     width: 100%;
     height: 100%;
     min-height: 48px;
-    padding: clamp(8px, 1.2dvh, 14px) clamp(14px, 3vw, 30px);
+    padding: clamp(4px, 1dvh, 12px) clamp(14px, 3vw, 30px);
     display: flex;
     align-items: center;
     gap: clamp(12px, 2.8vw, 28px);
@@ -321,7 +324,7 @@ body {
     border-radius: 20px;
     text-decoration: none;
     color: var(--texto-oscuro);
-    overflow: hidden;
+    overflow: hidden; /* Quitamos el auto que sacaba scrollbars */
     transition: background-color 0.15s ease;
 }
 
@@ -330,52 +333,50 @@ body {
 }
 
 .circulo-hora {
-    height: 82%;
-    aspect-ratio: 1 / 1;
-    min-width: 48px;
-    max-width: 104px;
+    height: clamp(48px, 7.2dvh, 84px);
+    width: clamp(48px, 7.2dvh, 84px); /* Igual que height: círculo siempre perfecto */
+    flex-shrink: 0;
     border-radius: 50%;
     background-color: var(--blanco);
     border: 2px solid var(--borde-suave);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: clamp(1.05rem, 2.3dvh, 1.65rem);
+    font-size: clamp(0.82rem, 1.75dvh, 1.25rem); /* Mínimo más pequeño para que quepa "09:00" */
     font-weight: 700;
-    flex-shrink: 0;
     text-align: center;
     padding: 4px;
     line-height: 1;
+    white-space: nowrap;
 }
-
 .caja-nombre-actividad {
     flex: 1;
     min-width: 0;
-    height: 82%;
+    height: clamp(44px, 7.2dvh, 84px); /* Misma escala que .circulo-hora para ir simétricos */
     max-height: 92px;
     background-color: var(--blanco);
     border: 2px solid var(--borde-suave);
     border-radius: 16px;
-    padding: 0 clamp(14px, 2.5vw, 28px);
+    padding: 0 clamp(12px, 2.2vw, 26px);
     display: flex;
     align-items: center;
-    gap: clamp(12px, 2vw, 22px);
-    font-size: clamp(1.25rem, 3dvh, 2.15rem);
+    gap: clamp(10px, 2vw, 20px);
+    font-size: clamp(1rem, 2.4dvh, 1.85rem); /* Mínimo más seguro para pantallas bajas */
     font-weight: 700;
-    overflow: hidden;
+    overflow: hidden; /* Quitamos el auto que sacaba scrollbars */
 }
 
 .img-actividad {
-    height: 78%;
+    height: 75%;
     width: auto;
-    max-width: 72px;
+    max-width: 68px;
     object-fit: contain;
     flex-shrink: 0;
 }
 
 .texto-actividad {
     min-width: 0;
-    overflow: hidden;
+    overflow: hidden; /* Con auto no funciona text-overflow: ellipsis */
     text-overflow: ellipsis;
     white-space: nowrap;
 }
@@ -513,7 +514,7 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    overflow: hidden;
+    overflow: auto;
     flex-shrink: 0;
 }
 
@@ -537,7 +538,7 @@ body {
     justify-content: space-between;
     gap: clamp(12px, 2dvh, 22px);
     min-height: 0;
-    overflow: hidden;
+    overflow: auto;
 }
 
 .zona-detalle-tarea:focus {
@@ -755,11 +756,10 @@ button:focus-visible,
     width: 100%;
     display: flex;
     justify-content: center;
-    align-items: center;
+    align-items: flex-start; /* Antes era center: esto alinea los 3 cuadros */
     flex-wrap: wrap;
-    gap: clamp(16px, 3vw, 32px);
+    gap: clamp(16px, 3vw, 36px);
 }
-
 /* Tarjeta completa: imagen + nombre */
 .tarjeta-clase {
     width: clamp(140px, 21vw, 230px);
@@ -805,15 +805,15 @@ button:focus-visible,
    ========================================================================== */
 
 .zona-login-estudiante {
-    min-height: calc(100dvh - 80px); /* Ajusta 80px si tu header mide un poco más o menos */
-    max-height: calc(100dvh - 80px);
+    flex: 1;
+    min-height: 0;
     width: 100%;
-    padding: clamp(0.5rem, 1.5vh, 1.25rem) clamp(0.75rem, 2vw, 1.5rem);
+    padding: clamp(6px, 1.2dvh, 14px) clamp(12px, 2.5vw, 24px);
     display: flex;
     align-items: center;
     justify-content: center;
     box-sizing: border-box;
-    overflow: hidden;
+    overflow: hidden; /* Adiós scroll */
 }
 
 .zona-login-estudiante:focus {
@@ -822,22 +822,25 @@ button:focus-visible,
 
 .tarjeta-login {
     width: 100%;
-    max-width: 560px;
+    max-width: 640px; /* Un poco más ancha para ir más holgada */
+    max-height: 100%; /* Impide que se salga por arriba o por abajo */
+    box-sizing: border-box;
     background-color: var(--azul-claro);
     border: 2px solid var(--borde-suave);
     border-radius: 22px;
-    padding: clamp(20px, 3.5dvh, 36px) clamp(20px, 4vw, 40px);
+    padding: clamp(10px, 1.8dvh, 20px) clamp(16px, 3vw, 28px);
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: clamp(14px, 2.2dvh, 22px);
+    gap: clamp(6px, 1.2dvh, 12px);
+    overflow: hidden;
 }
 
 .foto-login {
-    width: clamp(96px, 16dvh, 140px);
-    height: clamp(96px, 16dvh, 140px);
+    width: clamp(64px, 10dvh, 96px);
+    height: clamp(64px, 10dvh, 96px);
+    flex-shrink: 0;
 }
-
 .emoji-avatar {
     font-size: clamp(2.5rem, 6dvh, 4rem);
 }
@@ -1270,12 +1273,15 @@ button:focus-visible,
 
 /* Fila inferior: Contraseña y M huecos */
 .grupo-huecos-picto {
+    width: 100%;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 1rem;
+    gap: clamp(4px, 1dvh, 10px);
+    padding-inline: clamp(56px, 8vw, 76px); /* Mismo hueco a izquierda y derecha: centro perfecto */
+    box-sizing: border-box;
+    flex-shrink: 0;
 }
-
 .contenedor-huecos-picto {
     display: flex;
     flex-wrap: wrap;
@@ -1391,14 +1397,13 @@ button:focus-visible,
 
 
 .cabecera-agenda {
-    padding: clamp(12px, 1.8dvh, 22px) clamp(18px, 4vw, 56px) clamp(6px, 1dvh, 12px);
+    flex-shrink: 0;
+    width: 100%;
+    padding: clamp(6px, 1dvh, 12px) clamp(14px, 3vw, 48px);
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
-    gap: clamp(8px, 1.2dvh, 14px);
-    flex-shrink: 0;
-    min-height: 0;
+    gap: clamp(4px, 0.8dvh, 8px);
 }
 /* Selector de hijo o estudiante (Familia / Profesor) */
 .student-selector-form {
@@ -1514,7 +1519,6 @@ button:focus-visible,
 /* ==========================================================================
    MENÚ PRINCIPAL DE GESTIÓN (PROFESOR Y FAMILIA)
    ========================================================================== */
-
 .menu-central-contenedor {
     flex: 1;
     min-height: 0;
@@ -1523,29 +1527,50 @@ button:focus-visible,
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: clamp(14px, 2.5dvh, 28px) clamp(16px, 4vw, 56px);
+    overflow: hidden;
+    padding: clamp(6px, 1.5dvh, 24px) clamp(14px, 3vw, 48px);
 }
-
 .panel-menu-gestion {
     width: 100%;
-    max-width: 720px;
-    background-color: var(--azul-claro);
-    border: 2px solid var(--borde-suave);
-    border-radius: 24px;
-    padding: clamp(20px, 3.5dvh, 36px) clamp(18px, 3.5vw, 40px);
+    max-width: 860px;
+    background-color: var(--azul-claro);   /* Fondo azul */
+    border: 2px solid var(--borde-suave);  /* Borde oscuro */
+    border-radius: 24px;                   /* Esquinas redondeadas */
+    padding: clamp(10px, 1.8dvh, 20px) clamp(16px, 3vw, 32px);
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: clamp(18px, 3dvh, 30px);
+    gap: clamp(8px, 1.4dvh, 16px);
 }
 
-.cabecera-menu-gestion {
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
+/* Hace los 5 botones más compactos de alto sin perder legibilidad */
+.panel-menu-gestion a,
+.panel-menu-gestion button {
+    padding: clamp(6px, 1.2dvh, 12px) clamp(12px, 2vw, 20px);
 }
 
+/* Reduce ligeramente el texto de los títulos y descripciones de las tarjetas */
+.panel-menu-gestion a strong,
+.panel-menu-gestion a h2,
+.panel-menu-gestion a h3 {
+    font-size: clamp(0.95rem, 2.2dvh, 1.25rem);
+    line-height: 1.15;
+}
+
+.panel-menu-gestion a p,
+.panel-menu-gestion a span {
+    font-size: clamp(0.8rem, 1.7dvh, 0.98rem);
+    line-height: 1.15;
+}
+
+
+
+
+@media (max-height: 760px) {
+    .panel-menu-gestion {
+        zoom: 0.85;
+    }
+}
 .titulo-pregunta-menu {
     font-size: clamp(1.8rem, 4dvh, 2.6rem);
     font-weight: 700;
@@ -1900,22 +1925,52 @@ button:focus-visible,
 
 .form-actividad-completo {
     width: 100%;
-    max-width: 760px;
+    max-width: 860px;
+    flex: 1;
+    min-height: 0;
+    max-height: 100%;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: clamp(12px, 2dvh, 20px);
+    justify-content: center;
+    gap: clamp(6px, 1.2dvh, 12px);
+    overflow: hidden;
 }
-
+@media (max-height: 760px) {
+    .form-actividad-completo {
+        zoom: 0.86;
+    }
+}
 .panel-crear-actividad {
     width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    flex: 1;
+    min-height: 0;
     background-color: var(--azul-claro);
     border: 2px solid var(--borde-suave);
-    border-radius: 22px;
-    padding: clamp(16px, 2.6dvh, 28px) clamp(18px, 3vw, 34px);
+    border-radius: 20px;
+    padding: clamp(6px, 1.2dvh, 14px) clamp(12px, 2.5vw, 24px);
     display: flex;
     flex-direction: column;
-    gap: clamp(12px, 2dvh, 18px);
+    justify-content: space-between;
+    gap: clamp(4px, 0.8dvh, 8px);
+    overflow: hidden;
+}
+.panel-crear-actividad .etiqueta-campo,
+.panel-crear-actividad .etiqueta-inline-actividad,
+.panel-crear-actividad .etiqueta-hora {
+    font-size: clamp(0.85rem, 1.65dvh, 1rem);
+    margin-bottom: 1px;
+    line-height: 1.1;
+}
+
+.panel-crear-actividad .campo-input,
+.panel-crear-actividad .campo-select {
+    min-height: 34px;
+    height: clamp(32px, 4.4dvh, 42px);
+    padding: 4px 10px;
+    font-size: clamp(0.85rem, 1.65dvh, 1rem);
 }
 
 .fila-superior-actividad {
@@ -1992,9 +2047,9 @@ button:focus-visible,
 }
 
 .contenedor-btn-anadir-tareas {
+    flex-shrink: 0;
     display: flex;
     justify-content: center;
-    margin-top: 4px;
 }
 
 .btn-anadir-tareas {
@@ -2018,11 +2073,12 @@ button:focus-visible,
 }
 
 .contenedor-btn-crear-inferior {
+    flex-shrink: 0; /* Impide que el botón se corte o se aplaste */
+    width: 100%;
     display: flex;
     justify-content: center;
-    width: 100%;
+    padding-bottom: 4px;
 }
-
 .btn-crear-centrado {
     min-width: 210px;
     background-color: var(--azul-pastel-apagado);
@@ -2061,7 +2117,7 @@ button:focus-visible,
     display: flex;
     align-items: center;
     justify-content: center;
-    overflow: hidden;
+    overflow: auto;
     flex-shrink: 0;
 }
 
@@ -2178,7 +2234,7 @@ button:focus-visible,
     height: 1px;
     padding: 0;
     margin: -1px;
-    overflow: hidden;
+    overflow: auto;
     clip: rect(0, 0, 0, 0);
     white-space: nowrap;
     border: 0;
@@ -2236,7 +2292,7 @@ button:focus-visible,
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    overflow: hidden;
+    overflow: auto;
     flex-shrink: 0;
     font-size: 2rem;
 }
@@ -2527,7 +2583,7 @@ button:focus-visible,
     min-height: 0;
     width: 100%;
     overflow-y: auto;
-    overflow-x: hidden;
+    overflow-x: auto;
     padding: clamp(16px, 2.5dvh, 28px) clamp(18px, 4vw, 56px);
 }
 
@@ -2781,7 +2837,7 @@ button:focus-visible,
 /* Forza riempimento foto aula e stile card (T1.4) */
 .tarjeta-clase .opcion-clase {
     padding: 0 !important;
-    overflow: hidden !important;
+    overflow: auto !important;
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1) !important;
     border-radius: 22px !important;
     transition: transform 0.18s ease, box-shadow 0.18s ease !important;
