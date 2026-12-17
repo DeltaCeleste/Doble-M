@@ -4,7 +4,12 @@
 {% set url_inicio = '../services/logout.php' %}
 {% set aria_inicio = 'Cerrar sesión' %}
 
-{% block titulo %}Panel del Profesor - Doble Agenda{% endblock %}
+{# Definir textos dinámicos según el rol #}
+{% set es_familia = currentUser.rol == 'familia' %}
+{% set persona = es_familia ? 'hijo/hija' : 'estudiante' %}
+{% set persona_titulo = es_familia ? 'Hijo/Hija' : 'Estudiante' %}
+
+{% block titulo %}Panel {% if es_familia %}de la Familia{% else %}del Profesor{% endif %} - Doble Agenda{% endblock %}
 
 {% block estilos_extra %}
     <link rel="stylesheet" href="../css/estilos.css">
@@ -39,7 +44,7 @@
                     <span class="icono-opcion-menu" aria-hidden="true">📅</span>
                     <span class="texto-opcion-menu">
                         <span class="titulo-opcion-menu">Consultar Actividad</span>
-                        <span class="desc-opcion-menu">Ver la agenda diaria y el progreso de cada estudiante</span>
+                        <span class="desc-opcion-menu">Ver la agenda diaria y el progreso de cada {{ persona }}</span>
                     </span>
                     <span class="flecha-opcion-menu" aria-hidden="true">➔</span>
                 </a>
@@ -47,13 +52,13 @@
                 <a href="asignar.php" class="btn-menu-principal">
                     <span class="icono-opcion-menu" aria-hidden="true">👥</span>
                     <span class="texto-opcion-menu">
-                        <span class="titulo-opcion-menu">Asignar Actividad a un estudiante</span>
+                        <span class="titulo-opcion-menu">Asignar Actividad a un {{ persona }}</span>
                         <span class="desc-opcion-menu">Programar fecha y horario en su agenda</span>
                     </span>
                     <span class="flecha-opcion-menu" aria-hidden="true">➔</span>
                 </a>
 
-                {% if currentUser.rol != 'familia' %}
+                {% if not es_familia %}
                     <a href="consultar_estudiantes_actividad.php" class="btn-menu-principal">
                         <span class="icono-opcion-menu" aria-hidden="true">🔎</span>
                         <span class="texto-opcion-menu">
@@ -68,10 +73,10 @@
                     <span class="icono-opcion-menu" aria-hidden="true">⚙️</span>
                     <span class="texto-opcion-menu">
                         <span class="titulo-opcion-menu">
-                            Cambiar Configuración del {% if currentUser.rol == 'familia' %}Hijo{% else %}Estudiante{% endif %}
+                            Cambiar Configuración del {{ persona_titulo }}
                         </span>
                         <span class="desc-opcion-menu">
-                            Personalizar la agenda y las preferencias del estudiante
+                            Personalizar la agenda y las preferencias del {{ persona }}
                         </span>
                     </span>
                     <span class="flecha-opcion-menu" aria-hidden="true">➔</span>
