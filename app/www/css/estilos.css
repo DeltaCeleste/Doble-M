@@ -769,6 +769,8 @@ button:focus-visible,
     min-width: 0;
     display: flex;
     flex-wrap: nowrap;
+    justify-content: safe center;
+    align-items: flex-start;
     gap: clamp(12px, 2vw, 24px);
     overflow-x: hidden;
     scroll-behavior: smooth;
