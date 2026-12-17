@@ -22,7 +22,7 @@ if ($userId === 0 || $userRole !== 'profesor') {
 }
 
 // Obtener todas las actividades disponibles
-$activities = getAllActivities();
+$activities = getAllActivities(true);
 
 // Configurar Twig para cargar la plantilla de la pantalla
 $twigLoader = new FilesystemLoader(dirname(__DIR__) . '/templates');

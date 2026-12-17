@@ -4,9 +4,12 @@ date_default_timezone_set('Europe/Madrid');
 
 require_once __DIR__ . '/../vendor/autoload.php';
 require_once __DIR__ . '/../utils/functions.php';
+require_once dirname(__DIR__) . '/services/sesion_manager.php';
+
+$currentUser = cargarSesion();
 
 // 1. Obtener el ID del profesor desde sesión o URL
-$teacherId = $_SESSION['id_usuario'] ?? $_GET['id_usuario'] ?? null;
+$teacherId = $currentUser['id'] ?? $_GET['id'] ?? null;
 
 // 2. Si no viene, rescatarlo de la URL anterior (ej. agenda_profesor.php?id_usuario=3)
 if (empty($teacherId) && !empty($_SERVER['HTTP_REFERER'])) {
@@ -20,9 +23,8 @@ if (empty($teacherId)) {
 }
 
 $teacherId = (int) $teacherId;
-$_SESSION['id_usuario'] = $teacherId;
 
-$homeUrl   = 'agenda_profesor.php?id_usuario=' . $teacherId;
+$homeUrl   = ($currentUser['rol'] === 'familia') ? 'menu_familia.php' : 'agenda_profesor.php';
 $actionUrl = 'asignar.php?id_usuario=' . $teacherId;
 
 $loader = new \Twig\Loader\FilesystemLoader(__DIR__ . '/../templates');
@@ -69,12 +71,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-$students = getStudents();
+$students = getStudentsByResponsible($teacherId);
 if (!is_array($students)) {
     $students = [];
 }
 
-$activities = getAllActivities();
+$activities = getActivitiesByCreator($teacherId);
 if (!is_array($activities)) {
     $activities = [];
 }

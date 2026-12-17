@@ -10,7 +10,16 @@
     <link rel="stylesheet" href="../css/estilos.css">
     {% block estilos_extra %}{% endblock %}
 </head>
-<body>
+{% set temaActual = (
+    paletaColor
+    ?? paleta_color
+    ?? preferences.paleta_color
+    ?? studentPreferences.paleta_color
+    ?? currentUser.paleta_color
+    ?? paletaSession
+    ?? 'azul'
+)|lower|trim %}
+<body class="tema-{{ temaActual ?: 'azul' }}">
 
     <a href="{% block enlace_salto %}#contenido-principal{% endblock %}" class="salto-contenido">
         {% block texto_salto %}Saltar al contenido principal{% endblock %}

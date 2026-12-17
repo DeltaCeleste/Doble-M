@@ -233,7 +233,7 @@
 
     // Autentica a cualquier usuario (estudiante, profesor, familia, admin) y gestiona su sesión
     // Única función con las comprobaciones y los errores
-    function loginUser($username, $password, $expectedCategory = null) {
+   function loginUser($username, $password, $expectedCategory = null) {
         $username = trim((string)$username);
         $password = trim((string)$password);
 
@@ -255,7 +255,37 @@
             return ["success" => false, "code" => 401, "message" => "La cuenta está inactiva."];
         }
 
-        if (!password_verify($password, $user['contraseña']) && $password !== $user['contraseña']) {
+        $storedPassword = (string)($user['contraseña'] ?? '');
+        $passwordValida = false;
+
+        if (str_starts_with($storedPassword, '[')) {
+            // 1. Contraseña de pictogramas: array JSON de hashes individuales ["$2y$...", "$2y$..."]
+            $hashes = json_decode($storedPassword, true);
+            $intento = array_values(array_filter(explode('-', $password), fn($v) => $v !== ''));
+
+            if (is_array($hashes) && !empty($hashes) && count($hashes) === count($intento)) {
+                $passwordValida = true;
+                foreach ($hashes as $i => $hash) {
+                    if (!password_verify($intento[$i], $hash)) {
+                        $passwordValida = false;
+                        break;
+                    }
+                }
+            }
+        } else {
+            // 2. Compatibilidad con prefijo "<longitud>:$2y$..." si quedara alguno en la BD
+            if (strpos($storedPassword, ':') !== false) {
+                [$prefix, $possibleHash] = explode(':', $storedPassword, 2);
+                if (ctype_digit($prefix) && str_starts_with($possibleHash, '$2')) {
+                    $storedPassword = $possibleHash;
+                }
+            }
+
+            // 3. Contraseña normal de texto (o texto plano antiguo)
+            $passwordValida = password_verify($password, $storedPassword) || ($password === $storedPassword);
+        }
+
+        if (!$passwordValida) {
             return ["success" => false, "code" => 203, "message" => "Contraseña incorrecta."];
         }
 
@@ -737,12 +767,22 @@
     }
     
    // Consulta todas las actividades para el desplegable del profesor
-    function getAllActivities() {
+
+    function getAllActivities(bool $soloConPrincipal = false): array {
         $conn = connect();
 
-        $stmt = "SELECT id_actividad, nombre_actividad, descripcion 
-                FROM agenda.actividad 
-                ORDER BY nombre_actividad ASC;";
+        if ($soloConPrincipal) {
+            $stmt = "SELECT DISTINCT a.id_actividad, a.nombre_actividad, a.descripcion 
+                    FROM agenda.actividad a
+                    INNER JOIN agenda.asignacion_actividad aa ON a.id_actividad = aa.id_actividad
+                    WHERE aa.principal = 1 
+                    ORDER BY a.nombre_actividad ASC;";
+        } else {
+            $stmt = "SELECT id_actividad, nombre_actividad, descripcion 
+                    FROM agenda.actividad 
+                    ORDER BY nombre_actividad ASC;";
+        }
+
         $result = $conn->query($stmt);
 
         $activities = array();
@@ -759,7 +799,37 @@
 
         return $activities;
     }
-  
+
+    function getActivitiesByCreator($creatorId){
+         $conn = connect();
+
+        $stmt = "SELECT a.id_actividad, a.nombre_actividad
+                    FROM agenda.actividad a
+                    INNER JOIN agenda.crea c ON a.id_actividad = c.id_actividad
+                    WHERE c.id_creador = ?
+                    ORDER BY a.nombre_actividad ASC;";
+
+
+        $prepare = $conn->prepare($stmt);
+        $prepare->bind_param("i", $creatorId);
+        $prepare->execute();
+        $result = $prepare->get_result();
+
+        $activities = array();
+        if ($result && $result->num_rows > 0) {
+            while ($row = $result->fetch_assoc()) {
+                $activities[] = $row;
+            }
+        }
+
+        if ($result) {
+            $result->close();
+        }
+        disconnect($conn);
+
+        return $activities;
+    }
+    
 
     // Comprueba si existe una actividad por su ID
     function activityExistsById($activityId) {
@@ -789,16 +859,21 @@
    
     
     
-     // Obtiene los estudiantes asignados a una actividad (filtros opcionales de fecha y rango horario).
-    
-    function getActivityStudents(int $activityId, ?string $date = null, ?string $startTime = null, ?string $endTime = null): array {
+    // Obtiene los estudiantes asignados a una actividad (filtros opcionales de fecha y rango horario).
+    function getActivityStudents(int $activityId, ?string $date = null, ?string $startTime = null, ?string $endTime = null, bool $soloPrincipales = true): array {
         $conn = connect();
-        $sql = "SELECT DISTINCT u.id_usuario, u.nombre_usuario
+        $sql = "SELECT DISTINCT u.id_usuario, u.nombre_usuario, aa.principal
                 FROM agenda.usuario u
                 INNER JOIN agenda.asignacion_actividad aa ON u.id_usuario = aa.id_usuario
-                WHERE aa.id_actividad = ? AND u.categoria_usuario = 'estudiante'";
+                WHERE aa.id_actividad = ? 
+                AND u.categoria_usuario = 'estudiante'";
         $types = "i";
         $params = [$activityId];
+
+        // Si $soloPrincipales es true, añade la condición para traer solo las principales
+        if ($soloPrincipales) {
+            $sql .= " AND aa.principal = 1";
+        }
 
         if ($date) {
             $sql .= " AND aa.fecha = ?";
@@ -820,6 +895,9 @@
         $students = [];
         while ($row = $result->fetch_assoc()) {
             $row['id_usuario'] = (int) $row['id_usuario'];
+            if (isset($row['principal'])) {
+                $row['principal'] = (int) $row['principal'];
+            }
             $students[] = $row;
         }
 
@@ -827,7 +905,6 @@
         disconnect($conn);
         return $students;
     }
-
     // Consulta las actividades asignadas a un estudiante en un intervalo de fechas (diario o semanal)
     function getStudentActivitiesByDateRange($userId, $startDate, $endDate) {
         $conn = connect();
@@ -962,28 +1039,42 @@ function getStudentPasswordSequence($studentId) {
     disconnect($conn);
     return $secuencia;
 }
-function getStudentPasswordLength($studentId) {
-    $conn = connect();
+    function getStudentPasswordLength($studentId) {
+        $conn = connect();
 
-    $stmt = $conn->prepare("SELECT contraseña FROM agenda.usuario WHERE id_usuario = ? AND categoria_usuario = 'estudiante' LIMIT 1");
-    $stmt->bind_param("i", $studentId);
-    $stmt->execute();
-    $result = $stmt->get_result();
+        $stmt = $conn->prepare("SELECT contraseña FROM agenda.usuario WHERE id_usuario = ? AND categoria_usuario = 'estudiante' LIMIT 1");
+        $stmt->bind_param("i", $studentId);
+        $stmt->execute();
+        $result = $stmt->get_result();
 
-    $longitud = 3; // valor por defecto
-    if ($result && $row = $result->fetch_assoc()) {
-        $pass = trim((string) ($row['contraseña'] ?? ''));
-        if ($pass !== '') {
-            $partes = array_filter(explode('-', $pass), fn($v) => $v !== '');
-            $longitud = max(1, count($partes));
+        $longitud = 3; // valor por defecto
+        if ($result && $row = $result->fetch_assoc()) {
+            $pass = trim((string) ($row['contraseña'] ?? ''));
+            if ($pass !== '') {
+                if (str_starts_with($pass, '[')) {
+                    
+                    $hashes = json_decode($pass, true);
+                    if (is_array($hashes) && !empty($hashes)) {
+                        $longitud = count($hashes);
+                    }
+                } elseif (strpos($pass, ':') !== false) {
+                    
+                    [$len] = explode(':', $pass, 2);
+                    if (ctype_digit($len)) {
+                        $longitud = max(1, (int)$len);
+                    }
+                } elseif (!str_starts_with($pass, '$2')) {
+                  
+                    $partes = array_filter(explode('-', $pass), fn($v) => $v !== '');
+                    $longitud = max(1, count($partes));
+                }
+            }
         }
+
+        $stmt->close();
+        disconnect($conn);
+        return $longitud;
     }
-
-    $stmt->close();
-    disconnect($conn);
-    return $longitud;
-}
-
     // valida si la fecha y horas de una actividad se solapan con la de una ya asignada
     function validTime($userId, $date, $startTime, $endTime){
         $conn = connect();
@@ -1054,7 +1145,7 @@ function getStudentPasswordLength($studentId) {
             $preferences['id_preferencia']        = (int)$preferences['id_preferencia'];
             $preferences['permite_vista_semanal'] = (int)$preferences['permite_vista_semanal'];
             $preferences['permitir_tiempo']       = (int)$preferences['permitir_tiempo'];
-            $preferences['paleta_color']          = $preferences['paleta_color'] !== null ? (int)$preferences['paleta_color'] : null;
+            $preferences['paleta_color']          = $preferences['paleta_color'] !== null ? (string)$preferences['paleta_color'] : null;
         }
 
         $prepare->close();
@@ -1064,7 +1155,7 @@ function getStudentPasswordLength($studentId) {
     }
 
     // Devuelve el Id de una preferencia si esta existe, si no, devuelve -1
-    function getPreferenceId($visualFormat, $allowWeeklyView = 1, $allowTime = 1, $colorPalette = null){
+    function getPreferenceId($visualFormat, $allowWeeklyView = 1, $allowTime = 0, $colorPalette = 'azul'){
         $conn = connect();
 
         if($colorPalette === null){
@@ -1113,6 +1204,26 @@ function getStudentPasswordLength($studentId) {
         return $idusr;
     }
 
+    // Devuelve las paletas de color
+    function getAllColorPalettes() {
+        $conn = connect();
+        $palettes = [];
+
+        $sql = 'SELECT DISTINCT paleta_color FROM agenda.preferencia WHERE paleta_color IS NOT NULL AND paleta_color != "" ORDER BY paleta_color ASC;';
+        $result = $conn->query($sql);
+
+        if ($result) {
+            while ($row = $result->fetch_assoc()) {
+                $palettes[] = (string) $row['paleta_color'];
+            }
+            $result->free();
+        }
+
+        disconnect($conn);
+
+        return $palettes;
+    }
+
     // Formato visual --------------------------------------------------------------------------------------
     // Obtiene todos los formatos disponibles en la BD
     function getAllFormats(){
@@ -1137,7 +1248,8 @@ function getStudentPasswordLength($studentId) {
 
     // Usuario --------------------------------------------------------------------------------------
     // Crea un nuevo usuario de cualquier categoría en la base de datos si no existe y la categoría esta en la base de datos
-    function insertUser($name, $pass, $category, $img = ''){
+
+    function insertUser($name, $pass, $category, $img = '', $passType = null){
         if(userExists($name)) return 200;
         if(!categoryExists($category)) return 303;
 
@@ -1146,7 +1258,15 @@ function getStudentPasswordLength($studentId) {
         else $stmt = $conn->prepare("INSERT INTO agenda.usuario(id_usuario, nombre_usuario, contraseña, categoria_usuario, estado_usuario, foto) VALUES (?, ?, ?, ?, ?, ?);");
 
         $idusr = getNextUserID();
-        $pass = password_hash($pass, PASSWORD_DEFAULT);
+
+       if ($passType === 'pictograma') {
+            $partes = array_values(array_filter(explode('-', trim((string)$pass)), fn($v) => $v !== ''));
+            $hashes = array_map(fn($p) => password_hash($p, PASSWORD_DEFAULT), $partes);
+            $pass = json_encode($hashes);
+        } else {
+            $pass = password_hash($pass, PASSWORD_DEFAULT);
+        }
+
         $bool = 1;
 
         if($img == '') $stmt->bind_param("issss", $idusr, $name, $pass, $category, $bool);
@@ -1159,12 +1279,14 @@ function getStudentPasswordLength($studentId) {
 
         return 0;
     }
-
     // Crea un nuevo usuario de la categoría "estudiante" en la base de datos si no existe
     function insertStudent($name, $pass, $passType, $img = ''){
-        $result = insertUser($name, $pass, "estudiante", $img);
+        $result = insertUser($name, $pass, "estudiante", $img, $passType);
         if($result === 0){
-            if(saveStudentPreferences(getUserID($name), $passType)) return 0;
+            $defaultWeeklyView = ($passType === 'pictograma') ? 0 : 1;
+            $defaultAllowTime  = 0;
+            $defaultColor      = 'azul';
+            if(saveStudentPreferences(getUserID($name), $passType, $defaultWeeklyView, $defaultAllowTime, $defaultColor)) return 0;
             else return 100;
         } else {
             return $result;
@@ -1324,7 +1446,8 @@ function getStudentPasswordLength($studentId) {
 
     return $result;
 }
-    function insertActivityCreator($creatorId, $activityId) {
+
+function insertActivityCreator($creatorId, $activityId) {
     $conn = connect();
     $prepare = $conn->prepare("INSERT INTO agenda.crea (id_creador, id_actividad) VALUES (?, ?);");
     $prepare->bind_param("ii", $creatorId, $activityId);
@@ -1334,15 +1457,15 @@ function getStudentPasswordLength($studentId) {
     return $ok;
 }
 
-    function insertActivityStep($parentId, $stepNum, $stepActivityId) {
-        $conn = connect();
-        $prepare = $conn->prepare("INSERT INTO agenda.paso_actividad (id_padre, num_paso, id_paso) VALUES (?, ?, ?);");
-        $prepare->bind_param("iii", $parentId, $stepNum, $stepActivityId);
-        $ok = $prepare->execute();
-        $prepare->close();
-        disconnect($conn);
-        return $ok;
-    }
+function insertActivityStep($parentId, $stepNum, $stepActivityId) {
+    $conn = connect();
+    $prepare = $conn->prepare("INSERT INTO agenda.paso_actividad (id_padre, num_paso, id_paso) VALUES (?, ?, ?);");
+    $prepare->bind_param("iii", $parentId, $stepNum, $stepActivityId);
+    $ok = $prepare->execute();
+    $prepare->close();
+    disconnect($conn);
+    return $ok;
+}
 
     // Marcar actividad identificada por un id, como completada para un estudiante, con una fecha y hora de inicio dadas
     function checkAssignment($userId, $activityId, $date, $startTime){
@@ -1376,43 +1499,72 @@ function getStudentPasswordLength($studentId) {
 
     //Preferencias ---------------------------------------------------------------------------------------
     // Crea o actualiza las preferencias de un estudiante ('picto' o 'texto')
-     function saveStudentPreferences($userId, $visualFormat, $allowWeeklyView = 1, $allowTime = 1, $colorPalette = null) {
+    function saveStudentPreferences($userId, $visualFormat, $allowWeeklyView = 1, $allowTime = 0, $colorPalette = 'azul') {
         if (!in_array($visualFormat, getAllFormats(), true)) {
             return false;
         }
 
-        $existing = getPreferenceId($visualFormat, $allowWeeklyView = 1, $allowTime = 1, $colorPalette = null);
+        // Buscar si ya existe esa combinación exacta en el catálogo de preferencias
+        $existingPreferenceId = getPreferenceId($visualFormat, $allowWeeklyView, $allowTime, $colorPalette);
         $conn = connect();
-        
-        if ($existing !== -1) {
-            $stmtConf = "INSERT INTO agenda.configura (id_usuario, id_preferencia) VALUES (?, ?);";
-            $prepare = $conn->prepare($stmtConf);
-            $prepare->bind_param("ii", $userId, $existing);
-            $ok = $prepare->execute();
-            $prepare->close();
-            disconnect($conn);
-            return $ok;
-        } else {
-            $newPrefId = getNextPreferenceId();
-            $stmt = "INSERT INTO agenda.preferencia (id_preferencia, formato_visual, permite_vista_semanal, permitir_tiempo, paleta_color) 
-                     VALUES (?, ?, ?, ?, ?);";
-            $prepare = $conn->prepare($stmt);
-            $prepare->bind_param("isiii", $newPrefId, $visualFormat, $allowWeeklyView, $allowTime, $colorPalette);
-            $ok = $prepare->execute();
-            $prepare->close();
 
-            if ($ok && $newPrefId) {
+        if ($existingPreferenceId !== -1) {
+            // Comprobar si el estudiante ya tiene una preferencia asignada
+            $stmtCheck = "SELECT id_usuario FROM agenda.configura WHERE id_usuario = ?;";
+            $prepareCheck = $conn->prepare($stmtCheck);
+            $prepareCheck->bind_param("i", $userId);
+            $prepareCheck->execute();
+            $hasRow = $prepareCheck->get_result()->num_rows > 0;
+            $prepareCheck->close();
+
+            if ($hasRow) {
+                $stmtConf = "UPDATE agenda.configura SET id_preferencia = ? WHERE id_usuario = ?;";
+                $prepare = $conn->prepare($stmtConf);
+                $prepare->bind_param("ii", $existingPreferenceId, $userId);
+            } else {
                 $stmtConf = "INSERT INTO agenda.configura (id_usuario, id_preferencia) VALUES (?, ?);";
-                $prepareConf = $conn->prepare($stmtConf);
-                $prepareConf->bind_param("ii", $userId, $newPrefId);
-                $ok = $prepareConf->execute();
-                $prepareConf->close();
+                $prepare = $conn->prepare($stmtConf);
+                $prepare->bind_param("ii", $userId, $existingPreferenceId);
             }
 
+            $ok = $prepare->execute();
+            $prepare->close();
             disconnect($conn);
             return $ok;
         }
-    }
 
+        $newPrefId = getNextPreferenceId();
+        $stmt = "INSERT INTO agenda.preferencia (id_preferencia, formato_visual, permite_vista_semanal, permitir_tiempo, paleta_color)
+                VALUES (?, ?, ?, ?, ?);";
+        $prepare = $conn->prepare($stmt);
+        $prepare->bind_param("isiss", $newPrefId, $visualFormat, $allowWeeklyView, $allowTime, $colorPalette);
+        $ok = $prepare->execute();
+        $prepare->close();
+
+        if ($ok && $newPrefId) {
+            $stmtCheck = "SELECT id_usuario FROM agenda.configura WHERE id_usuario = ?;";
+            $prepareCheck = $conn->prepare($stmtCheck);
+            $prepareCheck->bind_param("i", $userId);
+            $prepareCheck->execute();
+            $hasRow = $prepareCheck->get_result()->num_rows > 0;
+            $prepareCheck->close();
+
+            if ($hasRow) {
+                $stmtConf = "UPDATE agenda.configura SET id_preferencia = ? WHERE id_usuario = ?;";
+                $prepareConf = $conn->prepare($stmtConf);
+                $prepareConf->bind_param("ii", $newPrefId, $userId);
+            } else {
+                $stmtConf = "INSERT INTO agenda.configura (id_usuario, id_preferencia) VALUES (?, ?);";
+                $prepareConf = $conn->prepare($stmtConf);
+                $prepareConf->bind_param("ii", $userId, $newPrefId);
+            }
+
+            $ok = $prepareConf->execute();
+            $prepareConf->close();
+        }
+
+        disconnect($conn);
+        return $ok;
+    }
     
 ?>

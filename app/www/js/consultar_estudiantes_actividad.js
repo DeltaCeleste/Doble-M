@@ -68,18 +68,25 @@ document.addEventListener('DOMContentLoaded', () => {
         const start = startTime.value;
         const end = endTime.value;
 
-        // Validar que la hora de fin sea posterior a la hora de inicio
-        if (end <= start) {
+        // Validar que si hay horas, también se haya seleccionado una fecha
+        if ((start || end) && !date) {
+            alert('Debes seleccionar una fecha si indicas un intervalo horario.');
+            activityDate.focus();
+            return;
+        }
+
+        // Validar que la hora de fin sea posterior a la hora de inicio (si ambas están presentes)
+        if (start && end && end <= start) {
             alert('La hora de fin debe ser posterior a la hora de inicio.');
             endTime.focus();
             return;
         }
 
         const params = new URLSearchParams({
-            activityId,
-            date,
-            startTime: start,
-            endTime: end
+            id_actividad: activityId,
+            fecha: date,
+            hora_inicio: start,
+            hora_fin: end
         });
 
         try {

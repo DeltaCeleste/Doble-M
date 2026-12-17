@@ -15,6 +15,8 @@ $foundActivity = null;
 // Inicializar Twig y renderizar la vista
 $twigLoader = new \Twig\Loader\FilesystemLoader(dirname(__DIR__) . '/templates');
 $twigEnv    = new \Twig\Environment($twigLoader);
+$twigEnvironment->addGlobal('paletaSession', $currentUser['paleta_color'] ?? 'azul');
+
 
 echo $twigEnv->render('detalle_actividad.twig', [
     'activity'    => $foundActivity,
