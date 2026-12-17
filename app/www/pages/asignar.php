@@ -9,7 +9,7 @@ require_once dirname(__DIR__) . '/services/sesion_manager.php';
 $currentUser = cargarSesion();
 
 // 1. Obtener el ID del profesor desde sesión o URL
-$teacherId = $currentUser['id'] ?? $_GET['id'] ?? null;
+$teacherId = $currentUser['id'] ?? $_GET['id_usuario'] ?? $_GET['id'] ?? null;
 
 // 2. Si no viene, rescatarlo de la URL anterior (ej. agenda_profesor.php?id_usuario=3)
 if (empty($teacherId) && !empty($_SERVER['HTTP_REFERER'])) {
@@ -53,18 +53,24 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } elseif ($rawStart !== '' && $rawEnd !== '' && $rawEnd <= $rawStart) {
         $errorMessage = 'La hora de fin debe ser posterior a la hora de inicio.';
     } else {
-        // Siempre se asigna como actividad principal (1); sus pasos hijos se insertan automáticamente
-        $_REQUEST['principal']   = 1;
-        $_REQUEST['hora_inicio'] = (strlen($rawStart) === 5) ? $rawStart . ':00' : $rawStart;
-        $_REQUEST['hora_fin']    = (strlen($rawEnd) === 5)   ? $rawEnd . ':00'   : $rawEnd;
+        // Forzar explícitamente los datos del POST para evitar colisión con $_GET['id_usuario'] del profesor
+        $_REQUEST['id_usuario']   = $_POST['id_usuario'] ?? '';
+        $_REQUEST['id_actividad'] = $_POST['id_actividad'] ?? '';
+        $_REQUEST['fecha']        = $rawDate;
+        $_REQUEST['principal']    = 1;
+        $_REQUEST['hora_inicio']  = (strlen($rawStart) === 5) ? $rawStart . ':00' : $rawStart;
+        $_REQUEST['hora_fin']     = (strlen($rawEnd) === 5)   ? $rawEnd . ':00'   : $rawEnd;
 
         ob_start();
         require __DIR__ . '/../api/asignar_actividad_profesor.php';
         $response = json_decode(ob_get_clean(), true);
 
+        // Restaurar la cabecera HTML tras incluir la API que envía application/json
+        header('Content-Type: text/html; charset=UTF-8');
+
         if (!empty($response['success'])) {
-            header('Location: ' . $homeUrl . '&asignado=1');
-            exit;
+            $successMessage = $response['message'] ?? 'Actividad asignada correctamente.';
+            $previous = []; // Limpia el formulario tras asignar con éxito
         } else {
             $errorMessage = $response['message'] ?? 'Error al asignar la actividad.';
         }
