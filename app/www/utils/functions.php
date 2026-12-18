@@ -765,9 +765,58 @@
 
         return $steps;
     }
+
+    function getLastStep($idParent){
+        $conn = connect();
+
+        $stmt = "SELECT 
+                    MAX(num_paso) as lst
+                FROM agenda.paso_actividad
+                WHERE id_padre = ?;";
+
+        $prepare = $conn->prepare($stmt);
+        $prepare->bind_param("i", $idParent);
+        $prepare->execute();
+        $result = $prepare->get_result();
+
+        $step = -1;
+        if ($result->num_rows > 0) {
+            $row = $result->fetch_assoc();
+            $step = $row['lst'];
+        }
+        
+        $prepare->close();
+        disconnect($conn);
+        return $step;
+    }
+
+    // Comprueba si el id de la tarea paso es el último paso del padre
+    function isLastStep($idParent, $idStep){
+        $conn = connect();
+
+        $stmt = "SELECT 
+                    num_paso
+                FROM agenda.paso_actividad
+                WHERE id_padre = ? AND id_paso = ?";
+
+        $prepare = $conn->prepare($stmt);
+        $prepare->bind_param("ii", $idParent, $idStep);
+        $prepare->execute();
+        $result = $prepare->get_result();
+
+        $step = -1;
+        if ($result->num_rows > 0) {
+            $row = $result->fetch_assoc();
+            $step = $row['num_paso'];
+        }
+
+        $prepare->close();
+        disconnect($conn);
+
+        return $step == getLastStep($idParent);
+    }
     
    // Consulta todas las actividades para el desplegable del profesor
-
     function getAllActivities(bool $soloConPrincipal = false): array {
         $conn = connect();
 

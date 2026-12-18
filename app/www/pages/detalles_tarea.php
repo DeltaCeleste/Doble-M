@@ -146,5 +146,7 @@ echo $twig->render('detalles_tarea.twig', [
     'nextUrl'               => $nextTaskUrl,
     'hasNext'               => $hasNext,
     'agendaUrl'             => $agendaUrl,
-    'date'                  => $queryDate
+    'date'                  => $queryDate,
+    'parentId'              => $parentActivityId,
+    'lastStep'              => isLastStep($parentActivityId, $currentStep['id_actividad'])
 ]);

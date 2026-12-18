@@ -70,7 +70,7 @@ function completeTaskAndNavigate() {
 }
 
 // Registra la finalización del paso en el backend y espera confirmación antes de redirigir
-async function endActivity(userId, activityId, date, startTime) {
+async function endActivity(userId, activityId, date, startTime, parentId) {
     if (isFinishingTask) {
         return;
     }
@@ -94,6 +94,30 @@ async function endActivity(userId, activityId, date, startTime) {
 
         if (!response.ok || (jsonResponse && jsonResponse.success === false)) {
             console.warn('Aviso al registrar la tarea en backend:', jsonResponse);
+        }
+
+        try {
+            const queryParams2 = new URLSearchParams({
+                parent: String(parentId),
+                step: String(activityId),
+            });
+            const response2 = await fetch(`../api/consultar_ultimo_paso.php?${queryParams2.toString()}`);
+            const jsonResponse2 = await response2.json();
+
+            if (!response.ok || (jsonResponse2 && jsonResponse2.success === false)) {
+                console.warn('Aviso al registrar la tarea en backend:', jsonResponse2);
+            }
+            else{
+                if(jsonResponse2.success){
+                    if(jsonResponse2.code === 0){
+                        isFinishingTask = false;
+                        endActivity(userId, parentId, date, startTime, parentId)
+                    }
+                }
+            }
+
+        } catch (error) {
+            console.error('Error de conexión al consultar ultimo paso:', error);
         }
     } catch (error) {
         console.error('Error de conexión al marcar la tarea como completada:', error);

@@ -3,6 +3,9 @@
 {# Configuración de título y accesibilidad de navegación #}
 {% block titulo %}{{ topTitle|default('Lista de Tareas') }} · Tarea {{ taskNumber|default(1) }}{% endblock %}
 
+{% set url_inicio = 'agenda_diaria.php' %}
+{% set aria_inicio = 'Volver a la agenda' %}
+
 {% block enlace_salto %}#contenido-tarea{% endblock %}
 {% block texto_salto %}Saltar al detalle de la tarea{% endblock %}
 
@@ -94,8 +97,12 @@
             <button type="button"
                     id="btn-fin-tarea"
                     class="btn-accion btn-fin"
-                    onclick="endActivity({{ studentId }}, {{ stepId }}, '{{ date }}', '{{ taskTime }}')">
-                Fin
+                    onclick="endActivity({{ studentId }}, {{ stepId }}, '{{ date }}', '{{ taskTime }}', {{ parentId }})">
+                {% if lastStep %}
+                    Fin
+                {% else %}
+                    Siguiente
+                {% endif %}
             </button>
         </div>
     </main>
