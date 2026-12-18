@@ -23,8 +23,33 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             // Redirigir a la siguiente página enviando el ID del grupo
-            // Cambia 'siguiente_pagina.php' por la ruta real de tu destino
             window.location.href = `elige_perfil.php?id_grupo=${encodeURIComponent(idGrupo)}`;
         });
     });
+
+    // Lógica del carrusel con flechas
+    const lista = document.getElementById('contenedor-clases');
+    const btnIzq = document.getElementById('btn-clases-izq');
+    const btnDer = document.getElementById('btn-clases-der');
+
+    if (lista && btnIzq && btnDer) {
+        function actualizarFlechas() {
+            btnIzq.disabled = lista.scrollLeft <= 2;
+            btnDer.disabled = lista.scrollLeft + lista.clientWidth >= lista.scrollWidth - 2;
+        }
+
+        const paso = () => lista.clientWidth * 0.85;
+
+        btnIzq.addEventListener('click', () => {
+            lista.scrollBy({ left: -paso(), behavior: 'smooth' });
+        });
+
+        btnDer.addEventListener('click', () => {
+            lista.scrollBy({ left: paso(), behavior: 'smooth' });
+        });
+
+        lista.addEventListener('scroll', actualizarFlechas);
+        window.addEventListener('resize', actualizarFlechas);
+        actualizarFlechas();
+    }
 });
