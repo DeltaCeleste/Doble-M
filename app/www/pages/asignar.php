@@ -82,7 +82,7 @@ if (!is_array($students)) {
     $students = [];
 }
 
-$activities = getActivitiesByCreator($teacherId);
+$activities = getActivitiesByCreator($teacherId,true);
 if (!is_array($activities)) {
     $activities = [];
 }

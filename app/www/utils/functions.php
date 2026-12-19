@@ -662,24 +662,43 @@
 
     // Actividades ------------------------------------------------------------------------------------
     // Consulta las actividades programadas entre dos fechas
-    function getActivitiesByDateRange($startDate, $endDate) {
+   function getActivitiesByDateRange($startDate, $endDate, $creatorId = null) {
         $conn = connect();
 
-        $stmt = "SELECT 
-                    aa.id_usuario, 
-                    aa.id_actividad, 
-                    a.nombre_actividad, 
-                    a.descripcion, 
-                    aa.fecha, 
-                    aa.hora_inicio, 
-                    aa.hora_fin
-                FROM agenda.asignacion_actividad aa
-                INNER JOIN agenda.actividad a ON aa.id_actividad = a.id_actividad
-                WHERE aa.fecha BETWEEN ? AND ?
-                ORDER BY aa.fecha ASC, aa.hora_inicio ASC;";
+        if ($creatorId !== null) {
+            $stmt = "SELECT 
+                        aa.id_usuario, 
+                        aa.id_actividad, 
+                        a.nombre_actividad, 
+                        a.descripcion, 
+                        aa.fecha, 
+                        aa.hora_inicio, 
+                        aa.hora_fin
+                    FROM agenda.asignacion_actividad aa
+                    INNER JOIN agenda.actividad a ON aa.id_actividad = a.id_actividad
+                    INNER JOIN agenda.crea c ON a.id_actividad = c.id_actividad
+                    WHERE aa.fecha BETWEEN ? AND ?
+                      AND c.id_usuario = ?
+                    ORDER BY aa.fecha ASC, aa.hora_inicio ASC;";
+            $prepare = $conn->prepare($stmt);
+            $prepare->bind_param("ssi", $startDate, $endDate, $creatorId);
+        } else {
+            $stmt = "SELECT 
+                        aa.id_usuario, 
+                        aa.id_actividad, 
+                        a.nombre_actividad, 
+                        a.descripcion, 
+                        aa.fecha, 
+                        aa.hora_inicio, 
+                        aa.hora_fin
+                    FROM agenda.asignacion_actividad aa
+                    INNER JOIN agenda.actividad a ON aa.id_actividad = a.id_actividad
+                    WHERE aa.fecha BETWEEN ? AND ?
+                    ORDER BY aa.fecha ASC, aa.hora_inicio ASC;";
+            $prepare = $conn->prepare($stmt);
+            $prepare->bind_param("ss", $startDate, $endDate);
+        }
 
-        $prepare = $conn->prepare($stmt);
-        $prepare->bind_param("ss", $startDate, $endDate);
         $prepare->execute();
         $result = $prepare->get_result();
 
@@ -694,15 +713,25 @@
         return $activities;
     }
 
-   // Consulta los detalles de una actividad dado su id
-    function getActivityDetail($activityId) {
+   // Consulta los detalles de una actividad dado su id (y opcionalmente el creador)
+    function getActivityDetail($activityId, $creatorId = null) {
         $conn = connect();
 
-        $stmt = "SELECT id_actividad, nombre_actividad, descripcion, TO_BASE64(img) AS img 
-                FROM agenda.actividad 
-                WHERE id_actividad=?;";
-        $prepare = $conn->prepare($stmt);
-        $prepare->bind_param("i", $activityId);
+        if ($creatorId !== null) {
+            $stmt = "SELECT a.id_actividad, a.nombre_actividad, a.descripcion, TO_BASE64(a.img) AS img 
+                    FROM agenda.actividad a
+                    INNER JOIN agenda.crea c ON a.id_actividad = c.id_actividad
+                    WHERE a.id_actividad = ? AND c.id_usuario = ?;";
+            $prepare = $conn->prepare($stmt);
+            $prepare->bind_param("ii", $activityId, $creatorId);
+        } else {
+            $stmt = "SELECT id_actividad, nombre_actividad, descripcion, TO_BASE64(img) AS img 
+                    FROM agenda.actividad 
+                    WHERE id_actividad=?;";
+            $prepare = $conn->prepare($stmt);
+            $prepare->bind_param("i", $activityId);
+        }
+
         $prepare->execute();
         $result = $prepare->get_result();
 
@@ -748,17 +777,17 @@
 
         return $activity;
     }
+
     function getActivityById($activityId) {
-    $conn = connect();
-    $prepare = $conn->prepare("SELECT id_actividad, nombre_actividad, descripcion, img FROM agenda.actividad WHERE id_actividad = ?;");
-    $prepare->bind_param("i", $activityId);
-    $prepare->execute();
-    $row = $prepare->get_result()->fetch_assoc();
-    $prepare->close();
-    disconnect($conn);
+        $conn = connect();
+        $prepare = $conn->prepare("SELECT id_actividad, nombre_actividad, descripcion, img FROM agenda.actividad WHERE id_actividad = ?;");
+        $prepare->bind_param("i", $activityId);
+        $prepare->execute();
+        $row = $prepare->get_result()->fetch_assoc();
+        $prepare->close();
+        disconnect($conn);
         return $row ?: null;
     }
-    
    // Consulta los pasos (subactividades) de una actividad ordenados secuencialmente a falta de arreglar la relacion en la bd
     function getActivitySteps($activityId) {
         $conn = connect();
@@ -873,15 +902,25 @@
         return $activities;
     }
 
-    function getActivitiesByCreator($creatorId){
-         $conn = connect();
+    function getActivitiesByCreator($creatorId, $onlyMain = false) {
+        $conn = connect();
 
-        $stmt = "SELECT a.id_actividad, a.nombre_actividad
-                    FROM agenda.actividad a
-                    INNER JOIN agenda.crea c ON a.id_actividad = c.id_actividad
-                    WHERE c.id_creador = ?
-                    ORDER BY a.nombre_actividad ASC;";
-
+        if ($onlyMain) {
+            $stmt = "SELECT a.id_actividad, a.nombre_actividad
+                     FROM agenda.actividad a
+                     INNER JOIN agenda.crea c ON a.id_actividad = c.id_actividad
+                     WHERE c.id_creador = ?
+                       AND a.id_actividad NOT IN (
+                           SELECT id_paso FROM agenda.paso_actividad WHERE id_paso IS NOT NULL
+                       )
+                     ORDER BY a.nombre_actividad ASC;";
+        } else {
+            $stmt = "SELECT a.id_actividad, a.nombre_actividad
+                     FROM agenda.actividad a
+                     INNER JOIN agenda.crea c ON a.id_actividad = c.id_actividad
+                     WHERE c.id_creador = ?
+                     ORDER BY a.nombre_actividad ASC;";
+        }
 
         $prepare = $conn->prepare($stmt);
         $prepare->bind_param("i", $creatorId);
@@ -898,11 +937,11 @@
         if ($result) {
             $result->close();
         }
+        $prepare->close();
         disconnect($conn);
 
         return $activities;
     }
-    
 
     // Comprueba si existe una actividad por su ID
     function activityExistsById($activityId) {

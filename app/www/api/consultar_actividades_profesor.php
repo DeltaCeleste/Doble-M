@@ -3,6 +3,13 @@ header("Content-Type: application/json; charset=UTF-8");
 
 require_once __DIR__ . "/../utils/functions.php";
 
+$currentUser = cargarSesion();
+if (empty($currentUser['id'])) {
+    echo json_encode(["success" => false, "code" => 400, "message" => "Unauthorized access."]);
+    exit;
+}
+$creatorId = intval($currentUser['id']);
+
 // Si pasan id_actividad sacamos su detalle completo
 if (isset($_GET['id_actividad']) && !empty(trim($_GET['id_actividad']))) {
     $activityId = intval($_GET['id_actividad']);
