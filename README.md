@@ -38,18 +38,28 @@
 
 ---
 
-## 🚀 Estado del Proyecto (Cierre Iteración 3 — 21/12/2026)
+## Funcionalidades Principales
 
-Todas las Historias de Usuario planificadas para la **Iteración 3** han sido completadas y verificadas:
+La aplicación **Doble Agenda** permite la gestión coordinada de rutinas y actividades entre cuatro perfiles de usuario:
 
-- **HU-E5:** Añadir actividades personales (Estudiante)
-- **HU-F4:** Cambiar configuración del hijo (Familia)
-- **HU-F7:** Crear actividad (Familia)
-- **HU-P7:** Consultar participantes de una actividad (Profesor)
-- **HU-P10:** Cambiar configuración del estudiante (Profesor)
-- **HU-T1 / HU-T2:** Correcciones de pruebas/revisiones y documentación final en LaTeX
+- **Estudiante**
+  - Visualización de agenda diaria y consulta detallada de actividades.
+  - Creación de actividades personales.
+  - Interfaz adaptada a **Lectura Fácil** y soporte para pictogramas.
+- **Familia**
+  - Creación y programación de actividades para los estudiantes a cargo.
+  - Personalización de preferencias de visualización (formato visual, vista semanal, gestión del tiempo y paleta de color).
+- **Profesorado**
+  - Creación, asignación y seguimiento de actividades para el alumnado.
+  - Consulta de participantes inscritos en cada actividad.
+  - Configuración de preferencias individuales del estudiante.
+- **Administración**
+  - Gestión de usuarios, grupos y asociaciones entre estudiantes y responsables.
 
-> 💡 *Valor añadido incluido:* sistema de paleta de colores personalizable, revisiones de accesibilidad (WAVE 10/10 AIM) y seguimiento diario asíncrono (*Daily Meetings*) con un **94% de asistencia**.
+### Accesibilidad y Estándares
+- Diseño conforme a las pautas **WCAG 2.1 (nivel AA)** y criterios de **Lectura Fácil**.
+- Soporte para paletas de color personalizables y controles de alto contraste.
+- Validación de interfaces mediante herramientas automatizadas (**WAVE**, puntuación AIM 10/10 sin errores críticos).
 
 ---
 
