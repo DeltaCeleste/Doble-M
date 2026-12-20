@@ -1,0 +1,458 @@
+% =====================================================================
+% MANUAL DE USUARIO — DOBLE AGENDA
+% Requiere en preámbulo: graphicx, float, tabularx, booktabs, xcolor[table]
+% =====================================================================
+\section{Manual de Usuario: Doble Agenda}
+
+\begin{table}[H]
+\centering
+\small
+\rowcolors{2}{white}{azulclaro!30}
+\begin{tabularx}{\textwidth}{>{\bfseries}l X}
+\toprule
+\rowcolor{azulPastelApagado}
+\multicolumn{2}{c}{\textbf{\color{white}Ficha Técnica del Documento}} \\
+\midrule
+Proyecto                 & Doble Agenda \\
+Entidad / Equipo         & DobleM Software (Universidad de Granada) \\
+Curso académico          & 2026--2027 \\
+Versión del documento    & 1.0 \\
+Fecha de última revisión & 20 de diciembre de 2026 \\
+Estado                   & Entrega final \\
+\bottomrule
+\end{tabularx}
+\caption{Datos generales y control de documento del Manual de Usuario.}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\rowcolors{2}{white}{azulclaro!30}
+\begin{tabularx}{\textwidth}{c c l X}
+\toprule
+\rowcolor{azulPastelApagado}
+\textbf{\color{white}Versión} & \textbf{\color{white}Fecha} & \textbf{\color{white}Autor} & \textbf{\color{white}Descripción de la revisión} \\
+\midrule
+1.0 & 20/12/2026 & DobleM Software & Emisión inicial de la versión definitiva tras el cierre de la Iteración 3. \\
+\bottomrule
+\end{tabularx}
+\caption{Historial de revisiones del documento.}
+\end{table}
+
+\vspace{0.3cm}
+
+% ---------------------------------------------------------------------
+\subsection{Introducción}
+\textbf{Doble Agenda} es una aplicación web diseñada para facilitar la organización y la estructuración del tiempo de estudiantes con discapacidad intelectual, especialmente de aquellos que forman parte del Programa de Transición a la Vida Adulta (PTVAL). Su objetivo es ofrecer una agenda personalizada que les permita organizar sus tareas cotidianas y consultar las actividades que deben realizar, favoreciendo así una mayor autonomía en su día a día.
+
+Además, la aplicación facilita la colaboración entre los estudiantes, sus familias y el profesorado, permitiendo organizar las actividades y adaptar la agenda a las necesidades de cada estudiante. De esta forma, Doble Agenda busca ser una herramienta de apoyo tanto en el entorno educativo como en el familiar.
+
+Este manual explica cómo utilizar las principales funcionalidades de la aplicación. Está organizado según los diferentes perfiles de usuario para que cada persona pueda consultar únicamente las instrucciones relacionadas con las tareas que necesita realizar.
+
+\subsubsection{Perfiles de usuario}
+Doble Agenda contempla cuatro perfiles principales:
+\begin{itemize}
+    \item \textbf{Estudiante:} puede consultar su agenda, acceder a los detalles de las actividades, marcar los pasos que ha completado y añadir actividades personales.
+    \item \textbf{Familia:} puede seleccionar a su hijo, consultar su agenda, crear actividades para él, asignarlas y modificar su configuración.
+    \item \textbf{Profesorado:} puede gestionar las actividades educativas, consultar qué estudiantes participan en ellas y adaptar la configuración de los estudiantes.
+    \item \textbf{Administración:} se encarga de gestionar los usuarios, crear grupos y establecer las relaciones entre estudiantes, profesores y familiares.
+\end{itemize}
+Las opciones disponibles dependen del perfil con el que se acceda a la aplicación.
+
+% ---------------------------------------------------------------------
+\subsection{Acceso a la aplicación}
+Para utilizar Doble Agenda es necesario disponer de una cuenta de usuario creada previamente y acceder con las credenciales correspondientes.
+
+\begin{enumerate}
+    \item \textbf{Acceder a la pantalla de inicio de sesión:} abre la aplicación y localiza el formulario de acceso general.
+    \item \textbf{Introducir las credenciales:} escribe el usuario y la contraseña solicitados en los campos correspondientes.
+    \item \textbf{Iniciar sesión:} pulsa el botón \textit{Entrar} para acceder a la aplicación.
+    \item \textbf{Acceder a las funciones del perfil:} una vez iniciada la sesión, podrás utilizar las opciones disponibles para tu tipo de usuario.
+\end{enumerate}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.82\textwidth]{img/terceraiteracion/manualdeusuario/Administrador/InicioSesion.png}
+    \caption{Pantalla de inicio de sesión general (\textit{Acceso general}).}
+    \label{fig:manual-acceso-general}
+\end{figure}
+
+Si no puedes acceder, comprueba que las credenciales se han introducido correctamente. Si el problema continúa, solicita ayuda a la persona encargada de administrar la aplicación.
+
+% ---------------------------------------------------------------------
+\subsection{Perfil de Estudiante}
+El perfil de estudiante está pensado para facilitar la consulta y realización de las actividades cotidianas. Su finalidad es que el estudiante pueda saber qué tiene que hacer y seguir los pasos de cada actividad de forma autónoma, con los apoyos que necesite.
+
+\subsubsection{Iniciar sesión}
+El acceso para el estudiante está adaptado mediante pasos sencillos y apoyos visuales:
+\begin{enumerate}
+    \item Accede a la pantalla de inicio de sesión y \textbf{elige tu clase} (por ejemplo, \textit{EBO Avanzado}, \textit{PTVAL 1} o \textit{PTVAL 2}).
+    \item En la pantalla \textit{¿Quién eres?}, selecciona tu perfil.
+    \item Introduce tu contraseña mediante \textbf{pictogramas} o en formato \textbf{texto}, según tu configuración.
+    \item Pulsa el botón de acceso para entrar en tu agenda.
+\end{enumerate}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.82\textwidth]{img/terceraiteracion/manualdeusuario/Estudiante/Inicio_Sesion.png}
+    \caption{Inicio de sesión del perfil Estudiante: selección de clase.}
+    \label{fig:manual-est-clase}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.82\textwidth]{img/terceraiteracion/manualdeusuario/Estudiante/Quien_eres.png}
+    \caption{Inicio de sesión del perfil Estudiante: selección de usuario (\textit{¿Quién eres?}).}
+    \label{fig:manual-est-quien}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.82\textwidth]{img/terceraiteracion/manualdeusuario/Estudiante/Contrasena_pictos.png}
+    \caption{Inicio de sesión del perfil Estudiante: contraseña mediante pictogramas.}
+    \label{fig:manual-est-pictos}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.82\textwidth]{img/terceraiteracion/manualdeusuario/Estudiante/Contrasena_texto.png}
+    \caption{Inicio de sesión del perfil Estudiante: contraseña mediante texto.}
+    \label{fig:manual-est-texto}
+\end{figure}
+
+\subsubsection{Consultar la agenda diaria}
+La agenda permite consultar las actividades programadas para el día:
+\begin{enumerate}
+    \item Accede a tu perfil de estudiante.
+    \item Entra en la agenda y consulta las actividades que aparecen en pantalla (o el aviso si no hay actividades programadas ese día).
+    \item Si tu configuración lo permite, utiliza los botones de \textit{Día anterior} y \textit{Día siguiente} para navegar entre fechas.
+    \item Selecciona la actividad que quieras realizar para obtener más información.
+\end{enumerate}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{img/terceraiteracion/manualdeusuario/Estudiante/AgendaDiaria.png}
+    \caption{Vista de la agenda diaria con actividades (perfil Estudiante).}
+    \label{fig:manual-est-agenda-con}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{img/terceraiteracion/manualdeusuario/Estudiante/AgendaDiaria_sin_actividades.png}
+    \caption{Vista de la agenda diaria sin actividades programadas (perfil Estudiante).}
+    \label{fig:manual-est-agenda-sin}
+\end{figure}
+
+\subsubsection{Consultar los detalles de una actividad}
+Cada actividad puede incluir información que ayude a comprender qué hay que hacer y cómo realizarla:
+\begin{enumerate}
+    \item Accede a tu agenda.
+    \item Selecciona la actividad que quieras consultar.
+    \item Revisa la información que aparece en pantalla (texto, imágenes u otros recursos de apoyo).
+    \item Sigue las indicaciones disponibles para realizarla.
+\end{enumerate}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{img/terceraiteracion/manualdeusuario/Estudiante/Detalles_actividad.png}
+    \caption{Pantalla de detalle de una actividad.}
+    \label{fig:manual-est-detalle}
+\end{figure}
+
+\subsubsection{Marcar los pasos completados}
+Algunas actividades están divididas en varios pasos para facilitar su realización:
+\begin{enumerate}
+    \item Abre la actividad que vas a realizar y consulta los pasos que aparecen.
+    \item Realiza el primer paso y márcalo como completado mediante la opción correspondiente.
+    \item Continúa con los siguientes pasos hasta terminar la actividad completa.
+\end{enumerate}
+De esta manera, puedes identificar qué partes de la actividad ya has realizado y cuáles quedan pendientes.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{img/terceraiteracion/manualdeusuario/Estudiante/actividad_completada.png}
+    \caption{Vista de actividades completadas en la agenda del estudiante.}
+    \label{fig:manual-est-completada}
+\end{figure}
+
+\subsubsection{Añadir actividades personales}
+El estudiante también puede incorporar actividades personales a su agenda para organizar sus tareas cotidianas en casa:
+\begin{enumerate}
+    \item Desde la agenda diaria, pulsa la opción \textit{Crear actividad}.
+    \item Completa los campos del formulario (nombre, imagen opcional, fecha y tramo horario).
+    \item Revisa la información introducida y pulsa \textit{Crear}.
+    \item Comprueba que la actividad se ha incorporado correctamente a tu agenda.
+\end{enumerate}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.82\textwidth]{img/terceraiteracion/manualdeusuario/Estudiante/Crear_Actividad_1.png}
+    \caption{Botón de acceso para crear una actividad personal desde la agenda.}
+    \label{fig:manual-est-crear-1}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.82\textwidth]{img/terceraiteracion/manualdeusuario/Estudiante/Crear_Actividad_2.png}
+    \caption{Formulario \textit{Crear Actividad} del perfil Estudiante.}
+    \label{fig:manual-est-crear-2}
+\end{figure}
+
+% ---------------------------------------------------------------------
+\subsection{Perfil de Familia}
+El perfil de familia permite consultar y organizar las actividades de los hijos vinculados a la cuenta. También ofrece opciones para adaptar la agenda a sus necesidades y añadir nuevas actividades.
+
+\subsubsection{Iniciar sesión y menú principal}
+\begin{enumerate}
+    \item Accede a la pantalla de inicio de sesión e introduce las credenciales de tu cuenta de familia.
+    \item Pulsa el botón \textit{Entrar}.
+    \item Una vez dentro, verás el menú principal con la pregunta \textit{¿Qué deseas hacer?} y las opciones disponibles para gestionar las actividades de tus hijos.
+\end{enumerate}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.82\textwidth]{img/terceraiteracion/manualdeusuario/Familia/Acceso_General.png}
+    \caption{Inicio de sesión del perfil Familia (\textit{Acceso general}).}
+    \label{fig:manual-fam-login}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.82\textwidth]{img/terceraiteracion/manualdeusuario/Familia/Menu_familia.png}
+    \caption{Menú principal del perfil Familia.}
+    \label{fig:manual-fam-menu}
+\end{figure}
+
+\subsubsection{Crear y asignar una actividad para un hijo}
+Las familias pueden crear actividades con subtareas y asignarlas a sus hijos:
+\begin{enumerate}
+    \item Desde el menú principal, selecciona \textit{Crear Actividad}.
+    \item Completa los campos del formulario (nombre, descripción, imagen y tramo horario opcional).
+    \item Si quieres dividir la actividad en pasos, pulsa \textit{Añadir Tareas}, añade las subtareas deseadas y guarda la actividad.
+    \item Para programarla en la agenda, accede a \textit{Asignar Actividad}, elige al hijo, la actividad, la fecha y el tramo horario, y pulsa \textit{Asignar}.
+\end{enumerate}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.82\textwidth]{img/terceraiteracion/manualdeusuario/Familia/crear_actividad.png}
+    \caption{Formulario \textit{Crear actividad} (perfil Familia).}
+    \label{fig:manual-fam-crear}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.82\textwidth]{img/terceraiteracion/manualdeusuario/Familia/anadir_tareas.png}
+    \caption{Pantalla \textit{Añadir tareas} para desglosar una actividad (perfil Familia).}
+    \label{fig:manual-fam-tareas}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.82\textwidth]{img/terceraiteracion/manualdeusuario/Familia/asignar_actividad.png}
+    \caption{Formulario para asignar una actividad a un hijo (perfil Familia).}
+    \label{fig:manual-fam-asignar}
+\end{figure}
+
+\subsubsection{Consultar la agenda de un hijo}
+\begin{enumerate}
+    \item Desde el menú, accede a \textit{Consultar Actividad}.
+    \item Si tienes más de un hijo vinculado, utiliza el desplegable para seleccionar al hijo cuya agenda quieras consultar.
+    \item Revisa las actividades programadas para el día y navega entre fechas si lo necesitas.
+\end{enumerate}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{img/terceraiteracion/manualdeusuario/Familia/consultar_agenda.png}
+    \caption{Consulta de la agenda de un hijo desde el perfil Familia.}
+    \label{fig:manual-fam-consultar}
+\end{figure}
+
+\subsubsection{Modificar la configuración de un hijo}
+\begin{enumerate}
+    \item Accede a la opción \textit{Cambiar configuración del Hijo}.
+    \item Selecciona al hijo que quieras configurar.
+    \item Indica si podrá navegar entre días (Sí/No) y elige el color de su agenda.
+    \item Pulsa \textit{Aceptar} para guardar los cambios y comprueba que se han aplicado correctamente.
+\end{enumerate}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.82\textwidth]{img/terceraiteracion/manualdeusuario/Familia/cambiar_configuracion.png}
+    \caption{Pantalla de configuración de un hijo (perfil Familia).}
+    \label{fig:manual-fam-config}
+\end{figure}
+
+% ---------------------------------------------------------------------
+\subsection{Perfil de Profesorado}
+El perfil de profesorado permite organizar las actividades educativas, consultar información sobre ellas, comprobar qué estudiantes participan y adaptar la configuración de los alumnos para facilitar su participación.
+
+\subsubsection{Iniciar sesión y menú principal}
+\begin{enumerate}
+    \item Accede a la pantalla de inicio de sesión e introduce las credenciales de profesor o profesora.
+    \item Pulsa el botón \textit{Entrar}.
+    \item Accede al menú principal (\textit{¿Qué deseas hacer?}) para elegir la acción que necesites realizar.
+\end{enumerate}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.82\textwidth]{img/terceraiteracion/manualdeusuario/Profesor/inicio_sesion_profesor.png}
+    \caption{Inicio de sesión del perfil Profesorado.}
+    \label{fig:manual-prof-login}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.82\textwidth]{img/terceraiteracion/manualdeusuario/Profesor/menu_profesor.png}
+    \caption{Menú principal del perfil Profesorado.}
+    \label{fig:manual-prof-menu}
+\end{figure}
+
+\subsubsection{Consultar la agenda y actividades de un estudiante}
+\begin{enumerate}
+    \item Accede al apartado \textit{Consultar Actividad}.
+    \item Selecciona el estudiante deseado y revisa su agenda diaria.
+    \item Pulsa sobre una actividad si necesitas revisar sus detalles.
+\end{enumerate}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{img/terceraiteracion/manualdeusuario/Profesor/consultar_agenda_profesor.png}
+    \caption{Consulta de la agenda de un estudiante desde el perfil Profesorado.}
+    \label{fig:manual-prof-agenda}
+\end{figure}
+
+\subsubsection{Crear y asignar actividades}
+\begin{enumerate}
+    \item Para crear una actividad, accede a \textit{Crear Actividad}, completa los campos solicitados y, si lo deseas, añade subtareas mediante el botón correspondiente.
+    \item Para programarla en la agenda de un alumno, accede a \textit{Asignar Actividad}, selecciona el estudiante, la actividad, la fecha y el tramo horario, y confirma la asignación.
+\end{enumerate}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.82\textwidth]{img/terceraiteracion/manualdeusuario/Profesor/crear_actividad_profesor.png}
+    \caption{Formulario \textit{Crear actividad} (perfil Profesorado).}
+    \label{fig:manual-prof-crear}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.82\textwidth]{img/terceraiteracion/manualdeusuario/Profesor/anadir_tareas_profesor.png}
+    \caption{Pantalla \textit{Añadir tareas} (perfil Profesorado).}
+    \label{fig:manual-prof-tareas}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.82\textwidth]{img/terceraiteracion/manualdeusuario/Profesor/asignar_actividad_profesor.png}
+    \caption{Formulario para asignar una actividad a un estudiante (perfil Profesorado).}
+    \label{fig:manual-prof-asignar}
+\end{figure}
+
+\subsubsection{Consultar los estudiantes que participan en una actividad}
+Esta opción es exclusiva del perfil de profesorado:
+\begin{enumerate}
+    \item Accede a \textit{Consultar estudiantes de una actividad}.
+    \item Introduce el nombre de la actividad, la fecha y el tramo horario (hora de inicio y hora de fin).
+    \item Pulsa \textit{Consultar Estudiantes} para visualizar los alumnos asignados y los no asignados.
+\end{enumerate}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.82\textwidth]{img/terceraiteracion/manualdeusuario/Profesor/consultar_estudiantes_profesor.png}
+    \caption{Consulta de estudiantes participantes en una actividad (perfil Profesorado).}
+    \label{fig:manual-prof-participantes}
+\end{figure}
+
+\subsubsection{Modificar la configuración de un estudiante}
+\begin{enumerate}
+    \item Accede a \textit{Cambiar configuración del Estudiante}.
+    \item Selecciona al estudiante correspondiente.
+    \item Modifica el permiso de navegación entre días y el color de su agenda.
+    \item Pulsa \textit{Aceptar} para guardar los cambios.
+\end{enumerate}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.82\textwidth]{img/terceraiteracion/manualdeusuario/Profesor/cambiar_configuracion_profesor.png}
+    \caption{Pantalla de configuración de un estudiante (perfil Profesorado).}
+    \label{fig:manual-prof-config}
+\end{figure}
+
+% ---------------------------------------------------------------------
+\subsection{Perfil de Administración}
+El perfil de administración permite gestionar los usuarios de la aplicación, crear grupos y establecer las relaciones necesarias para que estudiantes, familiares y profesores puedan utilizar sus respectivas funcionalidades.
+
+\subsubsection{Iniciar sesión y menú de administración}
+\begin{enumerate}
+    \item Accede a la pantalla de inicio de sesión e introduce las credenciales de administración.
+    \item Pulsa \textit{Entrar} para acceder al menú de administración, desde donde podrás gestionar usuarios, grupos y asignaciones.
+\end{enumerate}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.82\textwidth]{img/terceraiteracion/manualdeusuario/Administrador/InicioSesion.png}
+    \caption{Inicio de sesión del perfil Administración.}
+    \label{fig:manual-admin-login}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.82\textwidth]{img/terceraiteracion/manualdeusuario/Administrador/MenuAdministrador.png}
+    \caption{Menú principal del perfil Administración.}
+    \label{fig:manual-admin-menu}
+\end{figure}
+
+\subsubsection{Crear usuarios y grupos}
+\begin{enumerate}
+    \item Para crear un usuario, accede a \textit{Crear Usuario}, introduce el nombre de usuario, elige la categoría (estudiante, profesor, familiar o administrador), escribe la contraseña y pulsa \textit{Registrar}.
+    \item Para crear un grupo, accede a \textit{Crear Grupo}, introduce el nombre del grupo y pulsa \textit{Registrar}.
+\end{enumerate}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.82\textwidth]{img/terceraiteracion/manualdeusuario/Administrador/Crearusuario.png}
+    \caption{Formulario para el registro de nuevos usuarios (perfil Administración).}
+    \label{fig:manual-admin-crear-usuario}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.82\textwidth]{img/terceraiteracion/manualdeusuario/Administrador/CrearGrupo.png}
+    \caption{Formulario para el registro de grupos (perfil Administración).}
+    \label{fig:manual-admin-crear-grupo}
+\end{figure}
+
+\subsubsection{Asignar usuarios a grupos y vincular profesor/familia con estudiante}
+\begin{enumerate}
+    \item \textbf{Asignar usuario a grupo:} selecciona el profesor o estudiante y el grupo correspondiente, y pulsa \textit{Asignar}.
+    \item \textbf{Asignar profesor o familiar a un estudiante:} selecciona el responsable (profesor o familiar) y el estudiante asignado, y pulsa \textit{Asignar} para registrar el vínculo.
+\end{enumerate}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.82\textwidth]{img/terceraiteracion/manualdeusuario/Administrador/AsignarUsuarioaGrupo.png}
+    \caption{Asignación de profesor o estudiante a un grupo (perfil Administración).}
+    \label{fig:manual-admin-asignar-grupo}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.82\textwidth]{img/terceraiteracion/manualdeusuario/Administrador/AsignarEstudianteaResponsable.png}
+    \caption{Asignación de profesor o familiar responsable a un estudiante (perfil Administración).}
+    \label{fig:manual-admin-asignar-resp}
+\end{figure}
+
+% ---------------------------------------------------------------------
+\subsection{Recomendaciones de uso}
+Para utilizar Doble Agenda correctamente, se recomienda seguir estas indicaciones:
+\begin{itemize}
+    \item \textbf{Comprobar los datos antes de guardar:} antes de crear una actividad o modificar una configuración, revisa que la información introducida sea correcta.
+    \item \textbf{Utilizar descripciones claras:} las actividades deben estar explicadas de forma sencilla y comprensible para el estudiante.
+    \item \textbf{Adaptar la agenda a cada estudiante:} la información y la configuración deben responder a sus necesidades y facilitar su autonomía.
+    \item \textbf{Mantener las relaciones entre usuarios actualizadas:} la administración debe comprobar que los familiares y profesores están vinculados a los estudiantes correspondientes.
+    \item \textbf{Proteger las credenciales:} no compartas la contraseña de tu cuenta con personas que no estén autorizadas.
+    \item \textbf{Solicitar ayuda cuando sea necesario:} si una función no aparece o una operación no se completa correctamente, contacta con la persona responsable de la aplicación.
+\end{itemize}
+
+\subsection{Conclusión}
+Doble Agenda reúne en una misma aplicación las herramientas necesarias para organizar las actividades de los estudiantes y facilitar la colaboración entre ellos, sus familias, el profesorado y la administración. El uso adecuado de sus funcionalidades permite mantener las agendas organizadas, adaptar las actividades a las necesidades de cada estudiante y favorecer que pueda realizar sus tareas cotidianas con mayor autonomía.

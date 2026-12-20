@@ -1,0 +1,254 @@
+% =====================================================================
+% ITERACIÓN 3: PLANIFICACIÓN REAL, REESTRUCTURADA Y COMPARATIVA (CORTE 21/12)
+% Requiere en preámbulo: pgfgantt, xcolor[table], tabularx, booktabs, float
+% =====================================================================
+\providecolor{azulPastelApagado}{HTML}{5B7FA6}
+\providecolor{azulclaro}{HTML}{DCE6F2}
+\providecolor{textoOscuro}{HTML}{2C3E50}
+\providecolor{grupoSuave}{HTML}{7A99B8}
+\providecolor{grisPlan}{HTML}{D5D9DE}
+\providecolor{verdeOk}{HTML}{5FA777}
+\providecolor{ambarParcial}{HTML}{E5A93D}
+\providecolor{rojoFallo}{HTML}{D1584F}
+
+% Colores suaves para cada Sprint (Jueves a Jueves)
+\providecolor{colSprint1}{HTML}{5B7FA6}
+\providecolor{colSprint2}{HTML}{5A9E8F}
+\providecolor{colSprint3}{HTML}{7E74A6}
+
+% Colores por integrante del equipo
+\providecolor{colAngela}{HTML}{8E6BBF}
+\providecolor{colCristina}{HTML}{D96B8A}
+\providecolor{colKirsten}{HTML}{3B9AB2}
+\providecolor{colMinerva}{HTML}{4A7FBF}
+\providecolor{colDaniel}{HTML}{E0823D}
+\providecolor{colJorge}{HTML}{6C8E5E}
+
+\providecommand{\cajita}[1]{\fcolorbox{black!30}{#1}{\rule{0pt}{0.8ex}\rule{1.1em}{0pt}}}
+
+\providecommand{\planreal}[6]{%
+  \ganttbar[bar height=0.85, bar/.append style={fill=grisPlan, draw=grisPlan!60!black}]{#1}{#2}{#3}%
+  \ganttbar[bar height=0.35, bar/.append style={fill=#6, draw=#6!60!black}]{}{#4}{#5}%
+  \ganttnewline}
+
+  
+\section{Análisis Visual de la Planificación de las Iteraciones}
+% =====================================================================
+% 1. PLANIFICACIÓN REAL AL INICIO DE LA ITERACIÓN 3 (POR INTEGRANTE)
+% =====================================================================
+\subsection{Iteración 3: Planificación Real Inicial por Integrante}
+
+A continuación se muestra el cronograma previsto al entrar en la \textbf{Iteración 3} (del \textbf{jueves 3 al lunes 21 de diciembre de 2026}, 19 días naturales hasta la entrega final), desglosado por integrante y en sprints semanales.
+
+\begin{center}
+\small
+\cajita{colAngela}~Ángela (Front) \quad
+\cajita{colCristina}~Cristina (Front) \quad
+\cajita{colKirsten}~Kirsten (Front) \quad
+\cajita{colMinerva}~Minerva (Back / Int.) \quad
+\cajita{colDaniel}~Daniel (Back / Int.) \quad
+\cajita{colJorge}~Jorge (MDA)
+\end{center}
+
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{ganttchart}[
+    hgrid, vgrid,
+    x unit=0.62cm,
+    y unit title=0.62cm,
+    y unit chart=0.56cm,
+    title height=1,
+    title label font=\bfseries\small\color{white},
+    title label node/.append style={text=white},
+    bar label font=\scriptsize\color{textoOscuro},
+    group label font=\footnotesize\bfseries\color{textoOscuro},
+    group/.append style={fill=grupoSuave, draw=grupoSuave!85!black},
+    group right peak width=0.2,
+    group left peak width=0.2,
+    bar/.append style={draw=black!35},
+    milestone/.append style={fill=rojoFallo, draw=rojoFallo!70!black}
+]{1}{19}
+  % Cabecera 1: Sprints (03-09, 10-16, 17-21 dic)
+  \gantttitle[title/.style={fill=colSprint1, draw=white}]{Sprint 1}{7}
+  \gantttitle[title/.style={fill=colSprint2, draw=white}]{Sprint 2}{7}
+  \gantttitle[title/.style={fill=colSprint3, draw=white}]{Sprint 3}{5} \\
+
+  % Cabecera 2: Días de diciembre (3 a 21)
+  \gantttitle[title/.style={fill=colSprint1!22, draw=black!15}, title label font=\scriptsize\bfseries\color{textoOscuro}]{03}{1}
+  \gantttitle[title/.style={fill=colSprint1!22, draw=black!15}, title label font=\scriptsize\bfseries\color{textoOscuro}]{04}{1}
+  \gantttitle[title/.style={fill=colSprint1!22, draw=black!15}, title label font=\scriptsize\bfseries\color{textoOscuro}]{05}{1}
+  \gantttitle[title/.style={fill=colSprint1!22, draw=black!15}, title label font=\scriptsize\bfseries\color{textoOscuro}]{06}{1}
+  \gantttitle[title/.style={fill=colSprint1!22, draw=black!15}, title label font=\scriptsize\bfseries\color{textoOscuro}]{07}{1}
+  \gantttitle[title/.style={fill=colSprint1!22, draw=black!15}, title label font=\scriptsize\bfseries\color{textoOscuro}]{08}{1}
+  \gantttitle[title/.style={fill=colSprint1!22, draw=black!15}, title label font=\scriptsize\bfseries\color{textoOscuro}]{09}{1}
+  \gantttitle[title/.style={fill=colSprint2!22, draw=black!15}, title label font=\scriptsize\bfseries\color{textoOscuro}]{10}{1}
+  \gantttitle[title/.style={fill=colSprint2!22, draw=black!15}, title label font=\scriptsize\bfseries\color{textoOscuro}]{11}{1}
+  \gantttitle[title/.style={fill=colSprint2!22, draw=black!15}, title label font=\scriptsize\bfseries\color{textoOscuro}]{12}{1}
+  \gantttitle[title/.style={fill=colSprint2!22, draw=black!15}, title label font=\scriptsize\bfseries\color{textoOscuro}]{13}{1}
+  \gantttitle[title/.style={fill=colSprint2!22, draw=black!15}, title label font=\scriptsize\bfseries\color{textoOscuro}]{14}{1}
+  \gantttitle[title/.style={fill=colSprint2!22, draw=black!15}, title label font=\scriptsize\bfseries\color{textoOscuro}]{15}{1}
+  \gantttitle[title/.style={fill=colSprint2!22, draw=black!15}, title label font=\scriptsize\bfseries\color{textoOscuro}]{16}{1}
+  \gantttitle[title/.style={fill=colSprint3!22, draw=black!15}, title label font=\scriptsize\bfseries\color{textoOscuro}]{17}{1}
+  \gantttitle[title/.style={fill=colSprint3!22, draw=black!15}, title label font=\scriptsize\bfseries\color{textoOscuro}]{18}{1}
+  \gantttitle[title/.style={fill=colSprint3!22, draw=black!15}, title label font=\scriptsize\bfseries\color{textoOscuro}]{19}{1}
+  \gantttitle[title/.style={fill=colSprint3!22, draw=black!15}, title label font=\scriptsize\bfseries\color{textoOscuro}]{20}{1}
+  \gantttitle[title/.style={fill=colSprint3!22, draw=black!15}, title label font=\scriptsize\bfseries\color{textoOscuro}]{21}{1} \\
+
+  % ================= ÁNGELA =================
+  \ganttgroup{Ángela (Front-End)}{3}{18} \\
+  \ganttbar[bar/.append style={fill=colAngela}]{F7.1--F7.4: Interfaz, form., selección hijo y validación}{3}{5} \\
+  \ganttbar[bar/.append style={fill=colAngela}]{Checklist Accesibilidad/Calidad y documentación}{6}{7} \\
+  \ganttbar[bar/.append style={fill=colAngela}]{F4.1, F4.2: Interfaz y conf. actual del hijo}{8}{11} \\
+  \ganttbar[bar/.append style={fill=colAngela}]{Checklists, doc. final y revisión completa}{12}{18} \\
+
+  % ================= CRISTINA =================
+  \ganttgroup{Cristina (Front-End, solo DGP)}{3}{18} \\
+  \ganttbar[bar/.append style={fill=colCristina}]{P7.1, P7.2, P7.4: Vista participantes y mensaje vacío}{3}{6} \\
+  \ganttbar[bar/.append style={fill=colCristina}]{P10.1, P10.2: Interfaz y conf. actual estudiante}{8}{11} \\
+  \ganttbar[bar/.append style={fill=colCristina}]{Checklist accesibilidad, doc. y revisión final}{14}{18} \\
+
+  % ================= KIRSTEN =================
+  \ganttgroup{Kirsten (Front-End, solo DGP)}{5}{18} \\
+  \ganttbar[bar/.append style={fill=colKirsten}]{T1.1--T1.4: Ajustes navegación y visuales}{5}{7} \\
+  \ganttbar[bar/.append style={fill=colKirsten}]{E5.1, E5.2, E5.4: Interfaz, form. y val. act. personal}{8}{10} \\
+  \ganttbar[bar/.append style={fill=colKirsten}]{Checklists, doc. final y revisión completa}{11}{18} \\
+
+  % ================= MINERVA =================
+  \ganttgroup{Minerva (Back-End / Integración)}{3}{19} \\
+  \ganttbar[bar/.append style={fill=colMinerva}]{P7.3: Consulta info. estudiantes participantes}{3}{4} \\
+  \ganttbar[bar/.append style={fill=colMinerva}]{P7.5: Integración HU-P7}{6}{7} \\
+  \ganttbar[bar/.append style={fill=colMinerva}]{P10.3, P10.4: API conf. y guardado estudiante}{10}{11} \\
+  \ganttbar[bar/.append style={fill=colMinerva}]{P10.5: Integración HU-P10}{12}{13} \\
+  \ganttbar[bar/.append style={fill=colMinerva}]{T2.2: Adaptación documento final a LaTeX}{16}{19} \\
+
+  % ================= DANIEL =================
+  \ganttgroup{Daniel (Back-End / Integración)}{3}{18} \\
+  \ganttbar[bar/.append style={fill=colDaniel}]{T1.5: Logout (Back-End)}{3}{4} \\
+  \ganttbar[bar/.append style={fill=colDaniel}]{F7.6--F7.7: Guardar e integrar HU-F7}{5}{7} \\
+  \ganttbar[bar/.append style={fill=colDaniel}]{F4.3--F4.4 / E5.3, E5.5: APIs conf. y act. personal}{10}{12} \\
+  \ganttbar[bar/.append style={fill=colDaniel}]{F4.5, E5.6: Integración HU-F4 y HU-E5}{12}{14} \\
+  \ganttbar[bar/.append style={fill=colDaniel}]{Calidad/accesibilidad, doc. y revisión final}{15}{18} \\
+
+  % ================= JORGE (MDA) =================
+  \ganttgroup{Jorge (solo MDA)}{1}{19} \\
+  \ganttbar[bar/.append style={fill=colJorge}]{Prep. doc. It. 3 y descomposición HUs}{1}{7} \\
+  \ganttbar[bar/.append style={fill=colJorge}]{Seguimiento Jira (F7, P7, P10, F4, T1, T2)}{8}{14} \\
+  \ganttbar[bar/.append style={fill=colJorge}]{Revisión HUs, coherencia prototipos y cierre Jira}{15}{19} \\
+
+  \ganttmilestone[milestone/.append style={fill=rojoFallo}]{Entrega Final (21/12)}{19}
+\end{ganttchart}%
+}
+\caption{Iteración 3: planificación real inicial por integrante antes de la reunión extraordinaria del 10/12.}
+\label{fig:gantt-it3-real-inicial}
+\end{figure}
+
+% =====================================================================
+% 2. PLANIFICACIÓN REESTRUCTURADA (TRAS ACTA EXTRAORDINARIA 001 - 10/12)
+% =====================================================================
+\subsection{Iteración 3: Planificación Reestructurada (tras Reunión del 10/12)}
+
+Tras la \textbf{reunión extraordinaria del 10 de diciembre de 2026} (\hyperlink{acta:extraordinaria001}{\textit{Acta Extraordinaria N.º 001}}), el equipo reorganizó los roles para resolver los problemas de comunicación y eficiencia: \textbf{Kirsten Gazy Manalo} asumió el rol de \textbf{Gestora de Calidad} (centrándose en el Manual de Calidad y el Manual de Calidad de la Comunicación), mientras que \textbf{Minerva Cebrián Marín} pasó a desempeñar el rol de \textbf{Catalogadora} y asumió la integración \texttt{E5.6}. Las tareas de \textit{frontend} de \texttt{HU-E5} se redistribuyeron entre \textbf{Ángela} (\texttt{E5.1}) y \textbf{Cristina} (\texttt{E5.2, E5.4}), y \textbf{Daniel} asumió la revisión de \texttt{T1.1--T1.4}.
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{ganttchart}[
+    hgrid, vgrid,
+    x unit=0.78cm,
+    y unit title=0.62cm,
+    y unit chart=0.58cm,
+    title height=1,
+    title label font=\bfseries\small\color{white},
+    title label node/.append style={text=white},
+    bar label font=\scriptsize\color{textoOscuro},
+    group label font=\footnotesize\bfseries\color{textoOscuro},
+    group/.append style={fill=grupoSuave, draw=grupoSuave!85!black},
+    group right peak width=0.2,
+    group left peak width=0.2,
+    bar/.append style={draw=black!35},
+    milestone/.append style={fill=rojoFallo, draw=rojoFallo!70!black}
+]{1}{12}
+  % Cabecera 1: Sprints 2 y 3 (10-16 dic y 17-21 dic)
+  \gantttitle[title/.style={fill=colSprint2, draw=white}]{Sprint 2 (Reestructurado)}{7}
+  \gantttitle[title/.style={fill=colSprint3, draw=white}]{Sprint 3}{5} \\
+
+  % Cabecera 2: Días 10 a 21 de diciembre
+  \gantttitle[title/.style={fill=colSprint2!22, draw=black!15}, title label font=\scriptsize\bfseries\color{textoOscuro}]{10}{1}
+  \gantttitle[title/.style={fill=colSprint2!22, draw=black!15}, title label font=\scriptsize\bfseries\color{textoOscuro}]{11}{1}
+  \gantttitle[title/.style={fill=colSprint2!22, draw=black!15}, title label font=\scriptsize\bfseries\color{textoOscuro}]{12}{1}
+  \gantttitle[title/.style={fill=colSprint2!22, draw=black!15}, title label font=\scriptsize\bfseries\color{textoOscuro}]{13}{1}
+  \gantttitle[title/.style={fill=colSprint2!22, draw=black!15}, title label font=\scriptsize\bfseries\color{textoOscuro}]{14}{1}
+  \gantttitle[title/.style={fill=colSprint2!22, draw=black!15}, title label font=\scriptsize\bfseries\color{textoOscuro}]{15}{1}
+  \gantttitle[title/.style={fill=colSprint2!22, draw=black!15}, title label font=\scriptsize\bfseries\color{textoOscuro}]{16}{1}
+  \gantttitle[title/.style={fill=colSprint3!22, draw=black!15}, title label font=\scriptsize\bfseries\color{textoOscuro}]{17}{1}
+  \gantttitle[title/.style={fill=colSprint3!22, draw=black!15}, title label font=\scriptsize\bfseries\color{textoOscuro}]{18}{1}
+  \gantttitle[title/.style={fill=colSprint3!22, draw=black!15}, title label font=\scriptsize\bfseries\color{textoOscuro}]{19}{1}
+  \gantttitle[title/.style={fill=colSprint3!22, draw=black!15}, title label font=\scriptsize\bfseries\color{textoOscuro}]{20}{1}
+  \gantttitle[title/.style={fill=colSprint3!22, draw=black!15}, title label font=\scriptsize\bfseries\color{textoOscuro}]{21}{1} \\
+
+  % ================= MINERVA (CATALOGADORA / INT.) =================
+  \ganttgroup{Minerva (Catalogadora / Back-End)}{3}{12} \\
+  \ganttbar[bar/.append style={fill=colMinerva}]{P10.3, P10.4: API conf. estudiante}{3}{4} \\
+  \ganttbar[bar/.append style={fill=colMinerva}]{P10.5: Integración HU-P10}{5}{6} \\
+  \ganttbar[bar/.append style={fill=colMinerva}]{E5.6: Integración HU-E5 (reasignada de Daniel)}{4}{7} \\
+  \ganttbar[bar/.append style={fill=colMinerva}]{T2.2: Adaptación documento final a LaTeX}{9}{12} \\
+
+  % ================= KIRSTEN (GESTORA DE CALIDAD) =================
+  \ganttgroup{Kirsten (Gestora de Calidad, solo DGP)}{1}{11} \\
+  \ganttbar[bar/.append style={fill=colKirsten}]{Elaboración Manual de Calidad y Comunicación}{1}{2} \\
+  \ganttbar[bar/.append style={fill=colKirsten}]{Revisión, Checklists de Calidad/Accesibilidad y Doc.}{3}{9} \\
+  \ganttbar[bar/.append style={fill=colKirsten}]{Revisión completa de aplicación y documentación}{10}{11} \\
+
+  % ================= ÁNGELA (FRONTEND) =================
+  \ganttgroup{Ángela (Front-End)}{1}{11} \\
+  \ganttbar[bar/.append style={fill=colAngela}]{F4.1, F4.2: Interfaz y conf. actual hijo}{1}{4} \\
+  \ganttbar[bar/.append style={fill=colAngela}]{E5.1: Diseño act. personal (reasignada de Kirsten)}{5}{5} \\
+  \ganttbar[bar/.append style={fill=colAngela}]{Bocetos navegación, checklists y documentación}{5}{9} \\
+  \ganttbar[bar/.append style={fill=colAngela}]{Revisión completa de aplicación y documentación}{10}{11} \\
+
+  % ================= CRISTINA (FRONTEND) =================
+  \ganttgroup{Cristina (Front-End, solo DGP)}{1}{11} \\
+  \ganttbar[bar/.append style={fill=colCristina}]{P7.1, P7.2, P7.4: Vista participantes y mensaje vacío}{1}{4} \\
+  \ganttbar[bar/.append style={fill=colCristina}]{E5.2: Formulario act. personal (reasignada de Kirsten)}{5}{5} \\
+  \ganttbar[bar/.append style={fill=colCristina}]{Pruebas checklist accesibilidad y doc. final}{7}{11} \\
+
+  % ================= DANIEL (BACKEND / REVISIÓN) =================
+  \ganttgroup{Daniel (Back-End / Revisión)}{1}{11} \\
+  \ganttbar[bar/.append style={fill=colDaniel}]{Calidad/acc., revisión HU-T1 y apoyo/corrección}{1}{2} \\
+  \ganttbar[bar/.append style={fill=colDaniel}]{F4.3, F4.4 / E5.3, E5.5: APIs conf. y act. personal}{3}{5} \\
+  \ganttbar[bar/.append style={fill=colDaniel}]{F4.5: Integración HU-F4}{5}{7} \\
+  \ganttbar[bar/.append style={fill=colDaniel}]{Calidad/acc., documentación y revisión final}{8}{11} \\
+
+  % ================= JORGE (MDA) =================
+  \ganttgroup{Jorge (solo MDA)}{1}{12} \\
+  \ganttbar[bar/.append style={fill=colJorge}]{Seguimiento Jira (F7, P7, P10, F4, T1, T2)}{1}{7} \\
+  \ganttbar[bar/.append style={fill=colJorge}]{Seguimiento E5, revisión HUs, prototipos y cierre}{8}{12} \\
+
+  \ganttmilestone[milestone/.append style={fill=rojoFallo}]{Entrega Final (21/12)}{12}
+\end{ganttchart}%
+}
+\caption{Iteración 3: cronograma reestructurado para los Sprints 2 y 3 tras el Acta Extraordinaria N.º 001 (10/12).}
+\label{fig:gantt-it3-reestructurada}
+\end{figure}
+
+% =====================================================================
+% 3. COMPARATIVA ENTRE PLANIFICACIÓN INICIAL, REAL Y REESTRUCTURADA
+% =====================================================================
+\subsection{Iteración 3: Comparativa de Planificaciones}
+
+\begin{table}[H]
+\centering
+\small
+\rowcolors{2}{azulclaro!25}{white}
+\begin{tabularx}{\textwidth}{l X X X}
+\rowcolor{azulPastelApagado}
+\textbf{\color{white}Dimensión} & \textbf{\color{white}Plan inicial} & \textbf{\color{white}Plan real (al entrar)} & \textbf{\color{white}Plan reestructurado (10/12)} \\
+\textbf{Roles de calidad / catálogo} & Distribución genérica por áreas (Front-End / Back-End). & Minerva como Gestora de Calidad y Kirsten en Front-End (\texttt{HU-E5, HU-T1}). & \textbf{Intercambio de roles:} Kirsten pasa a Gestora de Calidad (exclusivo) y Minerva a Catalogadora. \\
+\textbf{Carga en \texttt{HU-E5}} & Asignada por fases dentro del bloque general de Front-End y Back-End. & Kirsten (\texttt{E5.1, E5.2, E5.4}) y Daniel (\texttt{E5.3, E5.5, E5.6}). & Ángela asume \texttt{E5.1}, Cristina asume \texttt{E5.2, E5.4} y Minerva asume la integración \texttt{E5.6}. \\
+\textbf{Revisión de \texttt{HU-T1}} & Incluida en el cierre y validación funcional. & Kirsten ejecuta \texttt{T1.1--T1.4} y Daniel \texttt{T1.5} (\textit{logout}). & Daniel asume la revisión de \texttt{T1.1--T1.4} iniciadas por Kirsten. \\
+\textbf{Documentación y calidad} & Integrada de forma transversal al final de la iteración. & Checklists distribuidos sin un manual específico de comunicación. & Kirsten elabora el \textbf{Manual de Calidad} y el \textbf{Manual de Calidad de la Comunicación} (10--11/12). \\
+\textbf{Cierre y entrega} & 22/12/2026 (20 días). & \textbf{21/12/2026} (corte con \texttt{T2.2} en LaTeX). & \textbf{21/12/2026} (entrega final cerrada sin cambios posteriores). \\
+\end{tabularx}
+\caption{Comparativa de la evolución organizativa y de asignación de tareas durante la Iteración 3.}
+\label{tab:comparativa-it3}
+\end{table}

@@ -1,0 +1,255 @@
+\section{Planificación de la Iteración 3}
+
+\subsection{Objetivos de la Iteración}
+El objetivo de esta tercera y última iteración es completar las funcionalidades principales de la aplicación, incorporando la creación de actividades por parte de las familias, la consulta de los estudiantes que participan en una actividad por parte del profesorado y la personalización de la configuración de los estudiantes tanto por los profesores como por sus familiares. Asimismo, se permitirá que los estudiantes añadan actividades personales a su agenda, favoreciendo su autonomía y la organización de sus actividades cotidianas. Además, se realizarán las correcciones necesarias a partir de las pruebas y revisiones con el cliente, y se finalizará y actualizará la documentación del proyecto.
+
+Esta iteración permitirá completar las funcionalidades previstas, ampliando las posibilidades de uso de la aplicación para estudiantes, familias y profesores, y atendiendo a las necesidades de personalización y autonomía de los estudiantes. El resultado será una versión final más completa y adaptada a los requisitos del proyecto que hemos abarcado, acompañada de las correcciones y la documentación necesarias para su entrega.
+
+\subsection{Listado Inicial de Historias de Usuario (Iteración 3)}
+A continuación se presentan las nuevas Historias de Usuario (\textsf{HU}) incorporadas en la tercera iteración, que amplían las funcionalidades de la aplicación para cubrir las necesidades de las familias, los estudiantes y los administradores:
+
+\begin{table}[H]
+\centering
+\small
+\rowcolors{2}{white}{azulclaro!30}
+\begin{tabularx}{\textwidth}{l X c}
+\toprule
+\rowcolor{azulPastelApagado}
+\textbf{\color{white}Identificador} & \textbf{\color{white}Título de la Historia de Usuario} & \textbf{\color{white}Estimación (PH)} \\
+\midrule
+\textbf{HU-F7}  & Como Familia quiero crear una actividad para un hijo para que pueda tenerla presente y pueda realizarla por su cuenta. & 5 \\
+\textbf{HU-P7}  & Como profesor/a, quiero consultar qué estudiantes participan en una actividad para conocer quiénes deben realizarla y organizar su desarrollo. & 2 \\
+\textbf{HU-P10} & Como profesor/a, quiero cambiar la configuración relevante de un estudiante para adaptar la agenda a sus necesidades y facilitar su participación y aprendizaje. & 5 \\
+\textbf{HU-F4}  & Como familia, quiero cambiar la configuración relevante de un hijo para adaptar la agenda a sus necesidades y facilitar su participación y aprendizaje. & 5 \\
+\textbf{HU-E5}  & Como estudiante, quiero añadir actividades personales a mi agenda, para organizar mis actividades y actividades cotidianas en casa de forma autónoma. & 5 \\
+\textbf{HU-T1}  & Como equipo de desarrollo, queremos corregir los errores detectados durante las pruebas y la revisión con el cliente para garantizar el correcto funcionamiento de la aplicación. & 1 \\
+\textbf{HU-T2}  & Como equipo de desarrollo, queremos elaborar y actualizar la documentación del proyecto para reflejar las funcionalidades implementadas, los cambios realizados y el estado final de la aplicación. & 1 \\
+\bottomrule
+\end{tabularx}
+\caption{Nuevas Historias de Usuario incorporadas en la Iteración 3.}
+\label{tab:hu-nuevas-it3}
+\end{table}
+
+\subsection{Descomposición en Tareas de Desarrollo y Estimaciones}
+A continuación se muestra la planificación temporal realizada al inicio de esta iteración, teniendo en cuenta las estimaciones, las dependencias y la distribución de tareas previstas inicialmente. La unidad de estimación representa la fracción de día ideal dedicada a cada subtarea (por ejemplo, $1/4$ equivale a un cuarto de jornada ideal):
+
+% --- HU-F7 ---
+\begin{table}[H]
+\centering
+\small
+\rowcolors{2}{white}{azulclaro!30}
+\begin{tabularx}{\textwidth}{l X c l c c l}
+\toprule
+\rowcolor{verdeApagado}
+\multicolumn{7}{l}{\textbf{\color{textoOscuro}HU-F7: Crear actividad para un hijo (Familia)}} \\
+\midrule
+\textbf{ID} & \textbf{Título de la tarea} & \textbf{Est.} & \textbf{Resp.} & \textbf{Inicio} & \textbf{Fin} & \textbf{Dep.} \\
+\midrule
+F7.1 & Diseñar la interfaz para crear una nueva actividad para un hijo. & 1 & Ángela (FE) & 05/12 & 07/12 & -- \\
+F7.2 & Crear el formulario para introducir la información de la actividad. & 1 & Ángela (FE) & 05/12 & 07/12 & F7.1 \\
+F7.3 & Permitir seleccionar el hijo al que se quiere asignar la actividad. & 1 & Ángela (FE) & 05/12 & 07/12 & F7.2 \\
+F7.4 & Validar la información introducida antes de crear la actividad. & 1/2 & Ángela (FE) & 05/12 & 07/12 & F7.2, F7.3 \\
+F7.5 & Guardar la actividad y mostrarla en la agenda del hijo correspondiente. & 1/2 & Daniel (BE) & 05/12 & 08/12 & -- \\
+F7.6 & Integrar Front-End y Back-End. & 1 & Daniel (BE) & 05/12 & 08/12 & F7.1--F7.5 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% --- HU-P7 ---
+\begin{table}[H]
+\centering
+\small
+\rowcolors{2}{white}{azulclaro!30}
+\begin{tabularx}{\textwidth}{l X c l c c l}
+\toprule
+\rowcolor{verdeApagado}
+\multicolumn{7}{l}{\textbf{\color{textoOscuro}HU-P7: Consultar estudiantes participantes en una actividad (Profesor)}} \\
+\midrule
+\textbf{ID} & \textbf{Título de la tarea} & \textbf{Est.} & \textbf{Resp.} & \textbf{Inicio} & \textbf{Fin} & \textbf{Dep.} \\
+\midrule
+P7.1 & Diseñar la interfaz para consultar los estudiantes participantes en una actividad. & 1/2 & Cristina (FE) & 05/12 & 08/12 & -- \\
+P7.2 & Mostrar los estudiantes que tienen asignada la actividad seleccionada. & 1/4 & Cristina (FE) & 05/12 & 08/12 & P7.1 \\
+P7.3 & Permitir consultar la información de los estudiantes participantes. & 1/4 & Minerva (BE) & 05/12 & 06/12 & -- \\
+P7.4 & Mostrar un mensaje cuando ningún estudiante tenga asignada la actividad. & 1/4 & Cristina (FE) & 05/12 & 08/12 & P7.2 \\
+P7.5 & Integrar Front-End y Back-End. & 3/4 & Minerva (BE) & 08/12 & 09/12 & P7.1--P7.4 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% --- HU-P10 y HU-F4 ---
+\begin{table}[H]
+\centering
+\small
+\rowcolors{2}{white}{azulclaro!30}
+\begin{tabularx}{\textwidth}{l X c l c c l}
+\toprule
+\rowcolor{verdeApagado}
+\multicolumn{7}{l}{\textbf{\color{textoOscuro}HU-P10: Configuración de estudiante (Prof.) \quad y \quad HU-F4: Configuración de hijo (Fam.)}} \\
+\midrule
+\textbf{ID} & \textbf{Título de la tarea} & \textbf{Est.} & \textbf{Resp.} & \textbf{Inicio} & \textbf{Fin} & \textbf{Dep.} \\
+\midrule
+P10.1 & Diseñar la interfaz para modificar la configuración de un estudiante. & 1 & Cristina (FE) & 10/12 & 13/12 & -- \\
+P10.2 & Mostrar la configuración actual del estudiante seleccionado. & 1 & Cristina (FE) & 10/12 & 13/12 & P10.1 \\
+P10.3 & Permitir modificar si se puede visualizar el día anterior/posterior en la agenda. & 1 & Minerva (BE) & 12/12 & 12/12 & -- \\
+P10.4 & Guardar los cambios realizados en la configuración del estudiante. & 1 & Minerva (BE) & 13/12 & 13/12 & -- \\
+P10.5 & Integrar Front-End y Back-End (HU-P10). & 1 & Minerva (BE) & 14/12 & 15/12 & P10.1--P10.4 \\
+\midrule
+F4.1 & Diseñar la interfaz para modificar la configuración de un hijo. & 1 & Ángela (FE) & 10/12 & 13/12 & -- \\
+F4.2 & Mostrar la configuración actual del hijo seleccionado. & 1 & Ángela (FE) & 10/12 & 13/12 & F4.1 \\
+F4.3 & Permitir modificar si se puede visualizar el día anterior/posterior en la agenda. & 1 & Daniel (BE) & 12/12 & 13/12 & -- \\
+F4.4 & Guardar los cambios realizados en la configuración del hijo. & 1 & Daniel (BE) & 12/12 & 13/12 & -- \\
+F4.5 & Integrar Front-End y Back-End (HU-F4). & 1 & Daniel (BE) & 14/12 & 15/12 & F4.1--F4.4 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% --- HU-E5, HU-T1 y HU-T2 ---
+\begin{table}[H]
+\centering
+\small
+\rowcolors{2}{white}{azulclaro!30}
+\begin{tabularx}{\textwidth}{l X c l c c l}
+\toprule
+\rowcolor{verdeApagado}
+\multicolumn{7}{l}{\textbf{\color{textoOscuro}HU-E5: Actividades personales \quad | \quad HU-T1: Correcciones \quad | \quad HU-T2: Documentación}} \\
+\midrule
+\textbf{ID} & \textbf{Título de la tarea} & \textbf{Est.} & \textbf{Resp.} & \textbf{Inicio} & \textbf{Fin} & \textbf{Dep.} \\
+\midrule
+E5.1 & Diseñar la interfaz para añadir actividades personales a la agenda. & 1 & Kirsten (FE) & 10/12 & 12/12 & -- \\
+E5.2 & Crear el formulario para introducir la información de una actividad personal. & 1 & Kirsten (FE) & 10/12 & 12/12 & E5.1 \\
+E5.3 & Permitir seleccionar el día en el que se quiere añadir la actividad. & 1 & Daniel (BE) & 13/12 & 16/12 & -- \\
+E5.4 & Validar y guardar la información de la actividad personal. & 1/2 & Kirsten (FE) & 10/12 & 12/12 & E5.2 \\
+E5.5 & Mostrar la actividad creada en la agenda del estudiante. & 1/2 & Daniel (BE) & 13/12 & 16/12 & E5.3, E5.4 \\
+E5.6 & Integrar Front-End y Back-End (HU-E5). & 1 & Daniel (BE) & 13/12 & 16/12 & E5.1--E5.5 \\
+\midrule
+T1.1 & Modificar navegación para cerrar sesión desde inicio de agenda y volver a selección de clase. & 1/8 & Kirsten (FE) & 05/12 & 09/12 & -- \\
+T1.2 & Modificar interfaz de inicio de sesión para eliminar icono de inicio (casa). & 1/4 & Kirsten (FE) & 05/12 & 09/12 & -- \\
+T1.3 & Añadir indicación visual que identifique cuándo una tarea ha sido completada. & 1/4 & Kirsten (FE) & 05/12 & 09/12 & -- \\
+T1.4 & Ajustes visuales pendientes (cambio de foto del aula y eliminación de flecha). & 1/4 & Kirsten (FE) & 05/12 & 09/12 & -- \\
+T1.5 & Crear \textit{logout}. & 1/8 & Daniel (BE) & 05/12 & 06/12 & -- \\
+\midrule
+T2.1 & Elaborar el documento final de entrega del proyecto con la documentación de las iteraciones. & 1/2 & Todos & 05/12 & 18/12 & -- \\
+T2.2 & Adaptar el documento de entrega al formato LaTeX para su presentación final. & 1/2 & Minerva & 18/12 & 21/12 & -- \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Planificación Temporal e Itinerarios de Gantt por Integrante}
+
+% --- Semana 1 ---
+\begin{table}[H]
+\centering
+\scriptsize
+\rowcolors{2}{white}{azulclaro!30}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.3cm} X X X X X X X}
+\toprule
+\rowcolor{azulPastelApagado}
+\multicolumn{8}{c}{\textbf{\color{white}Planificación Inicial --- Primera Semana (03/12 -- 09/12)}} \\
+\rowcolor{verdeApagado}
+\textbf{\color{textoOscuro}Integrante} & \textbf{\color{textoOscuro}03/12} & \textbf{\color{textoOscuro}04/12} & \textbf{\color{textoOscuro}05/12} & \textbf{\color{textoOscuro}06/12} & \textbf{\color{textoOscuro}07/12} & \textbf{\color{textoOscuro}08/12} & \textbf{\color{textoOscuro}09/12} \\
+\midrule
+Minerva Cebrián Marín & -- & -- & P7.3 & P7.3 & -- & P7.5 & P7.5 \\
+Jorge García Gámiz (solo MDA) & Preparación doc. It. 3 & Revisión y descomp. HU-F7 y HU-P7 & Descomp. y rev. HU-P10 & Descomp. y rev. HU-F4 & Descomp. y rev. HU-E5 & -- & Revisión estim. y subtareas \\
+Ángela García Olmos & -- & -- & F7.1--F7.4 & F7.1--F7.4 & F7.1--F7.4 & Checklist Acc./Cal., Doc. & Checklist Acc./Cal., Doc. \\
+Daniel Vega Jiménez & -- & -- & T1.5 & T1.5 & F7.6 & F7.6 & F7.7 \\
+Kirsten Gazy Manalo & -- & -- & -- & -- & T1.1--T1.4 & T1.1--T1.4 & T1.1--T1.4 \\
+Cristina García Gázquez (solo DGP) & -- & -- & P7.1, P7.2, P7.4 & P7.1, P7.2, P7.4 & P7.1, P7.2, P7.4 & P7.1, P7.2, P7.4 & -- \\
+\bottomrule
+\end{tabularx}
+\caption{Itinerario inicial por integrante --- Semana 1 (Iteración 3).}
+\end{table}
+
+% --- Semana 2 Inicial ---
+\begin{table}[H]
+\centering
+\scriptsize
+\rowcolors{2}{white}{azulclaro!30}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.3cm} X X X X X X X}
+\toprule
+\rowcolor{azulPastelApagado}
+\multicolumn{8}{c}{\textbf{\color{white}Planificación Inicial --- Segunda Semana (10/12 -- 16/12)}} \\
+\rowcolor{verdeApagado}
+\textbf{\color{textoOscuro}Integrante} & \textbf{\color{textoOscuro}10/12} & \textbf{\color{textoOscuro}11/12} & \textbf{\color{textoOscuro}12/12} & \textbf{\color{textoOscuro}13/12} & \textbf{\color{textoOscuro}14/12} & \textbf{\color{textoOscuro}15/12} & \textbf{\color{textoOscuro}16/12} \\
+\midrule
+Minerva Cebrián Marín & -- & -- & P10.3 & P10.4 & P10.5 & P10.5 & -- \\
+Jorge García Gámiz (solo MDA) & Rev. HU-F7 y HU-P7 en Jira & Seg. HU-P10 y HU-F4 & Rev. cambios config. agenda & Realiz. y rev. HU-T1 y HU-T2 & Rev. cambios config. agenda & Seg. general Sprint Jira & Seg. general Sprint Jira \\
+Ángela García Olmos & F4.1, F4.2 & F4.1, F4.2 & F4.1, F4.2 & F4.1, F4.2 & Checklist Acc. & Checklist Cal. & Doc. \\
+Daniel Vega Jiménez & Criterios Cal./Acc. & Apoyo y corrección & F4.3 & F4.4, E5.3, E5.5 & F4.4, E5.3, E5.5 & F4.5, E5.6 & F4.5, E5.6 \\
+Kirsten Gazy Manalo (solo DGP) & E5.1, E5.2, E5.4 & E5.1, E5.2, E5.4 & E5.1, E5.2, E5.4 & Checklist Acc./Cal., Doc. & Checklist Acc./Cal., Doc. & Checklist Acc./Cal., Doc. & Checklist Acc./Cal., Doc. \\
+Cristina García Gázquez (solo DGP) & P10.1, P10.2 & P10.1, P10.2 & P10.1, P10.2 & P10.1, P10.2 & -- & -- & Checklist Acc. \\
+\bottomrule
+\end{tabularx}
+\caption{Itinerario inicial por integrante --- Semana 2 (Iteración 3).}
+\end{table}
+
+% --- Semana 3 Inicial ---
+\begin{table}[H]
+\centering
+\scriptsize
+\rowcolors{2}{white}{azulclaro!30}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.3cm} X X X X X}
+\toprule
+\rowcolor{azulPastelApagado}
+\multicolumn{6}{c}{\textbf{\color{white}Planificación Inicial --- Tercera Semana (17/12 -- 21/12)}} \\
+\rowcolor{verdeApagado}
+\textbf{\color{textoOscuro}Integrante} & \textbf{\color{textoOscuro}17/12} & \textbf{\color{textoOscuro}18/12} & \textbf{\color{textoOscuro}19/12} & \textbf{\color{textoOscuro}20/12} & \textbf{\color{textoOscuro}21/12} \\
+\midrule
+Minerva Cebrián Marín & -- & T2.2 & T2.2 & T2.2 & T2.2 \\
+Jorge García Gámiz (solo MDA) & Seg. HU-E5 y rev. activ. pers. & Rev. HU y crit. aceptación & Coherencia HU y prototipos & Rev. pend. y act. Jira & Rev. pend. y act. Jira \\
+Ángela García Olmos & Doc. final & Doc. final & Rev. app y doc. & Rev. app y doc. & -- \\
+Daniel Vega Jiménez & Criterios Cal./Acc. & Doc. & Doc. & Rev. app y doc. & Rev. app y doc. \\
+Kirsten Gazy Manalo (solo DGP) & Doc. final & Doc. final & Rev. app y doc. & Rev. app y doc. & -- \\
+Cristina García Gázquez (solo DGP) & Doc. final & Doc. final & Rev. app y doc. & Rev. app y doc. & -- \\
+\bottomrule
+\end{tabularx}
+\caption{Itinerario inicial por integrante --- Semana 3 (Iteración 3).}
+\end{table}
+
+\subsection{Reorganización y Planificación Temporal Actualizada}
+El 10 de diciembre de 2026 se reorganizó el trabajo tras una reunión de emergencia con la profesora, donde se identificaron problemas de comunicación y organización que dificultaban el trabajo en equipo y reducían la eficiencia. Se realizó un intercambio de roles entre \textbf{Minerva Cebrián Marín} y \textbf{Kirsten Gazy Manalo}, pasando Kirsten a asumir el rol de \textbf{Gestora de Calidad} (centrándose en la elaboración de un nuevo Manual de Calidad y un Manual de Calidad de la Comunicación) y Minerva el rol de \textbf{Catalogadora} junto con la integración \texttt{E5.6}. Como consecuencia, la tarea \texttt{E5.1} pasó a \textbf{Ángela}, las tareas \texttt{E5.2} y \texttt{E5.4} a \textbf{Cristina}, y la revisión de \texttt{T1.1--T1.4} a \textbf{Daniel}.
+
+% --- Semana 2 Actualizada ---
+\begin{table}[H]
+\centering
+\scriptsize
+\rowcolors{2}{white}{azulclaro!30}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.3cm} X X X X X X X}
+\toprule
+\rowcolor{azulPastelApagado}
+\multicolumn{8}{c}{\textbf{\color{white}Planificación Reorganizada --- Segunda Semana (10/12 -- 16/12)}} \\
+\rowcolor{verdeApagado}
+\textbf{\color{textoOscuro}Integrante} & \textbf{\color{textoOscuro}10/12} & \textbf{\color{textoOscuro}11/12} & \textbf{\color{textoOscuro}12/12} & \textbf{\color{textoOscuro}13/12} & \textbf{\color{textoOscuro}14/12} & \textbf{\color{textoOscuro}15/12} & \textbf{\color{textoOscuro}16/12} \\
+\midrule
+Minerva Cebrián Marín & -- & -- & P10.3 & P10.4, E5.6 & P10.5, E5.6 & P10.5, E5.6 & E5.6 \\
+Jorge García Gámiz (solo MDA) & Rev. HU-F7 y HU-P7 en Jira & Seg. HU-P10 y HU-F4 & Rev. cambios config. agenda & Realiz. y rev. HU-T1 y HU-T2 & Rev. cambios config. agenda & Seg. general Sprint Jira & Seg. general Sprint Jira \\
+Ángela García Olmos & F4.1, F4.2 & F4.1, F4.2 & F4.1, F4.2 & F4.1, F4.2 & E5.1, Doc. bocetos & Esquema nav., Doc. & Checklist Cal./Acc. \\
+Daniel Vega Jiménez & Criterios Cal./Acc. & Revisar HU-T1, apoyo & F4.3 & F4.4, E5.3, E5.5 & F4.4, E5.3, E5.5 & F4.5 & F4.5 \\
+Kirsten Gazy Manalo (solo DGP) & Manual Cal. y Cal. Com. & Manual Cal. y Cal. Com. & Rev. y Checklist Cal., Doc. & Checklist Acc./Cal., Doc. & Checklist Acc./Cal., Doc. & Checklist Acc./Cal., Doc. & Checklist Acc./Cal., Doc. \\
+Cristina García Gázquez (solo DGP) & P7.1, P7.2 & Cont. P7.1, P7.2 & P7.1, P7.2, P7.4 & P7.1, P7.2, P7.4 & E5.2 & -- & Pruebas checklist Acc. \\
+\bottomrule
+\end{tabularx}
+\caption{Itinerario reorganizado por integrante --- Semana 2 (Iteración 3).}
+\end{table}
+
+% --- Semana 3 Actualizada ---
+\begin{table}[H]
+\centering
+\scriptsize
+\rowcolors{2}{white}{azulclaro!30}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.3cm} X X X X X}
+\toprule
+\rowcolor{azulPastelApagado}
+\multicolumn{6}{c}{\textbf{\color{white}Planificación Reorganizada --- Tercera Semana (17/12 -- 21/12)}} \\
+\rowcolor{verdeApagado}
+\textbf{\color{textoOscuro}Integrante} & \textbf{\color{textoOscuro}17/12} & \textbf{\color{textoOscuro}18/12} & \textbf{\color{textoOscuro}19/12} & \textbf{\color{textoOscuro}20/12} & \textbf{\color{textoOscuro}21/12} \\
+\midrule
+Minerva Cebrián Marín & -- & T2.2 & T2.2 & T2.2 & T2.2 \\
+Jorge García Gámiz (solo MDA) & Seg. HU-E5 y rev. activ. pers. & Rev. HU y crit. aceptación & Coherencia HU y prototipos & Rev. pend. y act. Jira & Rev. pend. y act. Jira \\
+Ángela García Olmos & Doc. final & Doc. final & Rev. app y doc. & Rev. app y doc. & -- \\
+Daniel Vega Jiménez & Criterios Cal./Acc. & Doc. & Doc. & Rev. app y doc. & Rev. app y doc. \\
+Kirsten Gazy Manalo (solo DGP) & Checklist Cal., Doc. & Checklist Cal., Doc. & Rev. app y doc. & Rev. app y doc. & -- \\
+Cristina García Gázquez (solo DGP) & Elab. doc. final & Cont. doc. final & Doc. final & Doc. final & -- \\
+\bottomrule
+\end{tabularx}
+\caption{Itinerario reorganizado por integrante --- Semana 3 (Iteración 3).}
+\end{table}
