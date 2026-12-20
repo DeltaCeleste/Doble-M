@@ -2,14 +2,16 @@
 
   <img src="portada/img/logo.png" alt="Logo DobleM" width="160" />
 
-  #  Proyecto DobleM
+  # Proyecto DobleM — Doble Agenda
 
   **Asignaturas:** Metodologías de Desarrollo Ágil (MDA) & Dirección y Gestión de Proyectos (DGP)  
   **Universidad de Granada (UGR)**
 
   [![LaTeX](https://img.shields.io/badge/Documentación-LaTeX-008080?style=for-the-badge&logo=LaTeX&logoColor=white)](https://www.latex-project.org/)
-  [![GitHub](https://img.shields.io/badge/Repositorio-GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/)
+  [![PHP](https://img.shields.io/badge/Backend-PHP_/_Twig-777BB4?style=for-the-badge&logo=php&logoColor=white)](https://www.php.net/)
+  [![Docker](https://img.shields.io/badge/Entorno-Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)](https://www.docker.com/)
   [![Jira](https://img.shields.io/badge/Gestión-Jira-0052CC?style=for-the-badge&logo=jira&logoColor=white)](https://www.atlassian.com/software/jira)
+  [![Estado](https://img.shields.io/badge/Estado-Iteración_3_Cerrada-5FA777?style=for-the-badge)](#)
 
 </div>
 
@@ -17,29 +19,43 @@
 
 ## 📌 Visión General del Proyecto
 
-**DobleM** es una solución desarrollada de forma colaborativa para aplicar los principios de la gestión de proyectos de software, desarrollo ágil (Scrum/Kanban) y estandarización de procesos de calidad.
+**DobleM** desarrolla **Doble Agenda**, una aplicación web colaborativa orientada a facilitar la organización diaria de alumnado con discapacidad intelectual o baja visión, así como la coordinación entre **estudiantes**, **familias**, **profesorado** y **administración**, siguiendo las pautas **WCAG 2.1 (nivel AA)** y **Lectura Fácil**.
 
 ---
 
-## 👥 Equipo de Trabajo y Roles
+## 👥 Equipo de Trabajo y Roles (Actualizado Iteración 3)
 
-| Miembro | Asignatura | Rol |
+| Miembro | Asignatura | Rol actual (tras reorganización 10/12) |
 | :--- | :---: | :--- |
-| **Minerva Cebrián Marín** | MDA & DGP |  **Gestora de Calidad** |
-| **Pedro Javier Pérez Jiménez** | MDA & DGP |  **Gestor de Accesibilidad** |
-| **Ángela García Olmos** | MDA & DGP | **Moderador** |
-| **Daniel Vega Jiménez** | MDA & DGP | **Presentador** |
-| **Cristina García Gázquez** | Solo DGP | **Catalogador** |
-| **Jorge García Gámiz** | Solo MDA | **Catalogador** |
-| **Kirsten Gazy Manalo** | Solo DGP |  |
+| **Minerva Cebrián Marín** | MDA & DGP | **Catalogadora** · Back-End / Integración *(antes Gestora de Calidad)* |
+| **Kirsten Gazy Manalo** | Solo DGP | **Gestora de Calidad** *(antes Front-End)* |
+| **Cristina García Gázquez** | Solo DGP | **Gestora de Accesibilidad** · Front-End |
+| **Ángela García Olmos** | MDA & DGP | **Moderadora** · Front-End |
+| **Daniel Vega Jiménez** | MDA & DGP | **Presentador** · Back-End / Integración |
+| **Jorge García Gámiz** | Solo MDA | **Catalogador** · Análisis y descomposición de HUs |
 
-> 🔄 *Nota:* El rol de **Coordinador** es rotatorio según la fase del proyecto.
+> 🔄 *Nota:* El rol de **Coordinador** es rotatorio según la fase del proyecto. Los cambios de rol de la Iteración 3 se formalizaron en el *Acta Extraordinaria N.º 001 (10/12/2026)*.
+
+---
+
+## 🚀 Estado del Proyecto (Cierre Iteración 3 — 21/12/2026)
+
+Todas las Historias de Usuario planificadas para la **Iteración 3** han sido completadas y verificadas:
+
+- **HU-E5:** Añadir actividades personales (Estudiante)
+- **HU-F4:** Cambiar configuración del hijo (Familia)
+- **HU-F7:** Crear actividad (Familia)
+- **HU-P7:** Consultar participantes de una actividad (Profesor)
+- **HU-P10:** Cambiar configuración del estudiante (Profesor)
+- **HU-T1 / HU-T2:** Correcciones de pruebas/revisiones y documentación final en LaTeX
+
+> 💡 *Valor añadido incluido:* sistema de paleta de colores personalizable, revisiones de accesibilidad (WAVE 10/10 AIM) y seguimiento diario asíncrono (*Daily Meetings*) con un **94% de asistencia**.
 
 ---
 
 ## 🎨 Guía de Estilo y Paleta de Colores (LaTeX)
 
-Para garantizar la coherencia tipográfica y visual en todas las memorias oficiales, se ha definido una paleta institucional en el archivo `main.tex`:
+Para garantizar la coherencia visual en todas las memorias oficiales, se ha definido una paleta institucional en `portada/portada.tex`:
 
 | Muestra | Nombre en LaTeX | Código HEX | Uso en Documentación |
 | :---: | :--- | :--- | :--- |
@@ -48,55 +64,72 @@ Para garantizar la coherencia tipográfica y visual en todas las memorias oficia
 | 🩵 | `azulclaro` | `#D1DBE4` | Fondos de bloques e indicadores |
 
 ---
+
 ## 📁 Arquitectura del Repositorio
 
 ```mermaid
 graph TD
-    A[DobleM] --> B[portada.tex]
-    A --> PDF[📄 portada.pdf]
-    A --> C[📁 cap/]
-    A --> D[📁 img/]
+    ROOT[Doble-M] --> APP[📁 app/]
+    ROOT --> PORT[📁 portada/]
+    ROOT --> README[📄 README.md]
 
-    %% Carpeta cap y subcarpetas
-    C --> C_DGP[📁 dgp/]
-    C --> C_MDA[📁 mda/]
+    %% Aplicación web (Docker + PHP/Twig)
+    APP --> DC[docker-compose.yml]
+    APP --> CFG[📁 config/]
+    APP --> WWW[📁 www/]
 
-    C_DGP --> C_DGP_CLI[📁 cliente/]
-    C_DGP --> C_DGP_EQ[📁 equipo/]
+    WWW --> API[📁 api/ — Endpoints PHP]
+    WWW --> PAGES[📁 pages/ — Controladores]
+    WWW --> TPL[📁 templates/ — Vistas Twig]
+    WWW --> SRV[📁 services/ — BD y sesión]
+    WWW --> UTILS[📁 utils/ — Funciones]
+    WWW --> JS[📁 js/]
+    WWW --> CSS[📁 css/]
+    WWW --> BDB[📁 BDbackup/ — SQL y seed]
+    WWW --> IDX[index.php]
 
-    C_DGP_CLI --> C1[jira.tex]
-    C_DGP_CLI --> C2[manualdecoordinacion.tex]
-    C_DGP_CLI --> C3[propuestadesolucion.tex]
-    C_DGP_CLI --> C4[propuestatecnica.tex]
+    %% Documentación en LaTeX
+    PORT --> TEX[portada.tex]
+    PORT --> PDF[📄 portada.pdf]
+    PORT --> CAP[📁 cap/]
+    PORT --> IMG[📁 img/]
 
-    C_MDA --> C5[backlog.tex]
-    C_MDA --> C6[personas.tex]
-    C_MDA --> C7[plandeentregas.tex]
-    C_MDA --> C8[roles.tex]
-    C_MDA --> C9[visiondelproducto.tex]
+    CAP --> DGP[📁 dgp/]
+    CAP --> MDA[📁 mda/]
 
-    %% Carpeta img y subcarpetas
-    D --> D_PER[📁 personas/]
-    D_PER --> D1[persona1.png]
-    D_PER --> D2[persona2.png]
-    D_PER --> D3[persona3.png]
-    D_PER --> D4[persona4.png]
-    D_PER --> D5[persona5.png]
+    DGP --> DGP_0[primerosdocumentos/]
+    DGP --> DGP_1[primeraiteracion/]
+    DGP --> DGP_2[segundaiteracion/]
+    DGP --> DGP_3[terceraiteracion/]
 
-    D --> D6[dia_a_dia.png]
-    D --> D7[Fondo_Portada.png]
-    D --> D8[github.png]
-    D --> D9[grupo_comunicacion.png]
-    D --> D10[logo.png]
-    D --> D11[pictograma_agenda.png]
-    D --> D12[ugr.png]
+    MDA --> MDA_0[primeros documentos/]
+    MDA --> MDA_1[primeraiteracion/]
+    MDA --> MDA_2[segundaiteracion/]
+    MDA --> MDA_3[terceraiteracion/]
+
+    IMG --> IMG_0[primerosdocumentos/]
+    IMG --> IMG_1[primeraiteracion/]
+    IMG --> IMG_2[segundaiteracion/]
+    IMG --> IMG_3[terceraiteracion/]
 
     %% Estilos institucionales
-    style A fill:#A4BEA7,stroke:#333,stroke-width:2px,color:#000
+    style ROOT fill:#A4BEA7,stroke:#333,stroke-width:2px,color:#000
+    style APP fill:#ABBBCB,stroke:#333,stroke-width:1px,color:#000
+    style PORT fill:#ABBBCB,stroke:#333,stroke-width:1px,color:#000
     style PDF fill:#E57373,stroke:#333,stroke-width:1px,color:#fff
-    style C fill:#ABBBCB,stroke:#333,stroke-width:1px,color:#000
-    style D fill:#ABBBCB,stroke:#333,stroke-width:1px,color:#000
-    style C_DGP fill:#d1dbe4,stroke:#333,stroke-width:1px,color:#000
-    style C_MDA fill:#d1dbe4,stroke:#333,stroke-width:1px,color:#000
-    style C_DGP_CLI fill:#ffffff,stroke:#333,stroke-width:1px,color:#000
-    style D_PER fill:#ffffff,stroke:#333,stroke-width:1px,color:#000
+    style WWW fill:#d1dbe4,stroke:#333,stroke-width:1px,color:#000
+    style CAP fill:#d1dbe4,stroke:#333,stroke-width:1px,color:#000
+    style IMG fill:#d1dbe4,stroke:#333,stroke-width:1px,color:#000
+```
+
+---
+
+## 🛠️ Puesta en marcha (Docker)
+
+1. Entra en la carpeta de la aplicación y levanta los contenedores:
+   ```bash
+   cd app
+   docker compose up -d
+   ```
+2. Para cargar los datos de ejemplo en la base de datos, importa `app/www/BDbackup/agenda.sql` o ejecuta `app/www/BDbackup/run_seed.sh`.
+3. Accede a la aplicación desde el navegador en `http://localhost` (según el puerto configurado en `app/.env` y `app/docker-compose.yml`).
