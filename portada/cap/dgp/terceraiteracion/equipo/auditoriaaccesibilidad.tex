@@ -1,0 +1,53 @@
+\section{Auditoría de Accesibilidad (Iteración 3)}
+\label{sec:auditoria-accesibilidad}
+
+\subsection{Plan de Accesibilidad y Checklists Aplicados en Jira}
+El plan de accesibilidad toma como referencia las pautas \textbf{WCAG 2.1 (nivel AA)} y las directrices de \textbf{Lectura Fácil}, con el objetivo de ofrecer una aplicación sencilla y comprensible, especialmente para alumnado con discapacidad intelectual y personas con baja visión. Durante la \textbf{Iteración 3} se aplicaron tres listas de comprobación en Jira sobre cada Historia de Usuario (\textsf{HU}):
+
+\begin{table}[H]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.2cm} >{\raggedright\arraybackslash}X}
+\toprule
+\rowcolor{azulPastelApagado}
+\textbf{\color{white}Bloque del Checklist} & \textbf{\color{white}Criterios verificados en Jira} \\
+\midrule
+\textbf{Verificación visual y cognitiva} &
+Máx.\ 15 elementos interactivos por pantalla (sin menú global); formularios claros en Lectura Fácil; campos obligatorios explícitos (sin depender solo del color); mensajes de error/confirmación claros; contraste $\ge 4{,}5{:}1$; tipografía \textit{sans-serif}; tamaño base $\ge 18$~px. \\
+\midrule
+\textbf{Verificación del HTML} &
+Zona táctil mínima de $44 \times 44$~px en campos de texto, fecha y hora; cada campo asociado a un \texttt{<label>} descriptivo; HTML semántico (\texttt{<form>}, \texttt{<label>}, \texttt{<input>}, \texttt{<button>}); foco visible (\texttt{:focus-visible}); errores asociados mediante atributos accesibles. \\
+\midrule
+\textbf{Análisis automatizado} &
+WAVE o Axe DevTools sin errores críticos; interfaz usable con zoom al 200\% sin pérdida de contenido ni desplazamiento horizontal; formulario navegable por teclado; mensajes de error/confirmación perceptibles por tecnologías de asistencia. \\
+\bottomrule
+\end{tabularx}
+\caption{Checklists de accesibilidad aplicados en la Iteración 3.}
+\label{tab:checklists-accesibilidad-it3}
+\end{table}
+
+\subsection{Revisión por Historias de Usuario}
+\begin{itemize}
+    \item \textbf{HU-E5 --- Añadir actividades personales (Estudiante):} formulario sencillo orientado a la autonomía del estudiante, con instrucciones claras, identificación de campos obligatorios y mensajes de error/confirmación que explican cómo corregir o confirman el guardado. Se contemplan etiquetas descriptivas, zonas táctiles $\ge 44 \times 44$~px, foco visible, tipografía \textit{sans-serif}, tamaño base $\ge 18$~px y contraste $\ge 4{,}5{:}1$.
+    \item \textbf{HU-F4 --- Cambiar configuración del Hijo (Familia):} controles nativos con etiquetas visibles asociadas y HTML semántico. Desplegables y botón de aceptación con altura mínima de $52$~px y foco visible mediante \texttt{:focus-visible}. \textit{Hallazgo:} algunos tamaños adaptativos podían bajar de $18$~px.
+    \item \textbf{HU-F7 --- Crear actividad (Familia):} mensajes de error que explican el problema y su solución, y confirmaciones diferenciadas entre creación y programación en agenda. \textit{Hallazgos:} algunos textos entre $13{,}6$ y $16$~px, ciertos campos por debajo de $44$~px, foco no definido en todos los elementos interactivos y necesidad de asociar errores a sus campos con atributos accesibles.
+    \item \textbf{HU-P7 --- Consultar participantes (Profesor):} listados organizados con títulos descriptivos que diferencian estudiantes asignados y no asignados sin depender únicamente del color, mensajes informativos cuando un listado está vacío y HTML semántico con encabezados jerárquicos. Se contemplan tamaño, contraste, teclado y ampliación.
+    \item \textbf{HU-P10 --- Cambiar configuración del estudiante (Profesor):} criterios análogos a HU-F4 (etiquetas visibles, controles nativos, altura mínima de $52$~px y foco visible). \textit{Hallazgo:} los tamaños adaptativos no aseguraban $18$~px en todos los casos; se propone fijar un mínimo de \texttt{1.125rem} en etiquetas, controles y mensajes.
+\end{itemize}
+
+\subsection{Herramientas y Principales Problemas Detectados}
+Se utilizó \textbf{WAVE}, obteniendo en las revisiones una puntuación \textbf{AIM de 10/10} sin errores críticos (únicamente advertencias menores como enlaces redundantes), complementado con revisión manual de HTML, CSS y JavaScript.
+
+La principal dificultad detectada fue la adaptación al \textbf{zoom del 200\%}: en algunas pantallas, la combinación de alturas limitadas, contenedores flexibles y \texttt{overflow: hidden} puede recortar u ocultar parte del contenido. Asimismo, se constató que las pantallas del alumno deben priorizar la sencillez extrema, mientras que los paneles de gestión/configuración pueden requerir desplazamiento vertical.
+
+\subsection{Aspectos Pendientes y Mejoras para la Siguiente Iteración}
+\begin{itemize}
+    \item Garantizar un tamaño mínimo de fuente de $18$~px (\texttt{1.125rem}) en todas las pantallas.
+    \item Revisar las zonas táctiles de campos y botones que aún no alcanzan $44 \times 44$~px.
+    \item Asociar de forma accesible los mensajes de error con sus campos correspondientes.
+    \item Verificar todas las interfaces con zoom al 200\%, evitando recortes y desplazamiento horizontal innecesario.
+    \item Completar las pruebas de navegación por teclado y visibilidad del foco en todos los controles.
+    \item Comprobar que los mensajes informativos y de validación sean anunciados por lectores de pantalla.
+    \item Seguir validando que pictogramas e iconos sean claros y no sustituyan al texto explicativo.
+\end{itemize}

@@ -1,0 +1,103 @@
+\section{Auditoría y Verificación de Calidad (Iteración 3)}
+\label{sec:auditoria-calidad}
+
+\subsection{Protocolo y Checklists Aplicados en Jira}
+Con el objetivo de garantizar que todo el código, la documentación y la coordinación de la \textbf{Iteración 3} cumplen con los estándares fijados en el Manual de Calidad, se han aplicado y verificado sistemáticamente las listas de comprobación (\textit{checklists}) obligatorias en cada Historia de Usuario (\textsf{HU}) del tablero Scrum de Jira antes de autorizar su cierre:
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X | >{\raggedright\arraybackslash}X}
+\toprule
+\rowcolor{azulPastelApagado}
+\textbf{\color{white}Checklist — Documentación y Código} & \textbf{\color{white}Checklist — Comunicación y Coordinación} \\
+\midrule
+\begin{itemize}[leftmargin=1.3em, itemsep=2pt, topsep=0pt, after=\vspace{-\baselineskip}]
+    \item[\textcolor{verdeOk}{\faCheckSquare}] Documentos en \LaTeX{} (\texttt{.tex} y PDF) compilados, con formato institucional y trazabilidad (\textsf{RF}, \textsf{RNF}, \textsf{RI}).
+    \item[\textcolor{verdeOk}{\faCheckSquare}] Nomenclatura, funciones acotadas ($\le 50$ L) y duplicación $< 5\%$ revisadas.
+    \item[\textcolor{verdeOk}{\faCheckSquare}] Flujo visual, \textit{endpoints}, BD y rama \texttt{main} verificados sin errores bloqueantes.
+    \item[\textcolor{verdeOk}{\faCheckSquare}] Horas reales imputadas con desviación $\le 15\%$ en todas las subtareas (100\% cumplido).
+\end{itemize}
+&
+\begin{itemize}[leftmargin=1.3em, itemsep=2pt, topsep=0pt, after=\vspace{-\baselineskip}]
+    \item[\textcolor{verdeOk}{\faCheckSquare}] Dudas consultadas antes de suponer y avisos de bloqueos o logística compartidos a tiempo.
+    \item[\textcolor{verdeOk}{\faCheckSquare}] Acuerdos registrados y tablero Scrum de Jira actualizado con los cierres.
+    \item[\textcolor{verdeOk}{\faCheckSquare}] \textbf{Seguimiento en WhatsApp (03/12--19/12):} réplicas directas entre $<1$~min y $\sim 18$~min (la mayoría $\le 10$~min), con 100\% de las consultas operativas atendidas.
+    \item[\textcolor{verdeOk}{\faCheckSquare}] 0 incidencias $> 2$~h y 0 consultas técnicas bloqueantes abiertas sobre las HU auditadas.
+\end{itemize} \\
+\bottomrule
+\end{tabularx}
+\caption{Checklists de control de calidad aplicados en Jira durante la Iteración 3.}
+\label{tab:checklists-calidad-jira-it3}
+\end{table}
+
+\subsection{Resultados de la Auditoría por Historia de Usuario}
+Tras revisar las subtareas en Jira, la trazabilidad de requisitos (\textsf{RF1}, \textsf{RF6}, \textsf{RF7/RF7.1}, \textsf{RF9}, \textsf{RF11.1}, \textsf{RF12}), el control de tiempos y las notas técnicas de auditoría, todas las historias comprometidas superaron los criterios funcionales y de esfuerzo ($\le 15\%$):
+
+\begin{table}[H]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\setlength{\tabcolsep}{4pt}
+\rowcolors{2}{white}{azulclaro!30}
+\begin{tabularx}{\textwidth}{l >{\raggedright\arraybackslash}X c c c l}
+\toprule
+\rowcolor{azulPastelApagado}
+\textbf{\color{white}HU} & \textbf{\color{white}Alcance / Subtareas Jira} & \textbf{\color{white}Estado} & \textbf{\color{white}Flujo/API} & \textbf{\color{white}Desv. $\le 15\%$} & \textbf{\color{white}Dictamen} \\
+\midrule
+\textbf{HU-E5} & Añadir actividades personales (\texttt{SCRUM-229..233}) & \textcolor{verdeOk}{\faCheckCircle\ 100\%} & \textcolor{verdeOk}{\faCheckCircle\ OK} & \textcolor{verdeOk}{\faCheckCircle\ Sí} & \textbf{Aprobada} \scriptsize{(con obs.)} \\
+\textbf{HU-F4} & Cambiar config.\ hijo (\texttt{216, 217, 219, 220, 237}) & \textcolor{verdeOk}{\faCheckCircle\ 100\%} & \textcolor{verdeOk}{\faCheckCircle\ OK} & \textcolor{verdeOk}{\faCheckCircle\ Sí} & \textbf{Aprobada} \scriptsize{(con obs.)} \\
+\textbf{HU-F7} & Crear actividad --- Familia (\texttt{202..206, 234}) & \textcolor{verdeOk}{\faCheckCircle\ 100\%} & \textcolor{verdeOk}{\faCheckCircle\ OK} & \textcolor{verdeOk}{\faCheckCircle\ Sí} & \textbf{Aprobada} \scriptsize{(con obs.)} \\
+\textbf{HU-P7} & Consultar participantes (\texttt{207..210, 235}) & \textcolor{verdeOk}{\faCheckCircle\ 100\%} & \textcolor{verdeOk}{\faCheckCircle\ OK} & \textcolor{verdeOk}{\faCheckCircle\ Sí} & \textbf{Aprobada} \scriptsize{(con obs.)} \\
+\textbf{HU-P10} & Cambiar config.\ estudiante (\texttt{211, 212, 214, 215, 236}) & \textcolor{verdeOk}{\faCheckCircle\ 100\%} & \textcolor{verdeOk}{\faCheckCircle\ OK} & \textcolor{verdeOk}{\faCheckCircle\ Sí} & \textbf{Aprobada} \scriptsize{(con obs.)} \\
+\textbf{HU-T1} & Correcciones pruebas/cliente (\texttt{223..226, 240}) & \textcolor{verdeOk}{\faCheckCircle\ 100\%} & \textcolor{ambarParcial}{\faExclamationTriangle\ OK (ver obs.)} & \textcolor{verdeOk}{\faCheckCircle\ Sí} & \textbf{Aprobada} \scriptsize{(con obs.)} \\
+\bottomrule
+\end{tabularx}
+\caption{Matriz de auditoría de calidad sobre las Historias de Usuario de la Iteración 3.}
+\label{tab:auditoria-hu-it3}
+\end{table}
+
+\vspace{-0.2cm}
+\noindent\footnotesize
+\textbf{Leyenda de la matriz:}
+\begin{itemize}[leftmargin=1.4em, itemsep=1pt, topsep=2pt]
+    \item \textcolor{verdeOk}{\faCheckCircle\ \textbf{100\% / OK / Sí:}} criterio cumplido en su totalidad (todas las subtareas en estado \textit{Finalizado} en Jira, flujo/API operativo sin errores y desviación de horas $\le 15\%$).
+    \item \textcolor{ambarParcial}{\faExclamationTriangle\ \textbf{OK (ver obs.):}} la funcionalidad se ha verificado y funciona correctamente en entorno local, pero existen detalles menores de repositorio (archivos de prueba/\textit{seed} en \texttt{main}) recogidos en la tabla de observaciones.
+    \item \textbf{Aprobada (con obs.):} la Historia de Usuario supera la auditoría y es válida para entrega, dejando documentadas observaciones de deuda técnica heredada (funciones $> 50$ líneas, nomenclatura o limpieza) que no impiden su funcionamiento.
+\end{itemize}
+\normalsize
+
+\subsection{Análisis de Observaciones y Deuda Técnica Heredada}
+A diferencia de la Iteración 2 ---donde se registraron desviaciones $> 15\%$ en bloques de horas de integración---, en la \textbf{Iteración 3} ninguna subtarea superó el margen de desviación del $15\%$. Las observaciones detectadas corresponden a deuda técnica heredada e higiene del repositorio:
+
+\begin{table}[H]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\setlength{\tabcolsep}{4pt}
+\rowcolors{2}{white}{azulclaro!30}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.4cm} >{\centering\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}X}
+\toprule
+\rowcolor{verdeApagado}
+\textbf{\color{textoOscuro}Aspecto revisado} & \textbf{\color{textoOscuro}Estado} & \textbf{\color{textoOscuro}Detalle técnico y decisión tomada} \\
+\midrule
+\textbf{Funciones $> 50$ líneas} \newline \scriptsize{(\texttt{utils/}, \texttt{api/}, \texttt{templates/})} & \textcolor{ambarParcial}{\textbf{Obs.}} & \texttt{loginUser} (99--106~L), \texttt{saveStudentPreferences} (67~L), API (121~L) y Twig (125~L). No se refactoriza en caliente para evitar regresiones. \\
+\midrule
+\textbf{Nomenclatura y dup.} \newline \scriptsize{(HU-E5, F4, F7, P7, P10, T1)} & \textcolor{ambarParcial}{\textbf{Obs.}} & Persistencia de \texttt{snake\_case}/español en contratos, BD y DOM, \textit{boilerplate} en PHP/Twig/JS y posible \textit{mojibake} en HU-T1. \\
+\midrule
+\textbf{Higiene de \texttt{main}} \newline \scriptsize{(HU-T1 y HU-P10)} & \textcolor{ambarParcial}{\textbf{Obs.}} & Permanencia de 7 archivos de prueba/backup/seed (\texttt{test.php}, \texttt{seed.php}, \texttt{agenda.sql}, etc.) en \texttt{main} y ausencia de \texttt{try/catch} visibles en \texttt{pages/*.php}. \\
+\midrule
+\textbf{Comunicación (WhatsApp)} \newline \scriptsize{(03/12 -- 19/12)} & \textcolor{verdeOk}{\textbf{Positivo}} & Dinámica ágil y colaborativa: réplicas directas entre $<1$~min y $\sim 18$~min (la mayoría $\le 10$~min), 0 incidencias $> 2$~h y 0 bloqueos abiertos sobre las HU. \\
+\bottomrule
+\end{tabularx}
+\caption{Resumen de observaciones técnicas y de seguimiento en la Iteración 3.}
+\label{tab:observaciones-it3}
+\end{table}
+
+\subsection{Conclusiones y Acciones Correctivas para el Cierre}
+\begin{itemize}
+    \item \textbf{Producto software y esfuerzo (100\% conforme):} Todas las HU auditadas cerraron al 100\% en \textit{Finalizado} y dentro del umbral de esfuerzo ($\le 15\%$), manteniéndose la integridad funcional en \texttt{main} y aplazando la refactorización de funciones largas y nomenclatura a una PR posterior controlada.
+    \item \textbf{Documentación y trazabilidad:} Consolidar en el entregable final los enlaces vivos de PR/\textit{commits} por subtarea, verificar la actualización de \texttt{README}/\texttt{docs} y decidir la retirada o permanencia de los 7 archivos de prueba/seed en \texttt{main}.
+    \item \textbf{Comunicación y seguimiento:} Los datos agregados del canal de WhatsApp confirman una coordinación fluida y positiva del equipo, con respuestas rápidas (mayoría $\le 10$~min, rango entre $<1$ y $\sim 18$~min), 0 incidencias $> 2$~h y 0 bloqueos abiertos sobre las HU. Como buena práctica, se consolida el registro en acta de los acuerdos cerrados en persona o fuera del grupo.
+\end{itemize}

@@ -1,0 +1,97 @@
+\section{Informe de Calidad y Accesibilidad (Iteración 3)}
+\label{sec:informe-cliente}
+El presente informe resume los resultados de las comprobaciones de calidad y accesibilidad realizadas sobre la entrega de la Iteración 3 de \textbf{Doble Agenda}, así como el procedimiento seguido en Jira para verificar cada Historia de Usuario (\textsf{HU}) antes de su cierre.
+
+\subsection{Procedimiento de Verificación en Jira}
+Para garantizar la trazabilidad antes de dar por cerrada cada Historia de Usuario (\textsf{HU}) y sus subtareas, el equipo sigue un flujo estructurado en el tablero Scrum de Jira:
+\begin{enumerate}
+    \item \textbf{Revisión y asignación con \texttt{@}:} Al finalizar el desarrollo, la persona responsable menciona mediante \texttt{@nombre} en los comentarios de la tarea a otro integrante del equipo (para la \textit{Peer Review}) o a la persona encargada de calidad para su comprobación.
+    \item \textbf{Aplicación del checklist:} Se revisan y marcan los puntos de las listas de comprobación (\textit{Checklist de Calidad - Backend e Integración} y \textit{Checklist de Calidad - Frontend}) adjuntas en Jira. Cuando un punto se marca para poder cerrar la revisión pero arrastra deuda técnica heredada, se deja constancia explícita en una nota aclaratoria.
+    \item \textbf{Transición de estados:} Una vez verificados los requisitos, el flujo visual, la integración y el esfuerzo ($\le 15\%$), la tarea pasa de \textit{En progreso} a \textit{En revisión} y, tras el visto bueno final, a \textit{Finalizado}. Si se detecta algún fallo bloqueante, se reabre o se registra una incidencia vinculada en Jira.
+\end{enumerate}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{img/terceraiteracion/auditoriacalidad.png}
+    \caption{Ejemplo de checklist de calidad y seguimiento aplicado en Jira (Iteración 3).}
+    \label{fig:checklist-jira-it3}
+\end{figure}
+
+\subsection{Resultado de los Checklists de Calidad (Qué se cumple y qué no)}
+En la siguiente tabla se resume qué ítems de los checklists de Jira se cumplen íntegramente y cuáles no se cumplen de forma estricta debido a deuda técnica heredada (pendiente de refactorización coordinada):
+
+\begin{table}[H]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\setlength{\tabcolsep}{4pt}
+\rowcolors{2}{white}{azulclaro!30}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.1cm} >{\raggedright\arraybackslash}X c >{\raggedright\arraybackslash}p{3.8cm}}
+\toprule
+\rowcolor{azulPastelApagado}
+\textbf{\color{white}Área} & \textbf{\color{white}Ítem del checklist en Jira} & \textbf{\color{white}Estado} & \textbf{\color{white}Observación} \\
+\midrule
+\textbf{Backend / Integración} & Revisión de código e integración por otro integrante (\textit{Peer Review}). & \textcolor{verdeOk}{\faCheckCircle\ Sí} & Realizada mediante mención \texttt{@} en Jira. \\
+\textbf{Backend / Integración} & \textit{Endpoints}, vistas, BD y rama \texttt{main} verificados sin errores. & \textcolor{verdeOk}{\faCheckCircle\ Sí} & Flujo operativo y acorde a lo asignado. \\
+\textbf{Backend / Integración} & Incidencias de integración registradas y resueltas en Jira. & \textcolor{verdeOk}{\faCheckCircle\ Sí} & Trazadas en el tablero. \\
+\textbf{Backend / Integración} & Horas reales imputadas con desviación $\le 15\%$. & \textcolor{verdeOk}{\faCheckCircle\ Sí} & Cumplido en todas las subtareas. \\
+\textbf{Backend / Integración} & Nomenclatura estricta (\texttt{camelCase}, \texttt{PascalCase}, \texttt{UPPER\_SNAKE\_CASE}), inglés y comentarios en español. & \textcolor{ambarParcial}{\faExclamationTriangle\ No*} & Marcado para cierre, pero arrastra deuda técnica heredada (ver incidencias). \\
+\textbf{Backend / Integración} & Funciones acotadas ($\le 50$ líneas) y duplicación $< 5\%$. & \textcolor{ambarParcial}{\faExclamationTriangle\ No*} & Marcado para cierre, pero existen funciones $> 50$~L (sin refactor en caliente). \\
+\midrule
+\textbf{Frontend} & Revisión de interfaz y código por otro integrante (\textit{Peer Review}). & \textcolor{verdeOk}{\faCheckCircle\ Sí} & Realizada mediante mención \texttt{@} en Jira. \\
+\textbf{Frontend} & Flujo visual verificado sin errores (formulario, selección de día, validación y agenda). & \textcolor{verdeOk}{\faCheckCircle\ Sí} & Comprobado extremo a extremo. \\
+\textbf{Frontend} & Horas reales imputadas con desviación $\le 15\%$. & \textcolor{verdeOk}{\faCheckCircle\ Sí} & Cumplido en todas las subtareas. \\
+\textbf{Frontend} & Nomenclatura estricta (\texttt{camelCase}, \texttt{PascalCase}, \texttt{UPPER\_SNAKE\_CASE}), inglés y comentarios en español. & \textcolor{ambarParcial}{\faExclamationTriangle\ No*} & Marcado para cierre, pero arrastra deuda técnica heredada. \\
+\textbf{Frontend} & Funciones acotadas ($\le 50$ L), duplicación $< 5\%$ y rama \texttt{main} limpia. & \textcolor{ambarParcial}{\faExclamationTriangle\ No*} & Marcado para cierre, pero existen funciones $> 50$~L heredadas. \\
+\bottomrule
+\end{tabularx}
+\caption{Detalle de cumplimiento de los checklists de calidad en la Iteración 3.}
+\label{tab:checklists-detalle-it3}
+\end{table}
+
+\vspace{-0.2cm}
+\noindent\footnotesize
+\textbf{*Nota:} los ítems marcados como \textit{No*} fueron marcados en Jira para poder cerrar la revisión funcional de la iteración, pero se deja constancia explícita de que \textbf{no se cumplen de forma estricta} para evitar modificar código en caliente con riesgo de romper contratos, base de datos o DOM existentes.
+\normalsize
+
+\subsection{Lista de Incidencias y Deuda Técnica Registrada}
+Durante el proceso de verificación de la Iteración 3 no quedaron incidencias funcionales bloqueantes abiertas en la aplicación, registrándose las siguientes incidencias técnicas de mantenimiento (deuda heredada):
+\begin{itemize}
+    \item \textbf{Incumplimiento parcial de nomenclatura y convenciones:} tanto en Frontend como en Backend/Integración se mantienen identificadores heredados que no siguen estrictamente \texttt{camelCase}/\texttt{PascalCase}/\texttt{UPPER\_SNAKE\_CASE} o están en español, ya que cambiarlos en caliente podría romper contratos de API, base de datos o selectores del DOM. \textit{Acción:} pendiente de refactorización coordinada.
+    \item \textbf{Funciones por encima del límite de 50 líneas:} se detectan bloques que superan el máximo recomendado, como \texttt{loginUser} en \texttt{functions.php} (106 líneas en \texttt{main @ e48e71f}) y bloques asociados a \texttt{SCRUM-230}, \texttt{SCRUM-232} y \texttt{SCRUM-233}. \textit{Acción:} no se refactoriza en caliente para evitar regresiones en la entrega.
+\end{itemize}
+
+\subsection{Resumen de Calidad de la Entrega}
+Todas las funcionalidades previstas para esta iteración han sido verificadas de principio a fin y se encuentran operativas y listas para su uso:
+
+\begin{table}[H]
+\centering
+\begin{tabular}{llc}
+\hline
+\textbf{HU} & \textbf{Funcionalidad Entregada} & \textbf{Estado} \\ \hline
+HU-E5 & Añadir actividades personales & Completada y verificada \\
+HU-F4 & Cambiar configuración del hijo & Completada y verificada \\
+HU-F7 & Crear actividad (perfil Familia) & Completada y verificada \\
+HU-P7 & Consultar participantes de una actividad & Completada y verificada \\
+HU-P10 & Cambiar configuración del estudiante & Completada y verificada \\
+HU-T1 & Correcciones derivadas de pruebas y revisiones & Completada y verificada \\ \hline
+\end{tabular}
+\caption{Funcionalidades verificadas en la Iteración 3.}
+\label{tab:resumen-cliente-it3}
+\end{table}
+
+Asimismo, se ha comprobado que todas estas funcionalidades responden de forma fiel a los requisitos acordados con el cliente (\textsf{RF1}, \textsf{RF6}, \textsf{RF7/RF7.1}, \textsf{RF9}, \textsf{RF11.1} y \textsf{RF12}, junto con sus requisitos asociados) y funcionan de manera integrada sin errores bloqueantes en los flujos de usuario.
+
+\subsection{Resumen de Accesibilidad}
+En el desarrollo de \textbf{Doble Agenda} seguimos las recomendaciones internacionales de accesibilidad (\textbf{WCAG 2.1, nivel AA}) y las pautas de \textbf{Lectura Fácil}, con el objetivo de que la aplicación sea cómoda y sencilla para todas las personas, especialmente para alumnado con discapacidad intelectual o baja visión.
+
+Durante la Iteración 3 hemos revisado las nuevas pantallas y las herramientas de configuración tanto con pruebas automáticas (\textbf{WAVE}, obteniendo una puntuación AIM de 10/10 sin errores críticos) como mediante revisión manual:
+\begin{itemize}
+    \item \textbf{Formularios claros y guiados:} las pantallas de creación y edición de actividades cuentan con instrucciones sencillas, etiquetas visibles y mensajes claros que indican si una actividad se ha guardado correctamente o cómo corregir un dato si hay algún error.
+    \item \textbf{Personalización y comodidad de uso:} tanto el estudiante como la familia pueden ajustar la configuración visual de la agenda (formato visual, vista semanal, gestión del tiempo y paleta de color) mediante controles amplios, claros y fáciles de pulsar. En los listados de participantes se diferencia con títulos descriptivos a cada grupo, sin depender únicamente del color.
+    \item \textbf{Claridad visual y uso de pictogramas:} se mantiene una presentación consistente y apoyada en elementos visuales (pictogramas e imágenes) para facilitar la comprensión de las actividades y la navegación.
+    \item \textbf{Aspectos de mejora detectados para la siguiente fase:} aunque no existen errores bloqueantes, se ha identificado la necesidad de garantizar un tamaño mínimo de letra de 18~px en todas las pantallas, ampliar las zonas táctiles en algunos campos de formularios de creación, mejorar la asociación accesible de mensajes de error y seguir ajustando el comportamiento al aplicar un zoom del 200\% para que no se oculte ningún contenido.
+\end{itemize}
+
+\subsection{Conclusión}
+La versión resultante de la Iteración 3 cumple satisfactoriamente con los objetivos funcionales, de calidad de uso y de accesibilidad establecidos para esta fase del proyecto, dejando documentadas tanto las incidencias de deuda técnica heredada como las mejoras de accesibilidad para su abordaje controlado en futuras versiones.

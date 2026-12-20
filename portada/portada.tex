@@ -54,6 +54,9 @@
 \definecolor{azulclaro}{HTML}{D1DBE4}
 \definecolor{textoOscuro}{HTML}{2B2B2B} % Títulos e índice legibles
 
+\providecolor{verdeOk}{HTML}{5FA777}
+\providecolor{ambarParcial}{HTML}{E5A93D}
+\providecolor{rojoFallo}{HTML}{D1584F}
 % --- FORMATO SOLO PARA \section (En textoOscuro) ---
 \titleformat{\section}
   {\color{textoOscuro}\normalfont\Large\bfseries}
@@ -140,11 +143,11 @@ right=3cm
     \vfill
     {\Large{Minerva Cebrián Marín}} {(mcm17@correo.ugr.es)} \\
     
-    %\vfill
-    %{\Large{Jorge García Gámiz}} {(jorgegarciag@correo.ugr.es)} \\
+    % \vfill
+    % {\Large{Jorge García Gámiz}} {(jorgegarciag@correo.ugr.es)} \\
 
     \vfill
-    {\Large{Cristina García Gázquez}} {(cristi05@correo.ugr.es)} \\
+   {\Large{Cristina García Gázquez}} {(cristi05@correo.ugr.es)} \\
 
     \vfill
     {\Large{Ángela García Olmos}} {(angelagrc@correo.ugr.es)} \\
@@ -185,27 +188,18 @@ right=3cm
 
 \tableofcontents 
 % MDA
-%  \newpage
-%  \include{cap/mda/terceraiteracion/planificacion}
 
+% \include{cap/mda/terceraiteracion/planificacion}
 % \newpage
-%  \include{cap/mda/terceraiteracion/documentos}
+% \include{cap/mda/terceraiteracion/documentos}
 % \newpage
-%  \include{cap/mda/terceraiteracion/jira}
+% \include{cap/mda/terceraiteracion/jira}
 % \newpage
-%  \include{cap/mda/terceraiteracion/enlaces}
+% \include{cap/mda/terceraiteracion/desviaciones_revision}
 % \newpage
-
-% \include{cap/mda/terceraiteracion/desviaciones}
-% \newpage
-
-%   \include{cap/mda/terceraiteracion/revision}
-
-% \newpage
-
-
+% \include{cap/mda/terceraiteracion/enlaces}
 % % DGP
- %\newpage
+
 %  \include{cap/dgp/terceraiteracion/cliente/cronograma}
 % \newpage
 %  \include{cap/dgp/terceraiteracion/cliente/documentos}
@@ -214,32 +208,39 @@ right=3cm
 %  \newpage
 %  \include{cap/dgp/terceraiteracion/cliente/manualdeaccesibilidad}
 %  \newpage
-  \include{cap/dgp/terceraiteracion/cliente/manualdelusuario}
+%  \include{cap/dgp/terceraiteracion/cliente/manualdelusuario}
+%   \newpage
+%  \include{cap/dgp/terceraiteracion/cliente/auditorias}
 
 
 
 
 
- %equipo
- %\include{cap/dgp/terceraiteracion/equipo/actas/acta}
-% \newpage
 
-%\include{cap/dgp/terceraiteracion/equipo/planificacion}
-%  \newpage
-% \include{cap/dgp/terceraiteracion/equipo/planificacionsiguiente}
-%  \newpage
-%  \include{cap/dgp/terceraiteracion/equipo/recuentodehoras}
-% \newpage
-%  \include{cap/dgp/terceraiteracion/equipo/dailymeeting}
-% \newpage
- %\include{cap/dgp/terceraiteracion/equipo/documentos}
-% \newpage
-%  \include{cap/dgp/terceraiteracion/equipo/auditoriacalidad}
-% \newpage
-%  \include{cap/dgp/terceraiteracion/equipo/auditoriaaccesibilidad}
-%  \newpage
-%  \include{cap/dgp/terceraiteracion/equipo/enlaces}
-%\include{cap/dgp/terceraiteracion/cliente/manualdecalidad}
 
+%equipo
+\include{cap/dgp/terceraiteracion/equipo/actas/acta}
+\newpage
+\include{cap/dgp/terceraiteracion/equipo/planificacion}
+\newpage
+\include{cap/dgp/terceraiteracion/equipo/planificacionsiguiente}
+\newpage
+\include{cap/dgp/terceraiteracion/equipo/recuentodehoras}
+\newpage
+\include{cap/dgp/terceraiteracion/equipo/dailymeeting}
+\newpage
+\include{cap/dgp/terceraiteracion/equipo/documentos}
+\newpage
+\include{cap/dgp/terceraiteracion/equipo/cambios}
+\newpage
+\include{cap/dgp/terceraiteracion/equipo/manualdecalidad}
+\newpage
+\include{cap/dgp/segundaiteracion/cliente/manualdeaccesibilidad}
+\newpage
+\include{cap/dgp/terceraiteracion/equipo/auditoriacalidad}
+\newpage
+\include{cap/dgp/terceraiteracion/equipo/auditoriaaccesibilidad}
+\newpage
+\include{cap/dgp/terceraiteracion/equipo/enlaces}
 
 \end{document}

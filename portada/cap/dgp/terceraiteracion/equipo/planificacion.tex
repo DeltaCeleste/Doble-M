@@ -252,3 +252,46 @@ Tras la \textbf{reunión extraordinaria del 10 de diciembre de 2026} (\hyperlink
 \caption{Comparativa de la evolución organizativa y de asignación de tareas durante la Iteración 3.}
 \label{tab:comparativa-it3}
 \end{table}
+
+% =====================================================================
+% 4. ALCANCE PENDIENTE PARA UNA HIPOTÉTICA ITERACIÓN 4
+% =====================================================================
+\subsection{Alcance no Abarcado y Previsión para una Posible Iteración 4}
+
+Dado el alcance y el plazo de cierre de la entrega final (21/12/2026), un conjunto de \textbf{15 Historias de Usuario (\textsf{HU})} del \textit{Product Backlog} ha quedado fuera de la Iteración 3. En caso de continuar el desarrollo en una hipotética \textbf{Iteración 4}, estas funcionalidades conformarían el siguiente bloque de trabajo, agrupadas por perfil de usuario:
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.2}
+\rowcolors{2}{azulclaro!25}{white}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.6cm} l >{\raggedright\arraybackslash}X}
+\toprule
+\rowcolor{azulPastelApagado}
+\textbf{\color{white}Perfil} & \textbf{\color{white}Código HU} & \textbf{\color{white}Funcionalidad pendiente (Product Backlog)} \\
+\midrule
+\textbf{Estudiante} & \textbf{HU-E8} & Consultar el tiempo restante de una actividad \\
+\textbf{Estudiante} & \textbf{HU-E9} & Confirmar inicio de actividad \\
+\textbf{Estudiante} & \textbf{HU-E10} & Confirmar finalización de actividad \\
+\textbf{Estudiante} & \textbf{HU-E12} & Recibir sugerencia de actividad alternativa \\
+\textbf{Estudiante} & \textbf{HU-E13} & Valorar actividad realizada \\
+\textbf{Estudiante} & \textbf{HU-E14} & Adoptar preferencias de visualización de la agenda \\
+\midrule
+\textbf{Profesor} & \textbf{HU-P4} & Cancelar actividades \\
+\textbf{Profesor} & \textbf{HU-P5} & Editar actividades \\
+\textbf{Profesor} & \textbf{HU-P8} & Consultar el progreso de los estudiantes en una actividad \\
+\textbf{Profesor} & \textbf{HU-P9} & Marcar actividades como realizadas \\
+\midrule
+\textbf{Familia} & \textbf{HU-F3} & Consultar perfil del hijo \\
+\textbf{Familia} & \textbf{HU-F6} & Mirar detalles de actividad del hijo \\
+\textbf{Familia} & \textbf{HU-F8} & Editar actividad \\
+\textbf{Familia} & \textbf{HU-F9} & Eliminar actividad \\
+\midrule
+\textbf{Administrador} & \textbf{HU-A3} & Eliminar usuarios \\
+\bottomrule
+\end{tabularx}
+\caption{Historias de Usuario del \textit{Product Backlog} pendientes para una hipotética Iteración 4.}
+\label{tab:hu-pendientes-it4}
+\end{table}
+
+\noindent Este reparto muestra que el núcleo de gestión principal queda cubierto al cierre de la Iteración 3, dejando para una futura fase las tareas de seguimiento en tiempo real para el estudiante (\texttt{HU-E8..E10, E12..E14}), edición y control avanzado para profesorado y familias (\texttt{HU-P4, P5, P8, P9} y \texttt{HU-F3, F6, F8, F9}), y el borrado administrativo de usuarios (\texttt{HU-A3}).

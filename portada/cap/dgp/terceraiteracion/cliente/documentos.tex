@@ -1,0 +1,108 @@
+% =====================================================================
+% ITERACIÓN 3: DOCUMENTOS GENERADOS (BOCETOS Y ESQUEMA DE NAVEGACIÓN)
+% Requiere en preámbulo: graphicx, float
+% =====================================================================
+\section{Documentos Generados durante el Desarrollo de la Iteración 3}
+
+\subsection{Bocetos de la Agenda (Tercera Iteración: Nuevos y Modificaciones)}
+
+Para esta tercera iteración se han ajustado diversos aspectos de los bocetos iniciales a partir de la reunión con el cliente, con el objetivo de mejorar la accesibilidad y la coherencia de la aplicación.
+
+A continuación se incluye el esquema de navegación de las nuevas interfaces realizadas y se explica en detalle cada una de las pantallas de la agenda añadidas, así como aquellas con las modificaciones realizadas en esta iteración.
+
+
+% ---------------------------------------------------------------------
+\subsubsection{Interfaz Familia y Profesor}
+\begin{figure}[H]
+        \centering
+        \includegraphics[width=1.3\textwidth]{img/terceraiteracion/boceto-menu-fp.jpg}
+        \caption{Navegación de la interfaz para Familia y Profesor.}
+        \label{fig:boceto-menu-fp}
+    \end{figure}
+
+\begin{itemize}
+    \item \textbf{Menú principal (``¿Qué deseas hacer?''):} Al iniciar sesión como \textit{Profesor} o \textit{Familiar}, la aplicación muestra una pantalla con la pregunta \textit{``¿Qué deseas hacer?''}, desde donde se puede seleccionar entre: \textit{``Crear Actividad''}, \textit{``Consultar Actividad''}, \textit{``Asignar Actividad a un Estudiante/Hijo''}, \textit{``Cambiar configuración estudiante/hijo''} o \textit{``Consultar estudiantes de una actividad''}, siendo esta última opción exclusiva del menú cuando se inicia sesión como profesor.
+
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.5\textwidth]{img/terceraiteracion/menu_principal.png}
+        \caption{Boceto del menú principal para los perfiles de Familia y Profesor.}
+        \label{fig:boceto-menu-fp}
+    \end{figure}
+
+    \item \textbf{Crear Actividad y Añadir Tareas:} Al seleccionar la opción \textit{Crear Actividad}, se despliega un formulario que permite configurar los detalles de la nueva actividad, introduciendo el nombre, una imagen o icono representativo y una descripción. Para marcar los pasos que se deben seguir para completar la actividad, se pulsa el botón \textit{``Añadir Tareas''} y se pasa a una segunda pantalla donde se muestra el título de la actividad y se pueden ir agregando varias subtareas con sus imágenes correspondientes mediante el icono de suma, pulsando finalmente en \textit{``Crear''} para guardar la actividad completa.
+
+    \begin{figure}[H]
+        \centering
+        \begin{minipage}[t]{0.48\textwidth}
+            \centering
+            \includegraphics[width=\textwidth]{img/terceraiteracion/crear_actividad_fp.png}
+            \centerline{\footnotesize Formulario \textit{Crear Actividad}}
+        \end{minipage}\hfill
+        \begin{minipage}[t]{0.48\textwidth}
+            \centering
+            \includegraphics[width=\textwidth]{img/terceraiteracion/anadir_tareas_fp.png}
+            \centerline{\footnotesize Pantalla \textit{Añadir Tareas}}
+        \end{minipage}
+        \caption{Bocetos para la creación de actividades y subtareas (Familia y Profesor).}
+        \label{fig:boceto-crear-fp}
+    \end{figure}
+
+    \item \textbf{Consultar Actividad:} Permite consultar la planificación diaria de cualquiera de los alumnos asignados (el hijo en el perfil de familia o los estudiantes de la clase en el perfil de profesor). En esta pantalla se muestra la cabecera con los datos del alumno y la fecha actual, un desplegable para cambiar de estudiante, botones para desplazarse entre días y el listado de actividades programadas con su hora correspondiente para revisarlas fácilmente.
+
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.5\textwidth]{img/terceraiteracion/consultar_actividad_fp.png}
+        \caption{Boceto de la pantalla \textit{Consultar Actividad}.}
+        \label{fig:boceto-consultar-fp}
+    \end{figure}
+
+    \item \textbf{Asignar Actividad a un hijo/estudiante:} Abre un formulario compuesto por listas desplegables que permite programar una tarea existente en la agenda de un alumno. En esta pantalla se elige al estudiante, la actividad que se quiere planificar, la fecha exacta y el tramo horario mediante los desplegables de hora de inicio y hora de fin, pulsando finalmente en el botón \textit{Asignar} para que quede registrada en su planificación.
+
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.5\textwidth]{img/terceraiteracion/asignar_actividad_fp.png}
+        \caption{Boceto de la pantalla \textit{Asignar Actividad a un hijo/estudiante}.}
+        \label{fig:boceto-asignar-fp}
+    \end{figure}
+
+    \item \textbf{Consultar estudiantes de una actividad (solo perfil Profesor):} Abre un formulario de búsqueda que permite comprobar el estado de cumplimiento de una tarea concreta. Se introduce el nombre de la actividad, la fecha y el tramo horario mediante los campos de hora de inicio y hora de fin, pulsando después en el botón \textit{Consultar Estudiantes} para filtrar los alumnos que sí han terminado la tarea y los que todavía no la han completado.
+
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.5\textwidth]{img/terceraiteracion/consultar_estudiantes_prof.png}
+        \caption{Boceto de la pantalla \textit{Consultar estudiantes de una actividad} (exclusiva de Profesor).}
+        \label{fig:boceto-consultar-est}
+    \end{figure}
+
+    \item \textbf{Cambiar configuración hijo/estudiante:} Abre una página compuesta por listas desplegables que permite personalizar la agenda según las necesidades de cada alumno. Se elige primero al hijo o estudiante a configurar, se indica mediante un desplegable de \textit{sí} o \textit{no} si tendrá permiso para navegar entre días (hacia delante y hacia atrás en la agenda) y se selecciona el color de su interfaz, pulsando finalmente en el botón \textit{Aceptar} para guardar los ajustes aplicados.
+
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.5\textwidth]{img/terceraiteracion/cambiar_configuracion_fp.png}
+        \caption{Boceto de la pantalla \textit{Cambiar configuración hijo/estudiante}.}
+        \label{fig:boceto-config-fp}
+    \end{figure}
+\end{itemize}
+
+% ---------------------------------------------------------------------
+\subsubsection{Interfaz del Estudiante}
+
+Como novedad en la interfaz del estudiante, se ha añadido en su agenda diaria el botón \textit{Crear actividad} para que el propio alumno pueda planificarse de forma autónoma. Al seleccionarlo, accede a la nueva pantalla \textit{Crear Actividad}: un formulario visual y simplificado donde únicamente tiene que escribir el nombre de la actividad, elegir un icono o imagen representativa en el círculo superior, y seleccionar tanto la fecha como la hora de inicio y fin mediante listas desplegables, pulsando finalmente en el botón \textit{Crear} para que quede registrada en su agenda.
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{img/terceraiteracion/agenda_estudiante.png}
+        \centerline{\footnotesize Interfaz \textit{Agenda Estudiante}}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{img/terceraiteracion/crear_actividad_estudiante.png}
+        \centerline{\footnotesize Pantalla \textit{Crear Actividad} (Estudiante)}
+    \end{minipage}
+    \caption{Bocetos para la creación de actividades (Estudiante).}
+    \label{fig:boceto-crear-est}
+\end{figure}
+    

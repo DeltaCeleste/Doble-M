@@ -1,0 +1,56 @@
+\section{Manual de Calidad}
+
+\subsection{Dimensiones de Calidad para la Documentación (\LaTeX)}
+\label{sec:calidad-doc}
+Siguiendo los estándares fijados en la Sección 3.6 del Manual de Coordinación, la documentación debe cumplir con los siguientes criterios:
+\begin{itemize}
+    \item \textbf{Compilación y Formato Corporativo (100\%):} Todos los documentos deben compilar sin errores ni advertencias graves en \LaTeX{}, incorporando la portada oficial, encabezados y pies de página corporativos con el logotipo de DobleM y la paleta de colores institucional (\texttt{verdeApagado} y \texttt{azulPastelApagado}).
+    \item \textbf{Trazabilidad de Requisitos (100\%):} Cada funcionalidad o boceto descrito debe vincularse de forma explícita a sus requisitos funcionales (\textsf{RF}), no funcionales (\textsf{RNF}) o de información (\textsf{RI}).
+    \item \textbf{Calidad Ortográfica y Terminológica:} Redacción técnica clara, coherente y sin faltas ortográficas en español.
+\end{itemize}
+
+\subsubsection{Ampliaciones incorporadas a partir del 10/12/2026 (Documentación)}
+\begin{itemize}
+    \item \textbf{Enlaces y línea base:} Verificación de enlaces funcionales (GitHub, Jira y Figma) y registro del \textit{commit} base auditado (p.~ej., \texttt{e48e71f}).
+    \item \textbf{Cierres con reserva:} Identificación explícita de apartados pendientes de un PR separado de limpieza (incluidos archivos de prueba, \textit{backup} o \textit{seed}).
+    \item \textbf{Separación de audiencias:} Coherencia entre el informe técnico interno y el resumen ejecutivo del cliente, sin exponer al cliente deuda técnica interna ni métricas de coordinación.
+\end{itemize}
+
+\subsection{Dimensiones de Calidad para el Código Fuente}
+\label{sec:calidad-codigo}
+Para el software desarrollado en arquitectura MVC (PHP, Twig, JavaScript, HTML, CSS y MySQL) bajo Docker, se aplican los estándares de la Sección 3.7:
+\begin{itemize}
+    \item \textbf{Estándares de Nomenclatura (100\%):} Uso de \texttt{camelCase} para variables y funciones, \texttt{PascalCase} para clases y \texttt{UPPER\_SNAKE\_CASE} para constantes, con identificadores en inglés y comentarios en español.
+    \item \textbf{Modularidad y Tamaño de Funciones:} Funciones o métodos acotados, sin superar las 50 líneas de código.
+    \item \textbf{Reutilización y Duplicación ($<$5\%):} Contención de duplicados mediante componentes en Twig y utilidades compartidas en PHP/JavaScript.
+    \item \textbf{Integridad de la Rama Principal (\texttt{main}):} Código sin errores sintácticos ni fallos en tiempo de ejecución en el flujo principal.
+\end{itemize}
+
+\subsubsection{Ampliaciones incorporadas a partir del 10/12/2026 (Código Fuente)}
+\begin{itemize}
+    \item \textbf{Sincronización previa al cierre:} Comprobación de que \texttt{main} esté limpia y alineada con \texttt{origin/main}, documentando los \textit{commits} o PR relevantes por historia.
+    \item \textbf{Gestión de deuda heredada:} Registro de excepciones (nomenclatura heredada, funciones extensas o \textit{boilerplate}) sin refactorizar en caliente para evitar regresiones, derivando la depuración a un PR independiente.
+\end{itemize}
+
+\subsection{Procedimientos de Control de Calidad durante el Desarrollo}
+La supervisión de la calidad no es una etapa final aislada, sino una responsabilidad continua coordinada inicialmente por Minerva Cebrián Marín y respaldada por todo el equipo mediante las siguientes acciones:
+\begin{enumerate}
+    \item \textbf{Control de tablero:} Ninguna tarea pasa a ``Finalizada'' sin superar las comprobaciones correspondientes.
+    \item \textbf{Revisión entre pares (\textit{Peer Review}):} Validación previa de código o textos por una persona distinta a la autora antes de fusionar o cerrar.
+    \item \textbf{Pruebas de integración:} Verificación conjunta de interfaz, API y base de datos antes del cierre de cada historia.
+    \item \textbf{Gestión de incidencias:} Registro y priorización en Jira de los fallos o desviaciones detectados.
+\end{enumerate}
+
+\subsubsection{Ampliaciones incorporadas a partir del 10/12/2026 (Procedimientos)}
+\begin{itemize}
+    \item \textbf{Cambios de rol y reparto:} Registro formal en Jira de reasignaciones de tareas y responsabilidades tras la reorganización del equipo.
+    \item \textbf{Base de datos y backend:} Consulta obligatoria a Minerva y Daniel ante cualquier duda o cambio que afecte al esquema, contratos o datos antes de integrar.
+\end{itemize}
+
+\subsection{Medición del Desempeño y Control de Calidad Interno}
+Indicadores de seguimiento colectivo:
+\begin{itemize}
+    \item \textbf{Tasa de Cumplimiento de Tareas ($\ge 85\%$):} Entregas cerradas dentro del plazo previsto en cada sprint.
+    \item \textbf{Trazabilidad del Esfuerzo:} Registro individual de horas con desviación máxima del $15\%$ respecto a la estimación.
+    \item \textbf{Actualización de Estados:} Mantenimiento al día de estados y fechas en Jira.
+\end{itemize}
